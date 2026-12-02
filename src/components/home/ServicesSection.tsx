@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { useAdmin } from "@/contexts/AdminContext";
-import AnimatedSection from "@/components/AnimatedSection";
 import { ArrowRight, Clock, Home, Stethoscope, Activity, Dumbbell, Building2 } from "lucide-react";
 
 
@@ -13,6 +12,11 @@ const SERVICE_META = [
   { icon: Building2,   label: "Facility Staffing",      title: "Reliable facility staffing",     description: "HHA and CNA staffing for assisted living, nursing homes, and rehab centers across NJ.",                  btnLabel: "Partner with us", link: "/facility-staffing", imgKey: "serviceCard6" as const },
 ];
 
+/**
+ * Audit Phase 1: services as photo-and-text rows split by hairlines (two columns on desktop)
+ * instead of a 3×2 grid of identical rounded cards. No scroll fades, no arrow circles.
+ * Label, heading, intro, all six services and their link texts are unchanged.
+ */
 const ServicesSection = () => {
   const { siteImages } = useAdmin();
   const services = SERVICE_META.map(s => ({ ...s, image: siteImages[s.imgKey] }));
@@ -21,7 +25,7 @@ const ServicesSection = () => {
       <div className="container mx-auto px-6 md:px-10">
 
         {/* Heading — left, with "View all" on the right */}
-        <AnimatedSection className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
           <div className="max-w-2xl">
             <div className="el-eyebrow mb-3">What we offer</div>
             <h2 className="text-3xl md:text-[2.625rem] font-serif font-bold text-foreground mb-3 leading-tight">
@@ -34,44 +38,40 @@ const ServicesSection = () => {
           <Link to="/services" className="el-btn-primary group shrink-0 self-start md:self-auto">
             View All Services <ArrowRight className="h-4 w-4 transition-transform" />
           </Link>
-        </AnimatedSection>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {services.map((service, i) => {
-            return (
-              <AnimatedSection key={service.label} delay={i * 0.06} className="h-full">
-                <Link
-                  to={service.link}
-                  className="group flex flex-col h-full rounded-[20px] bg-background p-3 transition-shadow duration-300"
-                >
-                  <div className="relative h-[220px] md:h-[240px] rounded-[16px] overflow-hidden">
-                    <img
-                      src={service.image}
-                      alt={service.title}
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out"
-                      loading="lazy"
-                    />
-                  </div>
-
-                  <div className="flex flex-col flex-1 px-3 pt-5 pb-3">
-                    <h3 className="text-foreground font-bold text-xl leading-snug mb-2">
-                      {service.title}
-                    </h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed font-sans mb-5 flex-1">
-                      {service.description}
-                    </p>
-                    <span className="inline-flex items-center gap-2 text-sm font-semibold font-sans text-foreground transition-colors">
-                      {service.btnLabel}
-                      <span className="h-8 w-8 rounded-full bg-accent flex items-center justify-center transition-transform duration-300">
-                        <ArrowRight className="h-4 w-4 text-accent-foreground" />
-                      </span>
-                    </span>
-                  </div>
-                </Link>
-              </AnimatedSection>
-            );
-          })}
         </div>
+
+        <ul className="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-14 border-t border-border">
+          {services.map(service => (
+            <li key={service.label} className="border-b border-border">
+              <Link
+                to={service.link}
+                className="group flex gap-5 md:gap-7 py-6 md:py-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+              >
+                <div className="relative shrink-0 w-28 h-28 sm:w-44 sm:h-32 md:w-52 md:h-36 rounded-md overflow-hidden bg-muted">
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    className="absolute inset-0 w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+
+                <div className="flex flex-col min-w-0 flex-1">
+                  <h3 className="text-foreground font-bold text-xl leading-snug mb-1.5 group-hover:text-primary transition-colors">
+                    {service.title}
+                  </h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed font-sans mb-2 flex-1">
+                    {service.description}
+                  </p>
+                  <span className="inline-flex items-center gap-1.5 text-base font-bold font-sans text-primary">
+                    {service.btnLabel}
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

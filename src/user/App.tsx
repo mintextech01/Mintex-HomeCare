@@ -14,7 +14,7 @@ import { SERVICE_PATHS } from "@/data/serviceIndex";
 import { STAFFING_PATHS } from "@/data/staffing";
 import { AREA_PATHS } from "@/data/areas";
 import { CAREERS_PATHS, JOB_PATH_PREFIX } from "@/data/careers";
-import { BLOG_PATHS } from "@/data/blog";
+import { BLOG_PATH, BLOG_PATH_PREFIX } from "@/data/blog";
 import Index from "./pages/Index";
 
 // Inner pages are split into their own chunks and only downloaded when visited.
@@ -64,13 +64,14 @@ const pagesByPath: Record<string, { preload: () => Promise<void> }> = {
   ...Object.fromEntries(LEAD_PATHS.map(p => [p, Consultation])),
   ...Object.fromEntries(CAREERS_PATHS.map(p => [p, CareersFlow])),
   ...Object.fromEntries(RESOURCE_PATHS.map(p => [p, Resources])),
-  ...Object.fromEntries(BLOG_PATHS.map(p => [p, Blog])),
+  [BLOG_PATH]: Blog,
   ...Object.fromEntries(PAYMENT_PATHS.map(p => [p, Payment])),
   ...Object.fromEntries(TRUST_PATHS.map(p => [p, Trust])),
 };
 
 const pageForPath = (path: string) =>
-  pagesByPath[path] ?? (path.startsWith(JOB_PATH_PREFIX) ? CareersFlow : NotFound);
+  pagesByPath[path] ??
+  (path.startsWith(JOB_PATH_PREFIX) ? CareersFlow : path.startsWith(BLOG_PATH_PREFIX) ? Blog : NotFound);
 
 /** Loads the chunk for `path` (the homepage is already in the main bundle). */
 export const preloadPage = (path: string) =>
@@ -119,9 +120,10 @@ const AnimatedRoutes = () => {
           {RESOURCE_PATHS.map(p => (
             <Route key={p} path={p} element={<PageTransition><Resources /></PageTransition>} />
           ))}
-          {BLOG_PATHS.map(p => (
-            <Route key={p} path={p} element={<PageTransition><Blog /></PageTransition>} />
-          ))}
+          {/* Articles come from Admin → Blog Articles, so any /blog/{slug} opens the article page
+              (an unknown or hidden article shows "no longer available" there). */}
+          <Route path={BLOG_PATH} element={<PageTransition><Blog /></PageTransition>} />
+          <Route path={`${BLOG_PATH_PREFIX}:slug`} element={<PageTransition><Blog /></PageTransition>} />
           {PAYMENT_PATHS.map(p => (
             <Route key={p} path={p} element={<PageTransition><Payment /></PageTransition>} />
           ))}

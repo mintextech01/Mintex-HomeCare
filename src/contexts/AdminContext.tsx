@@ -6,6 +6,8 @@ import { db, getAppAuth } from "@/lib/firebase";
 // writes) goes through loadFull(), so the full SDK is never part of the public bundle.
 import { doc, collection, getDoc, addDoc } from "firebase/firestore/lite";
 import { sendSubmissionEmail, type ResumeFile } from "@/lib/emailAlert";
+import { DEFAULT_BLOG_POSTS, type BlogPost } from "@/data/blog";
+export type { BlogPost, BlogSection } from "@/data/blog";
 /**
  * siteImageData/{key} -> its `fp` field (null if it has none), from one small REST request that
  * reads only that field (Firestore Lite can't limit fields). Runs once, 2 s after the page has
@@ -158,6 +160,11 @@ interface AdminContextType {
   setJobPositions: React.Dispatch<React.SetStateAction<JobPosition[]>>;
   /** True once the live job list has been read (or failed); until then jobPositions holds the defaults. */
   jobsLoaded: boolean;
+  /** Blog articles (Admin → Blog Articles). Until loaded, the starter posts in src/data/blog.ts. */
+  blogPosts: BlogPost[];
+  setBlogPosts: React.Dispatch<React.SetStateAction<BlogPost[]>>;
+  /** True once the live article list has been read (or failed). */
+  blogLoaded: boolean;
   pricing: Pricing;
   setPricing: React.Dispatch<React.SetStateAction<Pricing>>;
   contactInfo: ContactInfo;
@@ -273,6 +280,7 @@ export type AdminProviderMode = "admin" | "public";
 type PrerenderedSiteData = {
   testimonials: Testimonial[]; teamMembers: TeamMember[]; gallery: GalleryImage[];
   jobPositions: JobPosition[]; jobsLoaded: boolean; pricing: Pricing; contactInfo: ContactInfo;
+  blogPosts?: BlogPost[]; blogLoaded?: boolean;
 };
 const prerenderedSiteData = typeof window !== "undefined"
   ? (window as unknown as { __SITE_DATA__?: PrerenderedSiteData }).__SITE_DATA__
@@ -293,6 +301,8 @@ export const AdminProvider = ({ children, mode = "admin" }: { children: ReactNod
   const [submissions, setSubmissionsState] = useState<ContactSubmission[]>([]);
   const [jobPositions, setJobPositionsState] = useState<JobPosition[]>(built?.jobPositions ?? defaultJobPositions);
   const [jobsLoaded, setJobsLoaded] = useState(!isPublic || !!built?.jobsLoaded);
+  const [blogPosts, setBlogPostsState] = useState<BlogPost[]>(built?.blogPosts ?? DEFAULT_BLOG_POSTS);
+  const [blogLoaded, setBlogLoaded] = useState(!isPublic || !!built?.blogLoaded);
   const [pricing, setPricingState] = useState<Pricing>(built?.pricing ?? defaultPricing);
   const [contactInfo, setContactInfoState] = useState<ContactInfo>(built?.contactInfo ?? defaultContactInfo);
   // Public pages start with a blank placeholder (not the stock defaults) so the stock photo
@@ -309,8 +319,8 @@ export const AdminProvider = ({ children, mode = "admin" }: { children: ReactNod
   useEffect(() => {
     if (!isPublic || !navigator.webdriver) return;
     (window as unknown as { __SITE_DATA_SNAPSHOT__: PrerenderedSiteData }).__SITE_DATA_SNAPSHOT__ =
-      { testimonials, teamMembers, gallery, jobPositions, jobsLoaded, pricing, contactInfo };
-  }, [isPublic, testimonials, teamMembers, gallery, jobPositions, jobsLoaded, pricing, contactInfo]);
+      { testimonials, teamMembers, gallery, jobPositions, jobsLoaded, pricing, contactInfo, blogPosts, blogLoaded };
+  }, [isPublic, testimonials, teamMembers, gallery, jobPositions, jobsLoaded, pricing, contactInfo, blogPosts, blogLoaded]);
 
   // ── Public site: read each small document once (no live listeners, no auth) ──
   useEffect(() => {
@@ -322,6 +332,7 @@ export const AdminProvider = ({ children, mode = "admin" }: { children: ReactNod
     readOnce<Testimonial[]>("testimonials", setTestimonialsState);
     readOnce<GalleryImage[]>("gallery", setGalleryState);
     readOnce<JobPosition[]>("jobPositions", setJobPositionsState).finally(() => setJobsLoaded(true));
+    readOnce<BlogPost[]>("blogPosts", setBlogPostsState).finally(() => setBlogLoaded(true));
     readOnce<ContactInfo>("contactInfo", setContactInfoState);
     readOnce<Pricing>("pricing", setPricingState);
   }, [isPublic]);
@@ -433,6 +444,8 @@ export const AdminProvider = ({ children, mode = "admin" }: { children: ReactNod
         initMissingDoc("services", defaultServices).catch(console.error);
         initMissingDoc("submissions", []).catch(console.error);
         initMissingDoc("jobPositions", defaultJobPositions).catch(console.error);
+        // First sign-in after the blog moved to Admin: copy the starter articles into Firestore.
+        initMissingDoc("blogPosts", DEFAULT_BLOG_POSTS.map(p => ({ ...p, id: p.slug, published: true }))).catch(console.error);
         initMissingDoc("contactInfo", defaultContactInfo).catch(console.error);
         initMissingDoc("pricing", defaultPricing).catch(console.error);
         // siteImages are stored per-key in the "siteImageData" collection — no bulk init needed
@@ -463,6 +476,9 @@ export const AdminProvider = ({ children, mode = "admin" }: { children: ReactNod
       const unsubPositions = onSnapshot(doc(fullDb, "appData", "jobPositions"), (d) => {
         if (d.exists()) setJobPositionsState(d.data().data);
       });
+      const unsubBlog = onSnapshot(doc(fullDb, "appData", "blogPosts"), (d) => {
+        if (d.exists()) setBlogPostsState(d.data().data);
+      });
       const unsubContact = onSnapshot(doc(fullDb, "appData", "contactInfo"), (d) => {
         if (d.exists()) setContactInfoState(d.data().data);
       });
@@ -483,7 +499,7 @@ export const AdminProvider = ({ children, mode = "admin" }: { children: ReactNod
       });
       unsubListeners = () => {
         unsubTestimonials(); unsubTeam(); unsubGallery(); unsubServices();
-        unsubPositions(); unsubContact(); unsubPricing(); unsubImages();
+        unsubPositions(); unsubBlog(); unsubContact(); unsubPricing(); unsubImages();
       };
     }).catch(console.error);
 
@@ -543,6 +559,14 @@ export const AdminProvider = ({ children, mode = "admin" }: { children: ReactNod
     setJobPositionsState(prev => {
       const next = typeof action === "function" ? action(prev) : action;
       updateFirebase("jobPositions", next);
+      return next;
+    });
+  }, []);
+
+  const setBlogPosts = useCallback((action: React.SetStateAction<BlogPost[]>) => {
+    setBlogPostsState(prev => {
+      const next = typeof action === "function" ? action(prev) : action;
+      updateFirebase("blogPosts", next);
       return next;
     });
   }, []);
@@ -618,6 +642,7 @@ export const AdminProvider = ({ children, mode = "admin" }: { children: ReactNod
       services, setServices,
       submissions, setSubmissions, addSubmission, updateSubmission, deleteSubmission,
       jobPositions, setJobPositions, jobsLoaded,
+      blogPosts, setBlogPosts, blogLoaded,
       pricing, setPricing,
       contactInfo, setContactInfo,
       siteImages, setSiteImages,

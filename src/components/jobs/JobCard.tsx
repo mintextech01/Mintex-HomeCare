@@ -17,14 +17,10 @@ interface JobCardProps {
 // `delay` stays in the props for callers, but cards no longer appear one by one.
 export function JobCard({ job, onDetailsClick, onApplyClick }: JobCardProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-    >
+    <motion.div>
+      {/* Design audit: no scroll fade; 12px corners instead of 20px. */}
       <Card
-        className="h-full flex flex-col overflow-hidden rounded-[20px] border-0 shadow-none bg-surface transition-shadow duration-300 cursor-pointer"
+        className="h-full flex flex-col overflow-hidden rounded-xl border-0 shadow-none bg-surface transition-shadow duration-300 cursor-pointer"
         onClick={() => onDetailsClick(job)}
       >
         <CardHeader className="pb-3">
@@ -37,7 +33,7 @@ export function JobCard({ job, onDetailsClick, onApplyClick }: JobCardProps) {
             </Badge>
             {job.featured && (
               <Badge
-                className="text-xs px-2.5 py-0.5 rounded-full bg-foreground text-background border-transparent"
+                className="text-xs px-2.5 py-0.5 rounded-full bg-primary text-primary-foreground border-transparent"
                 variant="outline"
               >
                 Featured
@@ -77,7 +73,7 @@ export function JobCard({ job, onDetailsClick, onApplyClick }: JobCardProps) {
             <motion.div className="flex-1">
               <Button
                 size="sm"
-                className="w-full rounded-full font-semibold bg-foreground text-background"
+                className="w-full rounded-xl font-bold bg-primary text-primary-foreground hover:bg-primary/90"
                 onClick={(e) => {
                   e.stopPropagation();
                   onApplyClick(job);

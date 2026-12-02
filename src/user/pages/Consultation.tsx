@@ -1,5 +1,4 @@
 import { WHATSAPP_URL } from "@/config/contact";
-import { FeatureIcon } from "@/components/Feature";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useEffect, useState, type ReactNode } from "react";
 import Header from "@/components/Header";
@@ -144,19 +143,24 @@ const FreeConsultation = ({ tel, phone }: { tel: string; phone: string }) => {
 
             {/* Next steps + trust */}
             <AnimatedSection delay={0.05} className="row-start-3 lg:col-start-1 lg:row-start-2">
-              <ol className="space-y-3 mb-9 max-w-[520px]">
-                {NEXT_STEPS.map(({ icon: I, title, text }, i) => (
-                  <li key={title} className="flex gap-4 el-card p-4">
-                    <div className="relative shrink-0">
-                      <FeatureIcon icon={I} size="sm" />
-                      <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-primary text-xs font-bold text-primary-foreground flex items-center justify-center">{i + 1}</span>
-                    </div>
-                    <div>
-                      <p className="font-bold text-foreground">{title}</p>
-                      <p className="text-sm text-muted-foreground leading-relaxed">{text}</p>
-                    </div>
-                  </li>
-                ))}
+              {/* Numbered timeline with each step's icon kept (same style as the approved careers Apply panel;
+                  were 3 boxed cards with icon squares + number badges) */}
+              <ol className="mb-9 max-w-[520px]">
+                {NEXT_STEPS.map(({ icon: I, title, text }, i) => {
+                  const last = i === NEXT_STEPS.length - 1;
+                  return (
+                    <li key={title} className="flex gap-4">
+                      <div className="flex flex-col items-center">
+                        <span className="w-8 h-8 rounded-full bg-primary text-primary-foreground text-sm font-bold flex items-center justify-center shrink-0">{i + 1}</span>
+                        {!last && <span aria-hidden="true" className="w-px flex-1 min-h-[16px] bg-primary/30 my-1.5" />}
+                      </div>
+                      <div className={last ? "" : "pb-6"}>
+                        <p className="flex items-center gap-2 font-bold text-foreground pt-1"><I className="w-4 h-4 text-primary" aria-hidden="true" /> {title}</p>
+                        <p className="text-sm text-muted-foreground leading-relaxed mt-1">{text}</p>
+                      </div>
+                    </li>
+                  );
+                })}
               </ol>
 
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -172,13 +176,15 @@ const FreeConsultation = ({ tel, phone }: { tel: string; phone: string }) => {
 
             {/* The form */}
             <AnimatedSection delay={0.1} className="row-start-2 lg:col-start-2 lg:row-start-1 lg:row-span-2">
-              <div className="el-card rounded-[28px] p-2">
-                <div className="rounded-[20px] bg-foreground text-background px-6 sm:px-8 py-6">
-                  <p className="text-sm font-semibold text-background/60 mb-1">Takes about 1 minute</p>
-                  <h2 className="text-xl sm:text-2xl font-bold">Tell us how we can help</h2>
+              {/* One clean white card: soft shadow, plain header with a divider (was a dark header block),
+                  mist-blue "Prefer to talk now?" strip at the bottom */}
+              <div className="el-card rounded-2xl overflow-hidden shadow-[0_10px_40px_-18px_rgba(34,39,46,0.25)]">
+                <div className="px-6 sm:px-8 pt-7 pb-5 border-b border-border">
+                  <p className="text-sm font-semibold text-primary mb-1">Takes about 1 minute</p>
+                  <h2 className="text-xl sm:text-2xl font-bold text-foreground">Tell us how we can help</h2>
                 </div>
 
-                <form onSubmit={handleSubmit} noValidate className="relative p-5 sm:p-7 space-y-5">
+                <form onSubmit={handleSubmit} noValidate className="relative px-6 sm:px-8 py-6 space-y-5">
                   {spamGuard.honeypotField}
                   <div>
                     <FieldLabel htmlFor="fc-name" required>Your name</FieldLabel>
@@ -233,13 +239,13 @@ const FreeConsultation = ({ tel, phone }: { tel: string; phone: string }) => {
                   </p>
                 </form>
 
-                <div className="rounded-[20px] bg-background px-5 sm:px-7 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
-                  <span className="text-muted-foreground">Prefer to talk now?</span>
+                <div className="bg-accent px-6 sm:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
+                  <span className="font-semibold text-foreground">Prefer to talk now?</span>
                   <div className="flex flex-wrap justify-center gap-2">
-                    <a href={`tel:+1${tel}`} className="inline-flex items-center gap-1.5 font-semibold rounded-full px-4 py-2 bg-accent text-accent-foreground whitespace-nowrap">
+                    <a href={`tel:+1${tel}`} className="inline-flex items-center gap-1.5 font-semibold rounded-full px-4 py-2 bg-primary text-primary-foreground whitespace-nowrap hover:bg-primary/90">
                       <Phone className="h-4 w-4" /> {phone}
                     </a>
-                    <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold rounded-full px-4 py-2 border border-border text-foreground">
+                    <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold rounded-full px-4 py-2 border border-border bg-background text-foreground hover:border-primary hover:text-primary">
                       <MessageCircle className="h-4 w-4" /> WhatsApp
                     </a>
                   </div>
@@ -253,20 +259,22 @@ const FreeConsultation = ({ tel, phone }: { tel: string; phone: string }) => {
       {/* What we can help with */}
       <section className="py-12 md:py-16 bg-surface">
         <div className="container mx-auto px-6 md:px-10">
-          <AnimatedSection className="text-center mb-10">
-            <div className="el-eyebrow mb-3">We can help with</div>
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground leading-tight">Care for every stage</h2>
-          </AnimatedSection>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-3 max-w-5xl mx-auto">
-            {SERVICE_INDEX.map((s, i) => (
-              <AnimatedSection key={s.slug} delay={Math.min(i, 5) * 0.04} className="h-full">
-                <Link to={`/services/${s.slug}`} className="group h-full flex flex-col items-center text-center gap-3 bg-background rounded-2xl px-3 py-5 transition-shadow">
-                  <FeatureIcon icon={s.icon} size="sm" />
-                  <span className="text-sm font-semibold text-foreground leading-snug">{s.name}</span>
-                </Link>
-              </AnimatedSection>
-            ))}
-          </div>
+          {/* Label hidden per audit: <div className="el-eyebrow mb-3">We can help with</div> */}
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground leading-tight mb-8">Care for every stage</h2>
+          {/* Service directory with hairlines and plain blue icons (were white tiles with icon squares) */}
+          <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-8 border-t border-border">
+            {SERVICE_INDEX.map(s => {
+              const SIcon = s.icon;
+              return (
+                <li key={s.slug} className="border-b border-border">
+                  <Link to={`/services/${s.slug}`} className="group h-full flex items-center gap-3 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">
+                    <SIcon className="w-5 h-5 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                    <span className="text-sm font-semibold text-foreground leading-snug group-hover:text-primary transition-colors">{s.name}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
     </>
@@ -293,10 +301,10 @@ const ThankYou = ({ tel, phone }: { tel: string; phone: string }) => {
     <section className="pt-32 md:pt-40 pb-16 md:pb-20 min-h-[80svh]">
       <div className="container mx-auto px-6 md:px-10">
         <AnimatedSection className="max-w-2xl mx-auto">
-          <div className="el-card rounded-[28px] text-center px-6 sm:px-12 py-12 sm:py-14">
+          {/* Same style as the careers thank-you page: blue tick (no pulsing ring), mist call box, bordered links */}
+          <div className="el-card rounded-2xl text-center px-6 sm:px-12 py-12 sm:py-14">
             <div className="relative w-24 h-24 mx-auto mb-7">
-              <div className="absolute inset-0 rounded-full animate-ping opacity-30 bg-accent" />
-              <div className="relative w-24 h-24 rounded-full flex items-center justify-center bg-foreground">
+              <div className="relative w-24 h-24 rounded-full flex items-center justify-center bg-primary">
                 <Check className="w-11 h-11 text-background" strokeWidth={3} />
               </div>
             </div>
@@ -306,8 +314,8 @@ const ThankYou = ({ tel, phone }: { tel: string; phone: string }) => {
             <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">{copy.title}</h1>
             <p className="text-muted-foreground leading-relaxed mb-8 max-w-md mx-auto">{copy.text}</p>
 
-            <div className="rounded-2xl bg-background p-5 mb-8 text-left flex flex-col sm:flex-row sm:items-center gap-4">
-              <FeatureIcon icon={Phone} size="sm" className="shrink-0" />
+            <div className="rounded-xl bg-accent p-5 mb-8 text-left flex flex-col sm:flex-row sm:items-center gap-4">
+              <Phone className="w-7 h-7 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
               <div className="flex-1">
                 <p className="font-bold text-foreground">{urgent}, call us now</p>
                 <p className="text-sm text-muted-foreground">We're available Monday to Friday, 9 AM – 5 PM.</p>
@@ -331,9 +339,9 @@ const ThankYou = ({ tel, phone }: { tel: string; phone: string }) => {
                     { to: "/about", icon: HeartPulse, label: "About MintexCare" },
                   ]
               ).map(({ to, icon: I, label }) => (
-                <Link key={label} to={to} className="group flex items-center justify-center gap-2 rounded-2xl bg-background px-4 py-3.5 text-sm font-semibold text-foreground transition-colors">
-                  <I className="h-4 w-4" /> {label}
-                  <ArrowRight className="h-3.5 w-3.5 opacity-0 -ml-1 transition-all" />
+                <Link key={label} to={to} className="group flex items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary">
+                  <I className="h-4 w-4 text-primary" /> {label}
+                  <ArrowRight className="h-3.5 w-3.5 opacity-0 -ml-1 transition-all group-hover:opacity-100 group-hover:ml-0" />
                 </Link>
               ))}
             </div>

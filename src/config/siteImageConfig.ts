@@ -26,6 +26,9 @@ const frame = (w: number, h: number, width: number): ImageFrame => ({ aspect: w 
 /** Team member cards on the About page (4:5 portraits, 3 per row) */
 export const TEAM_PHOTO_FRAME = frame(4, 5, 800);
 
+/** Blog article cover (16:9): the hero image on the article page and the image on article cards. */
+export const BLOG_COVER_FRAME = frame(16, 9, 1600);
+
 export interface SiteImageEntry {
   key: string;
   defaultUrl: string;
@@ -90,8 +93,8 @@ export const SITE_IMAGE_REGISTRY: SiteImageEntry[] = [
   {
     key: "heroLargeCenter",
     defaultUrl: "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?w=900&h=800&fit=crop&q=85",
-    label: "Large Center",
-    description: "The main large photo in the center of the hero mosaic (most prominent)",
+    label: "Large Center (not shown)",
+    description: "Old main hero photo. The hero now shows a fixed cut-out portrait (transparent image, set in code); kept so nothing is lost.",
     page: "Homepage — Hero Section",
     pageUrl: "/",
     frame: frame(1, 1, 1300),

@@ -1,34 +1,25 @@
-import { motion } from "@/lib/motion";
 import { ReactNode } from "react";
 
 interface Props {
   children: ReactNode;
   className?: string;
-  /** Kept for call-site compatibility; ignored so cards in a row appear together, not one by one. */
+  /** Kept for call-site compatibility; ignored. */
   delay?: number;
-  /** Kept for call-site compatibility; every block uses the same gentle fade-up. */
+  /** Kept for call-site compatibility; ignored. */
   from?: "bottom" | "left" | "right" | "scale" | "depth" | "flip3d" | "rotateUp" | "blur";
   duration?: number;
   once?: boolean;
 }
 
 /**
- * One calm reveal for the whole site: a short fade with a small 12px lift.
- * (Staggered delays and flip/blur/zoom effects were removed: they made the site feel like a template.)
+ * Design audit (2026-11-30): the scroll fade-up is switched off site-wide — "every block fades up
+ * on scroll" is a default of AI site builders and makes the page feel slower. Content is simply
+ * there. This wrapper now renders a plain <div> so the ~100 existing call sites keep working.
+ * The home hero keeps its own one-time entrance (it uses motion directly, not this component).
+ * To bring the fade back, restore this file from D:\MintexHomeCare\_backup-before-audit-phase1.
  */
-const hidden = { opacity: 0, y: 12 };
-const visible = { opacity: 1, y: 0 };
-
-const AnimatedSection = ({ children, className = "", duration = 0.5, once = true }: Props) => (
-  <motion.div
-    initial={hidden}
-    whileInView={visible}
-    viewport={{ once, margin: "-60px" }}
-    transition={{ duration, ease: [0.22, 1, 0.36, 1] }}
-    className={className}
-  >
-    {children}
-  </motion.div>
+const AnimatedSection = ({ children, className = "" }: Props) => (
+  <div className={className}>{children}</div>
 );
 
 export default AnimatedSection;

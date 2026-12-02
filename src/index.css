@@ -20,6 +20,17 @@
   src: url("/fonts/nunito-sans-latin-var.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* Home hero only: thin geometric sans for the big title (matches the "Healynx" reference). */
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/montserrat-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Class selector beats the global h1/p font rules, so everything inside the hero card uses it. */
+.hero-mx, .hero-mx * { font-family: "Montserrat", "Nunito Sans", Arial, sans-serif; }
 
 /* Metric-matched fallbacks: while Nunito / Nunito Sans download, text is drawn in a local
    font scaled to the same size, so headings don't re-wrap and push the page down (CLS)
@@ -415,17 +426,49 @@
     @apply block h-0.5 w-10 rounded-full bg-primary;
   }
   /* Style tile buttons: rounded rectangles, 48px minimum height. */
+  /* Pill buttons, same design as the home hero's "Request a Free Consultation":
+     fully rounded, semibold text; a trailing arrow icon sits in a round chip at the right end. */
   .el-btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl min-h-12 px-7 text-base font-bold font-sans
-           transition-colors duration-200
+    @apply inline-flex items-center justify-center gap-3 rounded-full min-h-12 px-6 py-2 text-[15px] font-semibold font-sans
+           whitespace-nowrap transition-colors duration-200
            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
   }
   /* primary = solid Mintex blue, outline = blue border + blue text, soft = mist blue + blue text */
-  .el-btn-primary { @apply el-btn bg-primary text-primary-foreground hover:bg-primary/90; }
-  .el-btn-soft    { @apply el-btn bg-accent text-primary; }
-  .el-btn-outline { @apply el-btn border-2 border-primary bg-background text-primary; }
+  .el-btn-primary { @apply el-btn bg-primary text-primary-foreground shadow-lg hover:bg-[#173F75]; }
+  .el-btn-soft    { @apply el-btn bg-accent text-primary hover:bg-[#E2EAF6]; }
+  .el-btn-outline { @apply el-btn border-2 border-primary bg-background text-primary hover:bg-accent; }
+
+  /* Trailing arrow → round chip (white on blue buttons, blue on light buttons). The button's
+     right padding shrinks so the chip sits snug inside the pill, like the hero CTA. */
+  .el-btn-primary:has(> svg:last-child),
+  .el-btn-soft:has(> svg:last-child),
+  .el-btn-outline:has(> svg:last-child) { @apply pr-2; }
+  .el-btn-primary > svg:last-child,
+  .el-btn-soft > svg:last-child,
+  .el-btn-outline > svg:last-child {
+    box-sizing: content-box;
+    width: 1rem;
+    height: 1rem;
+    padding: 0.625rem;
+    border-radius: 9999px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+  .el-btn-primary > svg:last-child { background: #FFFFFF; color: hsl(var(--primary)); }
+  .el-btn-soft > svg:last-child,
+  .el-btn-outline > svg:last-child { background: hsl(var(--primary)); color: #FFFFFF; }
+  .el-btn-primary:hover > svg:last-child,
+  .el-btn-soft:hover > svg:last-child,
+  .el-btn-outline:hover > svg:last-child { transform: translateX(2px); }
   /* Style tile card: white, hairline border, soft rounded corners */
   .el-card        { @apply rounded-[20px] bg-card border border-border; }
+  /* Audit Phase 1: plain text link (blue, underline on hover) used instead of a soft pill button
+     where a section only needs a quiet "read more". Still 48px tall for touch. */
+  .el-link {
+    @apply inline-flex items-center gap-2 min-h-12 text-base font-bold font-sans text-primary
+           underline-offset-4 decoration-2 hover:underline
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm;
+  }
 }
 
 /* ════════════════════════════════════════

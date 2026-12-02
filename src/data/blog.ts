@@ -1,6 +1,10 @@
 /**
- * Blog / Care Articles (/blog, /blog/{slug}). Starter articles drafted for MintexCare to review.
- * Keep content general (no statistics, prices or coverage claims) and add new posts at the top.
+ * Blog / Care Articles (/blog, /blog/{slug}).
+ *
+ * Articles are managed in Admin → Blog Articles and stored in Firestore (appData/blogPosts).
+ * The posts below are only the STARTING CONTENT: they seed that document the first time the
+ * admin signs in, and the public site shows them until Firestore has loaded. After that, edit
+ * articles in Admin, not here.
  */
 export interface BlogSection {
   heading: string;
@@ -9,6 +13,17 @@ export interface BlogSection {
 }
 
 export interface BlogPost {
+  /** Stable id (set by Admin). The starter posts use their slug. */
+  id?: string;
+  /** false = draft, hidden from the site. Missing = published (starter posts). */
+  published?: boolean;
+  /**
+   * Cover image fingerprint. The image itself is stored like the other site photos, in
+   * siteImageData/blog-{id} (see blogCoverKey), so the article list stays small. Missing = no cover.
+   */
+  coverFp?: string;
+  /** Byline. Missing = "MintexCare Care Team". */
+  author?: string;
   slug: string;
   title: string;
   /** Meta description and card summary. */
@@ -23,7 +38,7 @@ export interface BlogPost {
   related: { to: string; label: string }[];
 }
 
-export const BLOG_POSTS: BlogPost[] = [
+export const DEFAULT_BLOG_POSTS: BlogPost[] = [
   {
     slug: "signs-aging-parent-needs-help-at-home",
     title: "10 Signs Your Aging Parent May Need Help at Home",
@@ -206,6 +221,27 @@ export const BLOG_POSTS: BlogPost[] = [
   },
 ];
 
-export const BLOG_PATHS = ["/blog", ...BLOG_POSTS.map(p => `/blog/${p.slug}`)];
+export const DEFAULT_AUTHOR = "MintexCare Care Team";
 
-export const postBySlug = (slug: string) => BLOG_POSTS.find(p => p.slug === slug);
+/** Firestore siteImageData document that holds an article's cover image. */
+export const blogCoverKey = (post: Pick<BlogPost, "id" | "slug">) => `blog-${post.id ?? post.slug}`;
+
+export const BLOG_PATH = "/blog";
+export const BLOG_PATH_PREFIX = "/blog/";
+
+/** URL-safe slug from a title: "Home Care & You" -> "home-care-and-you". */
+export const slugifyTitle = (s: string) =>
+  s.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80) || "article";
+
+/** Estimated reading time (about 200 words a minute, at least 1). */
+export const estimateReadMinutes = (p: Pick<BlogPost, "intro" | "sections">) => {
+  const text = [p.intro, ...p.sections.flatMap(s => [s.heading, ...(s.paragraphs ?? []), ...(s.list ?? [])])].join(" ");
+  return Math.max(1, Math.round(text.split(/\s+/).filter(Boolean).length / 200));
+};
+
+/** Articles shown on the site: published only, newest first. */
+export const publishedPosts = (posts: BlogPost[]) =>
+  posts.filter(p => p.published !== false).slice().sort((a, b) => b.date.localeCompare(a.date));
+
+export const postBySlug = (posts: BlogPost[], slug: string) =>
+  publishedPosts(posts).find(p => p.slug === slug);

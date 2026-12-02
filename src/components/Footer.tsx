@@ -1,5 +1,4 @@
 import { OFFICE_HOURS } from "@/config/contact";
-import { FeatureIcon } from "@/components/Feature";
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Facebook, Instagram, Clock, ShieldCheck } from "lucide-react";
 import { useAdmin } from "@/contexts/AdminContext";
@@ -21,20 +20,20 @@ const Footer = () => {
             </Link>
             <p className="text-sm italic mb-4 text-muted-foreground">Care you can believe in</p>
             <p className="text-sm text-foreground/75 leading-relaxed">MintexCare is a trusted home healthcare agency based in New Jersey, providing compassionate, high-quality care to individuals in the comfort of their own homes.</p>
-            <Link to="/about/why-mintexcare" className="mt-5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-background border border-border text-foreground transition-colors">
+            <Link to="/about/why-mintexcare" className="mt-5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-background border border-border text-foreground transition-colors hover:border-primary hover:text-primary">
               <ShieldCheck className="h-4 w-4 shrink-0 text-primary" /> Licensed by the State of New Jersey
             </Link>
             <div className="flex gap-3 mt-5">
-              <a href={contactInfo.facebookUrl || "https://www.facebook.com/profile.php?id=61566851474928"} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="h-10 w-10 rounded-full bg-background border border-border flex items-center justify-center transition-colors"><Facebook className="h-4 w-4" /></a>
-              <a href={contactInfo.instagramUrl || "https://www.instagram.com/mintexhomecare/"} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="h-10 w-10 rounded-full bg-background border border-border flex items-center justify-center transition-colors"><Instagram className="h-4 w-4" /></a>
+              <a href={contactInfo.facebookUrl || "https://www.facebook.com/profile.php?id=61566851474928"} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="h-10 w-10 rounded-full bg-background border border-border flex items-center justify-center transition-colors hover:border-primary hover:text-primary"><Facebook className="h-4 w-4" /></a>
+              <a href={contactInfo.instagramUrl || "https://www.instagram.com/mintexhomecare/"} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="h-10 w-10 rounded-full bg-background border border-border flex items-center justify-center transition-colors hover:border-primary hover:text-primary"><Instagram className="h-4 w-4" /></a>
             </div>
           </div>
 
           <div>
             <h3 className="font-serif text-lg font-semibold mb-5">Quick Links</h3>
             <ul className="space-y-2.5 text-sm text-foreground/75">
-              {[["Home", "/"], ["About Us", "/about"], ["Services", "/services"], ["Facility Staffing", "/facility-staffing"], ["Areas We Serve", "/areas-we-serve"], ["How It Works", "/how-it-works"], ["FAQ", "/faq"], ["Careers", "/careers"], ["Contact", "/contact"]].map(([label, href]) => (
-                <li key={label}><Link to={href} className="underline-offset-4 transition-colors">{label}</Link></li>
+              {[["Home", "/"], ["About Us", "/about"], ["Services", "/services"], ["Facility Staffing", "/facility-staffing"], ["Areas We Serve", "/areas-we-serve"], ["How It Works", "/how-it-works"], ["FAQ", "/faq"], ["Insights", "/blog"],["Careers", "/careers"], ["Contact", "/contact"]].map(([label, href]) => (
+                <li key={label}><Link to={href} className="underline-offset-4 transition-colors hover:text-primary">{label}</Link></li>
               ))}
             </ul>
           </div>
@@ -43,29 +42,30 @@ const Footer = () => {
             <h3 className="font-serif text-lg font-semibold mb-5">Our Services</h3>
             <ul className="space-y-2.5 text-sm text-foreground/75">
               {["personal-care", "companion-care", "live-in-24-hour-care", "skilled-nursing", "post-surgery-care", "respite-care"].map(slug => (
-                <li key={slug}><Link to={`/services/${slug}`} className="underline-offset-4 transition-colors">{serviceBySlug(slug)?.name}</Link></li>
+                <li key={slug}><Link to={`/services/${slug}`} className="underline-offset-4 transition-colors hover:text-primary">{serviceBySlug(slug)?.name}</Link></li>
               ))}
-              <li><Link to="/services" className="font-semibold text-primary underline-offset-4">All services →</Link></li>
+              <li><Link to="/services" className="font-semibold text-primary underline-offset-4 hover:underline">All services →</Link></li>
             </ul>
           </div>
 
           <div>
             <h3 className="font-serif text-lg font-semibold mb-5">Contact Info</h3>
+            {/* Plain blue icons (were small icon squares), same as the approved home Contact list */}
             <ul className="space-y-4 text-sm text-foreground/75">
               <li className="flex items-start gap-3">
-                <FeatureIcon icon={Phone} size="xs" className="shrink-0" />
-                <div className="pt-1"><a href={`tel:+1${phoneLink}`} className="font-semibold text-foreground underline-offset-4">{contactInfo.phone}</a><br />Fax: {contactInfo.fax}</div>
+                <Phone className="h-4 w-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <div><a href={`tel:+1${phoneLink}`} className="font-bold text-primary underline-offset-4 hover:underline">{contactInfo.phone}</a><br />Fax: {contactInfo.fax}</div>
               </li>
-              <li className="flex items-center gap-3">
-                <FeatureIcon icon={Mail} size="xs" className="shrink-0" />
-                <a href={`mailto:${contactInfo.email}`} className="break-all underline-offset-4">{contactInfo.email}</a>
+              <li className="flex items-start gap-3">
+                <Mail className="h-4 w-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <a href={`mailto:${contactInfo.email}`} className="break-all underline-offset-4 hover:text-primary transition-colors">{contactInfo.email}</a>
               </li>
-              <li className="flex items-center gap-3">
-                <FeatureIcon icon={MapPin} size="xs" className="shrink-0" />
+              <li className="flex items-start gap-3">
+                <MapPin className="h-4 w-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
                 {contactInfo.address}
               </li>
-              <li className="flex items-center gap-3">
-                <FeatureIcon icon={Clock} size="xs" className="shrink-0" />
+              <li className="flex items-start gap-3">
+                <Clock className="h-4 w-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
                 {OFFICE_HOURS}
               </li>
             </ul>
@@ -75,13 +75,13 @@ const Footer = () => {
         {/* Service area: every county page, one click from any page. */}
         <div className="mt-12 pt-8 border-t border-border">
           <div className="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
-            <Link to="/areas-we-serve" className="inline-flex items-center gap-2 font-serif text-base font-semibold shrink-0 transition-colors">
+            <Link to="/areas-we-serve" className="inline-flex items-center gap-2 font-serif text-base font-semibold shrink-0 transition-colors hover:text-primary">
               <MapPin className="h-4 w-4 text-primary" /> Serving 12 NJ Counties
             </Link>
             <ul className="flex flex-wrap gap-2">
               {COUNTIES.map(c => (
                 <li key={c.slug}>
-                  <Link to={`/areas-we-serve/${c.slug}`} className="inline-block rounded-full px-3 py-1 text-xs font-medium bg-background border border-border text-foreground/80 transition-colors">
+                  <Link to={`/areas-we-serve/${c.slug}`} className="inline-block rounded-full px-3 py-1 text-xs font-medium bg-background border border-border text-foreground/80 transition-colors hover:border-primary hover:text-primary">
                     {c.name}
                   </Link>
                 </li>
@@ -96,7 +96,7 @@ const Footer = () => {
           <p>© 2026 MintexCare. All Rights Reserved.</p>
           <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
             {[["Privacy Policy", "/privacy-policy"], ["Terms of Service", "/terms"], ["HIPAA Notice", "/hipaa-notice"], ["Accessibility", "/accessibility"], ["Non-Discrimination", "/non-discrimination"]].map(([label, href]) => (
-              <Link key={href} to={href} className="transition-colors">{label}</Link>
+              <Link key={href} to={href} className="transition-colors hover:text-primary">{label}</Link>
             ))}
           </div>
         </div>

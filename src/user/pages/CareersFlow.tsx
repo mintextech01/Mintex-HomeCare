@@ -1,4 +1,3 @@
-import { FeatureIcon } from "@/components/Feature";
 import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
 import { useEffect, useMemo, type ReactNode } from "react";
 import Header from "@/components/Header";
@@ -56,21 +55,30 @@ const Pill = ({ icon: Icon, children }: { icon: typeof Briefcase; children: Reac
   </div>
 );
 
+/** Same look as the approved Apply panel on /careers: mist blue, blue numbered timeline, blue phone. Icons kept. */
 const HiringStepsCard = ({ tel, phone }: { tel: string; phone: string }) => (
-  <div className="rounded-[28px] p-7 bg-foreground text-background">
-    <FeatureIcon icon={Briefcase} size="md" onDark className="mb-6" />
+  <div className="rounded-2xl p-7 bg-accent text-foreground">
+    <Briefcase className="w-9 h-9 mb-5 text-primary" strokeWidth={1.5} aria-hidden="true" />
     <h3 className="text-xl font-bold mb-5 leading-snug">Our hiring process</h3>
-    <ol className="space-y-3.5 mb-7">
-      {HIRING_STEPS.map(({ icon: I, label }, i) => (
-        <li key={label} className="flex items-center gap-3 text-base text-background/85">
-          <span className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-xs font-bold bg-background/15">{i + 1}</span>
-          <I className="w-4 h-4 shrink-0" /> {label}
-        </li>
-      ))}
+    <ol className="mb-7">
+      {HIRING_STEPS.map(({ icon: I, label }, i) => {
+        const last = i === HIRING_STEPS.length - 1;
+        return (
+          <li key={label} className="flex gap-3.5">
+            <div className="flex flex-col items-center">
+              <span className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-xs font-bold bg-primary text-primary-foreground">{i + 1}</span>
+              {!last && <span aria-hidden="true" className="w-px flex-1 min-h-[14px] bg-primary/30 my-1" />}
+            </div>
+            <span className={`flex items-center gap-2 text-sm font-semibold pt-1 ${last ? "" : "pb-3"}`}>
+              <I className="w-4 h-4 shrink-0 text-primary" aria-hidden="true" /> {label}
+            </span>
+          </li>
+        );
+      })}
     </ol>
-    <div className="pt-5 border-t border-background/15">
-      <p className="text-background/60 text-xs mb-1">Questions? Call our hiring team</p>
-      <a href={`tel:+1${tel}`} className="text-lg font-bold">{phone}</a>
+    <div className="pt-5 border-t border-primary/15">
+      <p className="text-muted-foreground text-xs mb-1">Questions? Call our hiring team</p>
+      <a href={`tel:+1${tel}`} className="text-xl font-bold text-primary hover:underline underline-offset-4">{phone}</a>
     </div>
   </div>
 );
@@ -118,28 +126,27 @@ const OpenPositions = () => {
       {/* Why join */}
       <section className="py-14 md:py-20 bg-surface">
         <div className="container mx-auto px-6 md:px-10">
-          <AnimatedSection className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
-              <div className="el-eyebrow mb-3">Why MintexCare</div>
+              {/* Label hidden per audit: <div className="el-eyebrow mb-3">Why MintexCare</div> */}
               <h2 className="text-3xl md:text-4xl font-bold text-foreground leading-tight">What you can expect</h2>
             </div>
-            <Link to="/careers" className="el-btn-outline group self-start md:self-auto">
-              Why work with us <ArrowRight className="h-4 w-4 transition-transform" />
+            <Link to="/careers" className="el-link group self-start md:self-auto">
+              Why work with us <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
-          </AnimatedSection>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-            {benefitsData.map(({ id, icon: I, title, description }, i) => (
-              <AnimatedSection key={id} delay={Math.min(i, 4) * 0.05} className="h-full">
-                <div className="h-full flex gap-4 bg-background rounded-[20px] p-6">
-                  <FeatureIcon icon={I} size="sm" className="shrink-0" />
-                  <div>
-                    <p className="font-bold text-foreground mb-1">{title}</p>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
-                  </div>
-                </div>
-              </AnimatedSection>
-            ))}
           </div>
+          {/* Open list with hairlines, plain blue icons (were white cards with icon squares) */}
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 border-t border-border">
+            {benefitsData.map(({ id, icon: I, title, description }) => (
+              <li key={id} className="flex gap-4 py-6 border-b border-border">
+                <I className="w-6 h-6 text-primary shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
+                <div>
+                  <p className="font-bold text-foreground mb-1">{title}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>
@@ -275,34 +282,29 @@ const JobDetail = ({ tel, phone }: { tel: string; phone: string }) => {
         <div className="container mx-auto px-6 md:px-10">
           <div className="grid lg:grid-cols-[1fr_360px] gap-5 xl:gap-8 items-start">
             <div className="space-y-4 min-w-0">
-              <AnimatedSection>
-                <article className="bg-background rounded-[28px] p-6 md:p-9">
+              {/* One white document panel with the three parts split by hairlines (were three 28px cards) */}
+              <div className="bg-background rounded-xl border border-border divide-y divide-border">
+                <article className="p-6 md:p-9">
                   <h2 className="text-xl md:text-2xl font-bold text-foreground mb-4">About the role</h2>
                   <p className="text-muted-foreground leading-relaxed whitespace-pre-line">{p.description}</p>
                 </article>
-              </AnimatedSection>
-              <AnimatedSection>
-                <article className="bg-background rounded-[28px] p-6 md:p-9">
+                <article className="p-6 md:p-9">
                   <h2 className="text-xl md:text-2xl font-bold text-foreground mb-5">Requirements</h2>
                   <ul className="space-y-3">
                     {job.requirements.map(r => (
-                      <li key={r} className="flex items-start gap-3 text-foreground/85 leading-relaxed">
-                        <span className="h-5 w-5 rounded-full bg-accent flex items-center justify-center shrink-0 mt-0.5">
-                          <Check className="h-3 w-3 text-accent-foreground" strokeWidth={3} />
-                        </span>
+                      <li key={r} className="flex items-start gap-3 text-foreground leading-relaxed">
+                        <Check className="h-4 w-4 text-primary shrink-0 mt-1" strokeWidth={2.5} aria-hidden="true" />
                         {r}
                       </li>
                     ))}
                   </ul>
                 </article>
-              </AnimatedSection>
-              <AnimatedSection>
-                <article className="bg-background rounded-[28px] p-6 md:p-9">
+                <article className="p-6 md:p-9">
                   <h2 className="text-xl md:text-2xl font-bold text-foreground mb-6">Why work at MintexCare</h2>
                   <div className="grid sm:grid-cols-2 gap-5">
                     {benefitsData.map(({ id, icon: I, title, description }) => (
                       <div key={id} className="flex gap-3">
-                        <FeatureIcon icon={I} size="sm" className="shrink-0" />
+                        <I className="w-5 h-5 text-primary shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
                         <div>
                           <p className="font-bold text-foreground text-sm">{title}</p>
                           <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
@@ -311,20 +313,18 @@ const JobDetail = ({ tel, phone }: { tel: string; phone: string }) => {
                     ))}
                   </div>
                 </article>
-              </AnimatedSection>
+              </div>
             </div>
 
             {/* Sticky summary */}
             <aside className="space-y-4 lg:sticky lg:top-32">
-              <div className="bg-background rounded-[28px] p-6">
+              <div className="bg-background rounded-xl border border-border p-6">
                 <p className="text-sm font-semibold text-muted-foreground mb-1">Job summary</p>
-                <p className="text-lg font-bold text-foreground mb-5 leading-snug">{p.title}</p>
-                <dl className="space-y-4 mb-6">
+                <p className="text-lg font-bold text-foreground mb-4 leading-snug">{p.title}</p>
+                <dl className="mb-6 border-t border-border">
                   {facts.map(({ icon: I, label, value }) => (
-                    <div key={label} className="flex gap-3">
-                      <div className="w-9 h-9 rounded-full bg-surface flex items-center justify-center shrink-0">
-                        <I className="w-4 h-4 text-primary" />
-                      </div>
+                    <div key={label} className="flex gap-3 py-3 border-b border-border">
+                      <I className="w-4 h-4 text-primary shrink-0 mt-1" aria-hidden="true" />
                       <div>
                         <dt className="text-sm text-muted-foreground">{label}</dt>
                         <dd className="text-sm font-semibold text-foreground">{value}</dd>
@@ -347,24 +347,23 @@ const JobDetail = ({ tel, phone }: { tel: string; phone: string }) => {
       {others.length > 0 && (
         <section className="py-12 md:py-16">
           <div className="container mx-auto px-6 md:px-10">
-            <AnimatedSection className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
               <h2 className="text-2xl md:text-3xl font-bold text-foreground leading-tight">Other open positions</h2>
-              <Link to="/careers/jobs" className="el-btn-outline group self-start md:self-auto">
-                All open positions <ArrowRight className="h-4 w-4 transition-transform" />
+              <Link to="/careers/jobs" className="el-link group self-start md:self-auto">
+                All open positions <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
-            </AnimatedSection>
+            </div>
+            {/* Job cards kept (clickable listings) — 12px corners, blue hover */}
             <div className="grid md:grid-cols-3 gap-5">
-              {others.map(({ position: o, slug: s }, i) => (
-                <AnimatedSection key={s} delay={i * 0.06} className="h-full">
-                  <Link to={jobUrl(s)} className="group h-full flex flex-col el-card rounded-[20px] p-6 transition-shadow duration-300">
-                    <span className="self-start text-xs font-semibold bg-accent text-accent-foreground rounded-full px-3 py-1 mb-4">{o.type}</span>
-                    <span className="text-lg font-bold text-foreground mb-2 transition-colors">{o.title}</span>
-                    <span className="text-sm text-muted-foreground leading-relaxed line-clamp-3 flex-1">{o.description}</span>
-                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground mt-5">
-                      View job <ChevronRight className="h-4 w-4 transition-transform" />
-                    </span>
-                  </Link>
-                </AnimatedSection>
+              {others.map(({ position: o, slug: s }) => (
+                <Link key={s} to={jobUrl(s)} className="group h-full flex flex-col el-card rounded-xl p-6 transition-colors hover:border-primary">
+                  <span className="self-start text-xs font-semibold bg-accent text-accent-foreground rounded-full px-3 py-1 mb-4">{o.type}</span>
+                  <span className="text-lg font-bold text-foreground mb-2 transition-colors group-hover:text-primary">{o.title}</span>
+                  <span className="text-sm text-muted-foreground leading-relaxed line-clamp-3 flex-1">{o.description}</span>
+                  <span className="inline-flex items-center gap-1.5 text-base font-bold text-primary mt-4">
+                    View job <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </Link>
               ))}
             </div>
           </div>
@@ -407,9 +406,9 @@ const Apply = ({ tel, phone }: { tel: string; phone: string }) => {
         <div className="container mx-auto px-6 md:px-10">
           <div className="grid lg:grid-cols-[1fr_340px] gap-5 lg:gap-8 items-start max-w-6xl mx-auto">
             <AnimatedSection>
-              <div className="el-card rounded-[28px] p-6 sm:p-8 md:p-10">
-                <div className="el-eyebrow mb-3">Application form</div>
-                <h2 className="text-2xl font-bold text-foreground mb-7">Tell us about yourself</h2>
+              <div className="el-card rounded-2xl p-6 sm:p-8 md:p-10 shadow-[0_10px_40px_-18px_rgba(34,39,46,0.25)]">
+                {/* Label hidden per audit: <div className="el-eyebrow mb-3">Application form</div> */}
+                <h2 className="text-2xl font-bold text-foreground mb-7 pb-6 border-b border-border">Tell us about yourself</h2>
                 {/* Wait for the live job list so a ?position= link selects the right job. */}
                 {jobsLoaded
                   ? <ApplicationForm key={preset} initialPosition={preset} idPrefix="apply" />
@@ -418,9 +417,9 @@ const Apply = ({ tel, phone }: { tel: string; phone: string }) => {
             </AnimatedSection>
             <aside className="space-y-4 lg:sticky lg:top-32">
               <HiringStepsCard tel={tel} phone={phone} />
-              <Link to="/careers/jobs" className="flex items-center justify-between gap-3 el-card rounded-2xl px-5 py-4 transition-colors text-sm font-semibold text-foreground">
-                <span className="flex items-center gap-2"><Briefcase className="h-4 w-4" /> See all open positions</span>
-                <ArrowRight className="h-4 w-4" />
+              <Link to="/careers/jobs" className="group flex items-center justify-between gap-3 el-card rounded-xl px-5 py-4 transition-colors text-sm font-semibold text-foreground hover:border-primary hover:text-primary">
+                <span className="flex items-center gap-2"><Briefcase className="h-4 w-4 text-primary" /> See all open positions</span>
+                <ArrowRight className="h-4 w-4 text-primary transition-transform group-hover:translate-x-0.5" />
               </Link>
             </aside>
           </div>
@@ -442,10 +441,9 @@ const Thanks = ({ tel, phone }: { tel: string; phone: string }) => {
     <section className="pt-32 md:pt-40 pb-16 md:pb-20 min-h-[80svh]">
       <div className="container mx-auto px-6 md:px-10">
         <AnimatedSection className="max-w-2xl mx-auto">
-          <div className="el-card rounded-[28px] text-center px-6 sm:px-12 py-12 sm:py-14">
+          <div className="el-card rounded-2xl text-center px-6 sm:px-12 py-12 sm:py-14">
             <div className="relative w-24 h-24 mx-auto mb-7">
-              <div className="absolute inset-0 rounded-full animate-ping opacity-30 bg-accent" />
-              <div className="relative w-24 h-24 rounded-full flex items-center justify-center bg-foreground">
+              <div className="relative w-24 h-24 rounded-full flex items-center justify-center bg-primary">
                 <Check className="w-11 h-11 text-background" strokeWidth={3} />
               </div>
             </div>
@@ -456,12 +454,12 @@ const Thanks = ({ tel, phone }: { tel: string; phone: string }) => {
               Our hiring team reviews every application and responds within 3–5 business days.
             </p>
 
-            <div className="text-left rounded-2xl bg-background p-5 sm:p-6 mb-8">
+            <div className="text-left rounded-xl bg-accent p-5 sm:p-6 mb-8">
               <p className="text-sm font-semibold text-muted-foreground mb-4">What happens next</p>
               <ol className="grid sm:grid-cols-3 gap-4">
                 {HIRING_STEPS.slice(1).map(({ icon: I, label }, i) => (
                   <li key={label} className="flex sm:flex-col items-center sm:items-start gap-3">
-                    <FeatureIcon icon={I} size="sm" className="shrink-0" />
+                    <I className="w-6 h-6 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
                     <span className="text-sm font-semibold text-foreground"><span className="text-primary">{i + 1}.</span> {label}</span>
                   </li>
                 ))}
@@ -472,7 +470,7 @@ const Thanks = ({ tel, phone }: { tel: string; phone: string }) => {
               <Link to="/careers/jobs" className="el-btn-primary">
                 <Users className="h-4 w-4" /> See other openings
               </Link>
-              <Link to="/" className="el-btn bg-background text-foreground">
+              <Link to="/" className="el-btn-outline">
                 <Home className="h-4 w-4" /> Back to home
               </Link>
             </div>

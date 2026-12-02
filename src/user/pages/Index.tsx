@@ -1,5 +1,4 @@
 import HeroSection from "@/components/home/HeroSection";
-import StatsSection from "@/components/home/StatsSection";
 import AboutSection from "@/components/home/AboutSection";
 import ServicesSection from "@/components/home/ServicesSection";
 import NursingSection from "@/components/home/NursingSection";
@@ -17,19 +16,18 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import AccessibilityButton from "@/components/AccessibilityButton";
 import { usePageImages } from "@/hooks/usePageImages";
 
-const HERO_IMAGE_KEYS = ["heroLargeCenter", "heroTopLeft", "heroBottomLeft", "heroBottomRight"] as const;
+// The hero portrait is a fixed file in /public. The old photo band under the hero
+// (heroTopLeft / heroBottomLeft / heroBottomRight) was removed, so those images are never fetched.
+const HERO_BAND_KEYS = ["heroTopLeft", "heroBottomLeft", "heroBottomRight"] as const;
 
 const Index = () => {
-  // The hero photos are only displayed on large screens (lg:), so phones and tablets skip them.
-  const heroPhotosShown = window.matchMedia("(min-width: 1024px)").matches;
-  usePageImages("/", HERO_IMAGE_KEYS, heroPhotosShown ? [] : HERO_IMAGE_KEYS);
+  usePageImages("/", [], HERO_BAND_KEYS);
 
   return (
     <>
       <Header />
       <main className="theme-el overflow-x-hidden">
         <HeroSection />
-        <StatsSection />
         <AboutSection />
         <ServicesSection />
         <NursingSection />

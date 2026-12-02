@@ -1,90 +1,74 @@
-import { FeatureIcon } from "@/components/Feature";
-import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { motion, useInView } from "@/lib/motion";
-import { PhoneCall, ClipboardCheck, FileText, HeartPulse, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const steps = [
   {
-    icon: PhoneCall,
     title: "Contact Us",
     desc: "Call us or fill out our online form to tell us about your care needs.",
   },
   {
-    icon: ClipboardCheck,
     title: "Free Consultation",
     desc: "We'll schedule a complimentary in-home assessment to understand your requirements.",
   },
   {
-    icon: FileText,
     title: "Custom Care Plan",
     desc: "Our team creates a personalized care plan tailored to your loved one's needs.",
   },
   {
-    icon: HeartPulse,
     title: "Care Begins",
     desc: "A matched, qualified caregiver starts providing compassionate care at home.",
   },
 ];
 
-const HowItWorksSection = () => {
-  const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+/**
+ * Audit Phase 1: the steps are a real sequence, so the number is the design — big blue 1–4 joined
+ * by a line, no icon squares, no cards, no "Step N" pills, no scroll fades.
+ * Label "Our process" hidden (kept in a comment). Wording unchanged.
+ */
+const HowItWorksSection = () => (
+  <section className="py-14 md:py-20 bg-surface">
+    <div className="container mx-auto px-6 md:px-10">
 
-  return (
-    <section ref={ref} className="py-14 md:py-20 bg-surface">
-      <div className="container mx-auto px-6 md:px-10">
+      {/* ── Header ── */}
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10 md:mb-14">
+        {/* Label hidden per audit: <div className="el-eyebrow mb-3">Our process</div> */}
+        <h2 className="text-3xl md:text-[2.625rem] font-serif font-bold text-foreground leading-tight">
+          How to get started
+        </h2>
+        <Link to="/how-it-works" className="el-link group self-start md:self-auto">
+          See How Home Care Works <ArrowRight className="h-4 w-4 flex-shrink-0 transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      </div>
 
-        {/* ── Header ── */}
-        <div className="flex items-end justify-between gap-6 mb-12 md:mb-14">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.65 }}
-          >
-            <div className="el-eyebrow mb-3">Our process</div>
-            <h2 className="text-3xl md:text-[2.625rem] font-serif font-bold text-foreground leading-tight">
-              How to get started
-            </h2>
-          </motion.div>
-        </div>
-
-        {/* ── Steps ── */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-          {steps.map((step, i) => {
-            const Icon = step.icon;
-            return (
-              <motion.div
-                key={step.title}
-                initial={{ opacity: 0, y: 12 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                className="rounded-[20px] bg-background p-6 md:p-7"
-              >
-                <div className="flex items-center justify-between gap-3 mb-6">
-                  <FeatureIcon icon={Icon} />
-                  <span className="rounded-full bg-accent px-3.5 py-1 text-sm font-bold text-primary">Step {i + 1}</span>
-                </div>
+      {/* ── Steps: numbers on a line (row on desktop, column with a side line on phones) ── */}
+      <ol className="grid lg:grid-cols-4 gap-0 lg:gap-8">
+        {steps.map((step, i) => {
+          const last = i === steps.length - 1;
+          return (
+            <li key={step.title} className="relative flex lg:block gap-5 pb-8 lg:pb-0">
+              {/* number + connecting line */}
+              <div className="flex flex-col lg:flex-row items-center lg:gap-4 lg:mb-5 shrink-0">
+                <span className="font-serif font-bold text-primary leading-none text-5xl md:text-6xl w-10 text-center lg:w-auto lg:text-left">
+                  <span className="sr-only">Step </span>{i + 1}
+                </span>
+                {!last && (
+                  <span aria-hidden="true" className="flex-1 w-0.5 lg:w-auto lg:h-0.5 mt-3 lg:mt-0 bg-primary/25 rounded-full" />
+                )}
+              </div>
+              <div className="min-w-0 pt-1 lg:pt-0">
                 <h3 className="font-serif font-bold text-foreground text-xl mb-2 leading-snug">
                   {step.title}
                 </h3>
-                <p className="text-sm text-muted-foreground font-sans leading-relaxed">
+                <p className="text-sm text-muted-foreground font-sans leading-relaxed max-w-[300px]">
                   {step.desc}
                 </p>
-              </motion.div>
-            );
-          })}
-        </div>
-
-        {/* CTA */}
-        <div className="text-center mt-12">
-          <Link to="/how-it-works" className="el-btn-soft group">
-            See How Home Care Works <ArrowRight className="h-4 w-4 flex-shrink-0 transition-transform" />
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-};
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </section>
+);
 
 export default HowItWorksSection;

@@ -7,7 +7,8 @@ const WhatsAppButton = () => (
     href={WHATSAPP_URL}
     target="_blank"
     rel="noopener noreferrer"
-    className="theme-el fixed bottom-24 right-4 md:right-6 z-40 h-12 w-12 md:h-14 md:w-14 rounded-full bg-foreground text-background shadow-lg hidden lg:flex items-center justify-center transition-transform animate-fade-in"
+    // Design audit: white with a blue icon (was a black circle); fills blue on hover.
+    className="theme-el fixed bottom-24 right-4 md:right-6 z-40 h-12 w-12 md:h-14 md:w-14 rounded-full bg-background text-primary border border-border shadow-lg hidden lg:flex items-center justify-center transition-colors hover:bg-primary hover:text-primary-foreground hover:border-primary"
     aria-label="Chat on WhatsApp"
   >
     <MessageCircle className="h-6 w-6" />

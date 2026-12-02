@@ -58,13 +58,14 @@ export function JobsSection({
     <section className="py-12 md:py-16">
       <div className="container mx-auto px-6 md:px-10">
         {/* Header */}
-        <AnimatedSection className="text-center max-w-2xl mx-auto mb-12 md:mb-16">
-          <div className="el-eyebrow mb-3">Career opportunities</div>
-          <h2 className="heading-h2 mb-4 text-balance">
+        {/* Design audit: heading left with the subtitle beside it; label hidden (kept here):
+            <div className="el-eyebrow mb-3">Career opportunities</div> */}
+        <div className="grid lg:grid-cols-2 gap-3 lg:gap-14 items-end mb-8 md:mb-10">
+          <h2 className="heading-h2 text-balance">
             {title}
           </h2>
-          <p className="body-text text-muted-foreground">{subtitle}</p>
-        </AnimatedSection>
+          <p className="body-text text-muted-foreground lg:pb-1">{subtitle}</p>
+        </div>
 
         {/* Filters */}
         <AnimatedSection delay={0.1} className="mb-8">
@@ -80,12 +81,7 @@ export function JobsSection({
         <AnimatedSection delay={0.15}>
           {filteredJobs.length === 0 ? (
             // Empty State
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              className="text-center py-16 px-4"
-            >
+            <motion.div className="text-center py-16 px-4">
               <div className="mb-4 text-5xl">🔍</div>
               <h3 className="text-xl font-semibold text-foreground mb-2">No jobs found</h3>
               <p className="text-foreground/70 mb-6">

@@ -153,7 +153,7 @@ export const ApplicationForm = ({ initialPosition = "", idPrefix = "app" }: { in
           Resume <span className="normal-case tracking-normal font-normal text-muted-foreground">(optional, speeds up your application)</span>
         </label>
         <label htmlFor={id("resume")}
-          className="flex items-center gap-3 rounded-xl border border-dashed border-foreground/25 bg-background px-4 py-3.5 cursor-pointer transition-colors">
+          className="flex items-center gap-3 rounded-xl border border-dashed border-foreground/25 bg-background px-4 py-3.5 cursor-pointer transition-colors hover:border-primary hover:bg-accent/40">
           <span className="w-9 h-9 rounded-lg bg-accent flex items-center justify-center shrink-0">
             <Paperclip className="h-4 w-4 text-accent-foreground" />
           </span>

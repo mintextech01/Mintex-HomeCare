@@ -1,12 +1,10 @@
 import StatsRow from "@/components/StatsRow";
 import PhotoFacts from "@/components/PhotoFacts";
-import { FeatureIcon } from "@/components/Feature";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import AccessibilityButton from "@/components/AccessibilityButton";
-import AnimatedSection from "@/components/AnimatedSection";
 import { useAdmin } from "@/contexts/AdminContext";
 import { usePageImages } from "@/hooks/usePageImages";
 import { Link } from "react-router-dom";
@@ -49,7 +47,7 @@ const About = () => {
             <div className="grid lg:grid-cols-[1.1fr_0.9fr] 2xl:grid-cols-[minmax(0,680px)_minmax(0,1fr)] gap-12 xl:gap-16 items-center">
 
               {/* LEFT: Text */}
-              <AnimatedSection>
+              <div>
                 <p className="text-sm text-muted-foreground mb-8 flex items-center gap-2">
                   <Link to="/" className="transition-colors">Home</Link>
                   <span className="text-foreground/30">/</span>
@@ -91,12 +89,12 @@ const About = () => {
                     </div>
                   ))}
                 </div>
-              </AnimatedSection>
+              </div>
 
-              {/* RIGHT: Image card with info chips */}
-              <AnimatedSection delay={0.1} className="relative">
+              {/* RIGHT: Image with the promise line under it */}
+              <div className="relative">
                 <div>
-                  <div className="relative rounded-[28px] overflow-hidden aspect-[4/5] max-h-[560px] lg:aspect-auto lg:h-[560px]">
+                  <div className="relative rounded-lg overflow-hidden aspect-[4/5] max-h-[560px] lg:aspect-auto lg:h-[560px]">
                     <img
                       src={siteImages.aboutPageHero}
                       alt="MintexCare caregiver with patient"
@@ -110,7 +108,7 @@ const About = () => {
                   <p className="text-sm font-semibold text-muted-foreground mb-1">Our promise</p>
                   <p className="text-lg font-bold text-foreground leading-snug">Dignified, personalized care in the comfort of home.</p>
                 </div>
-              </AnimatedSection>
+              </div>
 
             </div>
           </div>
@@ -133,8 +131,8 @@ const About = () => {
             <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
 
               {/* Image */}
-              <AnimatedSection className="relative">
-                <div className="relative rounded-[28px] overflow-hidden">
+              <div className="relative">
+                <div className="relative rounded-lg overflow-hidden">
                   <img
                     src={siteImages.aboutPageStory}
                     alt="MintexCare team providing home care"
@@ -143,12 +141,12 @@ const About = () => {
                   />
                 </div>
 
-                <PhotoFacts facts={[{ icon: ShieldCheck, title: "NJ State Licensed", text: "Bonded & insured" }]} />
-              </AnimatedSection>
+                <PhotoFacts plain facts={[{ icon: ShieldCheck, title: "NJ State Licensed", text: "Bonded & insured" }]} />
+              </div>
 
               {/* Text */}
-              <AnimatedSection delay={0.1}>
-                <div className="el-eyebrow mb-3">Our story</div>
+              <div>
+                {/* Label hidden per audit: <div className="el-eyebrow mb-3">Our story</div> */}
 
                 <h2 className="text-3xl md:text-4xl font-bold text-foreground leading-tight mb-7">
                   Who we are
@@ -171,13 +169,14 @@ const About = () => {
                   </p>
                 </div>
 
-                <div className="inline-flex items-center gap-3 rounded-full bg-background px-5 py-3">
-                  <Heart className="h-4 w-4 text-primary" />
-                  <span className="text-sm font-semibold text-foreground">
+                {/* Plain line with a rule above (was a white pill) */}
+                <div className="flex items-center gap-3 pt-5 border-t border-border">
+                  <Heart className="h-5 w-5 text-primary" aria-hidden="true" />
+                  <span className="text-base font-bold text-foreground">
                     Trusted by NJ Families Since 2014
                   </span>
                 </div>
-              </AnimatedSection>
+              </div>
 
             </div>
           </div>
@@ -189,20 +188,20 @@ const About = () => {
         <section className="py-14 md:py-20">
           <div className="container mx-auto px-6 md:px-10">
 
-            <AnimatedSection className="text-center mb-10">
-              <div className="el-eyebrow mb-3">What drives us</div>
-              <h2 className="text-3xl md:text-[2.625rem] font-bold text-foreground leading-tight mb-3">
+            <div className="grid lg:grid-cols-2 gap-3 lg:gap-14 items-end mb-8 md:mb-10">
+              {/* Label hidden per audit: <div className="el-eyebrow mb-3">What drives us</div> */}
+              <h2 className="text-3xl md:text-[2.625rem] font-bold text-foreground leading-tight">
                 Mission, vision & values
               </h2>
-              <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
+              <p className="text-muted-foreground text-lg leading-relaxed lg:pb-1">
                 The principles that guide every interaction and decision at MintexCare.
               </p>
-            </AnimatedSection>
+            </div>
 
-            {/* Original 3-card layout (Mission | Vision | Values); all three light cards, no dark card. */}
-            <AnimatedSection className="grid md:grid-cols-3 gap-5">
-              <div className="el-card h-full flex flex-col p-7 md:p-8">
-                <FeatureIcon icon={Target} className="mb-8" />
+            {/* Mission | Vision | Values as open columns between hairlines (were 3 cards); icons kept, plain blue. */}
+            <div className="grid md:grid-cols-3 border-y border-border">
+              <div className="flex flex-col py-8 md:pr-8">
+                <Target className="h-8 w-8 text-primary mb-5" strokeWidth={1.75} aria-hidden="true" />
                 <h3 className="font-bold text-foreground text-xl leading-snug mb-3">Mission</h3>
                 <p className="text-muted-foreground leading-relaxed">
                   To deliver exceptional, client-centered home care services that promote independence,
@@ -210,8 +209,8 @@ const About = () => {
                 </p>
               </div>
 
-              <div className="el-card h-full flex flex-col p-7 md:p-8">
-                <FeatureIcon icon={Eye} className="mb-8" />
+              <div className="flex flex-col py-8 md:px-8 border-t md:border-t-0 md:border-l border-border">
+                <Eye className="h-8 w-8 text-primary mb-5" strokeWidth={1.75} aria-hidden="true" />
                 <h3 className="font-bold text-foreground text-xl leading-snug mb-3">Vision</h3>
                 <p className="text-muted-foreground leading-relaxed">
                   To be the most trusted home care provider in New Jersey, known for compassion,
@@ -219,8 +218,8 @@ const About = () => {
                 </p>
               </div>
 
-              <div className="el-card h-full flex flex-col p-7 md:p-8">
-                <FeatureIcon icon={Heart} className="mb-8" />
+              <div className="flex flex-col py-8 md:pl-8 border-t md:border-t-0 md:border-l border-border">
+                <Heart className="h-8 w-8 text-primary mb-5" strokeWidth={1.75} aria-hidden="true" />
                 <h3 className="font-bold text-foreground text-xl leading-snug mb-4">Values</h3>
                 <ul className="space-y-3">
                   {values.map(({ label, desc }) => (
@@ -233,7 +232,7 @@ const About = () => {
                   ))}
                 </ul>
               </div>
-            </AnimatedSection>
+            </div>
           </div>
         </section>
 
@@ -244,7 +243,8 @@ const About = () => {
           <section className="py-14 md:py-20 bg-surface">
             <div className="container mx-auto px-6 md:px-10">
 
-              <AnimatedSection className="text-center mb-10">
+              {/* Original layout restored (owner's request): centred heading, white cards. Only change: cards a bit smaller. */}
+              <div className="text-center mb-10">
                 <div className="el-eyebrow mb-3">The people</div>
                 <h2 className="text-3xl md:text-[2.625rem] font-bold text-foreground leading-tight mb-3">
                   Meet our team
@@ -252,12 +252,12 @@ const About = () => {
                 <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
                   Dedicated professionals who bring expertise and heart to every interaction.
                 </p>
-              </AnimatedSection>
+              </div>
 
               {/* items-start: opening one long bio grows only that card, not the whole row */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-start gap-6 max-w-5xl mx-auto">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-start gap-6 max-w-4xl mx-auto">
                 {teamMembers.map(m => (
-                  <div key={m.id}>
+                  <div key={m.id} className="w-full max-w-[300px] sm:max-w-none mx-auto">
                     <div className="flex flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-sm">
                       <div className="relative aspect-[4/5] w-full bg-muted">
                         {m.photoUrl ? (
@@ -273,7 +273,7 @@ const About = () => {
                           </span>
                         )}
                       </div>
-                      <div className="flex flex-1 flex-col p-6">
+                      <div className="flex flex-1 flex-col p-5">
                         <h3 className="text-lg font-bold text-foreground leading-snug">{m.name}</h3>
                         <p className="text-sm font-semibold text-primary">{m.role}</p>
                         {m.bio && (
@@ -299,10 +299,11 @@ const About = () => {
         {/* ══════════════════════════════════════
             CTA BANNER
         ══════════════════════════════════════ */}
-        <section className="py-12 md:py-16">
+        {/* Full-width mist-blue band (was a rounded box) */}
+        <section className="py-12 md:py-16 bg-accent">
           <div className="container mx-auto px-6 md:px-10">
-            <AnimatedSection>
-              <div className="rounded-[28px] bg-accent px-6 py-12 sm:px-10 sm:py-14 md:px-16">
+            <div>
+              <div>
                 <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
                   <div>
                     <div className="el-eyebrow mb-3">
@@ -312,7 +313,7 @@ const About = () => {
                     <h2 className="text-2xl md:text-3xl font-bold text-accent-foreground leading-snug mb-3">
                       Talk to our care team
                     </h2>
-                    <p className="text-accent-foreground/75 text-sm max-w-md leading-relaxed">
+                    <p className="text-accent-foreground/75 text-base max-w-xl leading-relaxed">
                       Our care coordinators are ready to build a personalized plan for your loved one — at no obligation.
                     </p>
                   </div>
@@ -321,7 +322,7 @@ const About = () => {
                   </Link>
                 </div>
               </div>
-            </AnimatedSection>
+            </div>
           </div>
         </section>
 

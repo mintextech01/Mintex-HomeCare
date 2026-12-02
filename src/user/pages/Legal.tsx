@@ -1,4 +1,3 @@
-import { FeatureIcon } from "@/components/Feature";
 import { Link, useLocation } from "react-router-dom";
 import { useEffect, useState, type ReactNode } from "react";
 import Header from "@/components/Header";
@@ -6,7 +5,6 @@ import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import AccessibilityButton from "@/components/AccessibilityButton";
-import AnimatedSection from "@/components/AnimatedSection";
 import { useAdmin, type ContactInfo } from "@/contexts/AdminContext";
 import {
   Phone, Mail, MapPin, Check, ShieldCheck, FileText, HeartPulse,
@@ -488,9 +486,9 @@ const Legal = () => {
         <section className="pt-32 md:pt-40 pb-10 md:pb-12">
           <div className="container mx-auto px-6 md:px-10">
             <div className="grid lg:grid-cols-[1fr_auto] gap-12 items-center">
-              <AnimatedSection>
+              <div>
                 <p className="text-sm text-muted-foreground mb-8 flex items-center gap-2">
-                  <Link to="/" className="transition-colors">Home</Link>
+                  <Link to="/" className="transition-colors hover:text-primary">Home</Link>
                   <span className="text-foreground/30">/</span>
                   <span className="text-foreground font-semibold">{doc.crumb}</span>
                 </p>
@@ -516,18 +514,12 @@ const Legal = () => {
                     </div>
                   ))}
                 </div>
-              </AnimatedSection>
+              </div>
 
-              {/* Icon card */}
-              <AnimatedSection delay={0.1} className="hidden lg:block">
-                <div className="relative w-64 h-64">
-                  <div className="absolute inset-0 rounded-[2.5rem] flex items-center justify-center bg-accent">
-                    <div className="w-36 h-36 rounded-[2rem] bg-background flex items-center justify-center shadow-xl">
-                      <DocIcon className="w-16 h-16 text-foreground" strokeWidth={1.4} />
-                    </div>
-                  </div>
-                </div>
-              </AnimatedSection>
+              {/* Icon panel: the page's icon plain on mist blue (was a white tile with a shadow inside a big rounded box) */}
+              <div className="hidden lg:flex w-56 h-56 rounded-2xl bg-accent items-center justify-center">
+                <DocIcon className="w-20 h-20 text-primary" strokeWidth={1.2} aria-hidden="true" />
+              </div>
             </div>
           </div>
         </section>
@@ -543,7 +535,7 @@ const Legal = () => {
                 return (
                   <Link key={path} to={path} aria-current={active ? "page" : undefined}
                     className={`shrink-0 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-                      active ? "bg-foreground text-background" : "text-foreground/70"
+                      active ? "bg-primary text-primary-foreground" : "text-foreground/70 hover:text-primary"
                     }`}>
                     <Icon className="h-4 w-4" />
                     {label}
@@ -563,18 +555,19 @@ const Legal = () => {
 
               {/* Sidebar: on-this-page + contact (sticky on desktop) */}
               <aside className="hidden lg:block sticky top-32 max-h-[calc(100vh-9rem)] overflow-y-auto space-y-4 pb-1" style={{ scrollbarWidth: "thin" }}>
-                <div className="bg-background rounded-[20px] p-4">
-                  <p className="text-sm font-semibold text-muted-foreground mb-3 px-3 pt-1">On this page</p>
-                  <ol className="space-y-0.5">
+                {/* On this page: plain list with hairlines; the current section is blue with a blue bar (was a white box) */}
+                <div>
+                  <p className="text-sm font-bold text-foreground mb-2">On this page</p>
+                  <ol className="border-t border-border">
                     {doc.sections.map((s, i) => {
                       const active = activeId === ids[i];
                       return (
-                        <li key={s.heading}>
+                        <li key={s.heading} className="border-b border-border">
                           <a href={`#${ids[i]}`}
-                            className={`flex items-start gap-3 rounded-xl px-3 py-2 text-sm leading-snug transition-colors ${
-                              active ? "bg-accent text-accent-foreground font-semibold" : "text-foreground/70"
+                            className={`flex items-start gap-3 py-2.5 pl-3 border-l-2 text-sm leading-snug transition-colors ${
+                              active ? "border-primary text-primary font-semibold" : "border-transparent text-foreground/75 hover:text-primary"
                             }`}>
-                            <span className={`text-xs font-bold mt-0.5 ${active ? "text-accent-foreground" : "text-muted-foreground"}`}>{String(i + 1).padStart(2, "0")}</span>
+                            <span className={`text-xs font-bold mt-0.5 tabular-nums ${active ? "text-primary" : "text-muted-foreground"}`}>{String(i + 1).padStart(2, "0")}</span>
                             {s.heading}
                           </a>
                         </li>
@@ -583,67 +576,66 @@ const Legal = () => {
                   </ol>
                 </div>
 
-                <div className="rounded-[20px] p-5 bg-foreground text-background">
+                {/* Mist-blue panel (same style as the other approved panels; was dark charcoal) */}
+                <div className="rounded-xl p-5 bg-accent text-foreground">
                   <p className="font-bold text-lg mb-1">Have a question?</p>
-                  <p className="text-background/70 text-sm mb-4">Our team is available Monday to Friday, 9 AM – 5 PM.</p>
-                  <a href={`tel:+1${tel}`} className="flex items-center gap-2 text-sm font-semibold rounded-full px-4 py-2.5 mb-2 bg-accent text-accent-foreground transition-colors">
+                  <p className="text-muted-foreground text-sm mb-4">Our team is available Monday to Friday, 9 AM – 5 PM.</p>
+                  <a href={`tel:+1${tel}`} className="flex items-center gap-2 text-sm font-semibold rounded-full px-4 py-2.5 mb-2 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors">
                     <Phone className="h-4 w-4" /> {contactInfo.phone}
                   </a>
-                  <a href={`mailto:${contactInfo.email}`} className="flex items-center gap-2 text-sm font-semibold rounded-full px-4 py-2.5 break-all bg-background/10 transition-colors">
-                    <Mail className="h-4 w-4 shrink-0" /> {contactInfo.email}
+                  <a href={`mailto:${contactInfo.email}`} className="flex items-center gap-2 text-sm font-semibold rounded-full px-4 py-2.5 break-all bg-background text-foreground hover:text-primary transition-colors">
+                    <Mail className="h-4 w-4 shrink-0 text-primary" /> {contactInfo.email}
                   </a>
                 </div>
               </aside>
 
               {/* Document */}
               <article className="min-w-0">
-                <AnimatedSection>
-                  <div className="rounded-[20px] bg-accent p-6 md:p-8 mb-5">
+                {/* One white document panel: the intro note on top, then the sections split by hairlines
+                    (were a separate rounded card per section) */}
+                <div className="bg-background rounded-xl border border-border overflow-hidden">
+                  <div className="bg-accent px-6 md:px-9 py-6 md:py-7">
                     <div className="flex gap-4">
-                      <FeatureIcon icon={Info} size="sm" className="shrink-0" />
-                      <div className="min-w-0 pt-1.5 [&_p]:text-accent-foreground/85">{doc.intro}</div>
+                      <Info className="w-6 h-6 text-primary shrink-0 mt-1" strokeWidth={1.75} aria-hidden="true" />
+                      <div className="min-w-0 [&_p]:text-accent-foreground/85">{doc.intro}</div>
                     </div>
                   </div>
-                </AnimatedSection>
 
-                <div className="space-y-4">
-                  {doc.sections.map((s, i) => (
-                    <AnimatedSection key={s.heading} delay={Math.min(i, 3) * 0.04}>
-                      <section id={ids[i]} className="scroll-mt-32 bg-background rounded-[20px] p-6 md:p-8">
-                        <div className="flex items-center gap-4 mb-5">
-                          <span className="w-11 h-11 rounded-full flex items-center justify-center text-sm font-bold shrink-0 bg-surface text-foreground">
+                  <div className="divide-y divide-border">
+                    {doc.sections.map((s, i) => (
+                      <section key={s.heading} id={ids[i]} className="scroll-mt-32 px-6 md:px-9 py-7 md:py-8">
+                        <div className="flex items-baseline gap-4 mb-4">
+                          <span className="w-9 shrink-0 font-serif text-2xl font-bold tabular-nums text-primary leading-none">
                             {String(i + 1).padStart(2, "0")}
                           </span>
                           <h2 className="text-xl md:text-2xl font-bold text-foreground leading-snug">{s.heading}</h2>
                         </div>
-                        <div className="md:pl-[60px]">{s.body}</div>
+                        <div className="md:pl-[52px]">{s.body}</div>
                       </section>
-                    </AnimatedSection>
-                  ))}
+                    ))}
+                  </div>
                 </div>
 
-                {/* Contact details */}
-                <AnimatedSection>
-                  <div className="mt-5 grid sm:grid-cols-3 gap-4">
-                    {[
-                      { icon: Phone,  label: "Call us", value: contactInfo.phone,   href: `tel:+1${tel}` },
-                      { icon: Mail,   label: "Email",     value: contactInfo.email,   href: `mailto:${contactInfo.email}` },
-                      { icon: MapPin, label: "Office",    value: contactInfo.address, href: undefined },
-                    ].map(({ icon: Icon, label, value, href }) => {
-                      const body = (
-                        <>
-                          <FeatureIcon icon={Icon} size="sm" className="mb-4" />
-                          <p className="text-sm font-semibold text-muted-foreground mb-1">{label}</p>
-                          <p className="text-sm font-semibold text-foreground break-words">{value}</p>
-                        </>
-                      );
-                      const cls = "block bg-background rounded-[20px] p-5 transition-shadow";
-                      return href
-                        ? <a key={label} href={href} className={`${cls}`}>{body}</a>
-                        : <div key={label} className={cls}>{body}</div>;
-                    })}
-                  </div>
-                </AnimatedSection>
+                {/* Contact details: open columns with plain blue icons (were 3 cards with icon squares) */}
+                <div className="mt-8 grid sm:grid-cols-3 border-y border-border">
+                  {[
+                    { icon: Phone,  label: "Call us", value: contactInfo.phone,   href: `tel:+1${tel}` },
+                    { icon: Mail,   label: "Email",     value: contactInfo.email,   href: `mailto:${contactInfo.email}` },
+                    { icon: MapPin, label: "Office",    value: contactInfo.address, href: undefined },
+                  ].map(({ icon: Icon, label, value, href }, i) => {
+                    const body = (
+                      <>
+                        <Icon className="w-6 h-6 text-primary mb-3" strokeWidth={1.75} aria-hidden="true" />
+                        <p className="text-sm font-semibold text-muted-foreground mb-1">{label}</p>
+                        <p className="text-sm font-semibold text-foreground break-words group-hover:text-primary transition-colors">{value}</p>
+                      </>
+                    );
+                    const cls = `group block py-6 sm:px-6 ${i === 0 ? "sm:pl-0" : "border-t sm:border-t-0 sm:border-l border-border"}`;
+                    return href
+                      ? <a key={label} href={href} className={cls}>{body}</a>
+                      : <div key={label} className={cls}>{body}</div>;
+                  })}
+                </div>
               </article>
             </div>
           </div>
@@ -652,11 +644,12 @@ const Legal = () => {
         {/* ══════════════════════════════════════
             CTA BANNER
         ══════════════════════════════════════ */}
-        <section className="py-12 md:py-16">
+        {/* Full-width mist-blue band (was a rounded box) */}
+        <section className="py-12 md:py-16 bg-accent">
           <div className="container mx-auto px-6 md:px-10">
-            <AnimatedSection>
-              <div className="rounded-[28px] bg-accent px-6 py-12 sm:px-10 sm:py-14 md:px-16 max-w-6xl mx-auto">
-                <div className="flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+            <div>
+              <div className="max-w-6xl mx-auto">
+                <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
                   <div>
                     <div className="el-eyebrow mb-3">
                       <ShieldCheck className="w-3.5 h-3.5 text-primary" />
@@ -665,16 +658,16 @@ const Legal = () => {
                     <h2 className="text-2xl md:text-3xl font-bold text-accent-foreground leading-snug mb-3">
                       Questions about this policy?
                     </h2>
-                    <p className="text-accent-foreground/75 text-sm max-w-md leading-relaxed">
+                    <p className="text-accent-foreground/75 text-base max-w-xl leading-relaxed">
                       Talk to a care coordinator about a personalized plan for your loved one, with no obligation.
                     </p>
                   </div>
                   <Link to="/free-consultation" className="el-btn-primary group shrink-0 whitespace-nowrap">
-                    Free Consultation <ArrowRight className="h-4 w-4 transition-transform" />
+                    Free Consultation <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Link>
                 </div>
               </div>
-            </AnimatedSection>
+            </div>
           </div>
         </section>
       </main>

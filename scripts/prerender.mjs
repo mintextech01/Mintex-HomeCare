@@ -88,13 +88,9 @@ const ROUTES = [
   { path: "/paying-for-care", file: "paying-for-care.html", title: "Paying for Home Care" },
   { path: "/paying-for-care/cost", file: "paying-for-care/cost.html", title: "Cost of Home Care" },
   { path: "/paying-for-care/private-pay", file: "paying-for-care/private-pay.html", title: "Private Pay Home Care" },
-  // Blog (keep in sync with BLOG_POSTS in src/data/blog.ts and firebase.json)
-  { path: "/blog", file: "blog.html", title: "Care Articles" },
-  ...[
-    ["signs-aging-parent-needs-help-at-home", "10 Signs Your Aging Parent"],
-    ["hospital-to-home-family-checklist", "Coming Home From the Hospital"],
-    ["home-care-or-assisted-living", "Home Care or Assisted Living"],
-  ].map(([slug, title]) => ({ path: `/blog/${slug}`, file: `blog/${slug}.html`, title })),
+  // Blog list. The articles (/blog/{slug}) come from Admin → Blog Articles, so like the job pages
+  // they are found on /blog and prerendered after it (see articleRoute).
+  { path: "/blog", file: "blog.html", title: "Insights" },
 ];
 
 /**
@@ -107,6 +103,16 @@ const jobRoute = (jobPath) => ({
   path: jobPath,
   file: `${jobPath.slice(1)}/index.html`,
   canonical: `https://mintexcare.com${jobPath}`,
+  schemaId: "job-schema",
+  optional: true,
+});
+
+/** Same as jobRoute, for an article from Admin → Blog Articles (saved as blog/{slug}/index.html). */
+const articleRoute = (articlePath) => ({
+  path: articlePath,
+  file: `${articlePath.slice(1)}/index.html`,
+  canonical: `https://mintexcare.com${articlePath}`,
+  schemaId: "article-schema",
   optional: true,
 });
 
@@ -232,28 +238,28 @@ const withFastStart = async (html) => {
 };
 
 /**
- * dist/spa.html: the plain app shell (no prerendered content) for job pages at /careers/jobs/{slug}
- * that have no prerendered file — jobs added in Admin after the build (see firebase.json). Written
- * first, from Vite's untouched index.html, so it exists even if prerendering below fails. The
- * homepage's canonical/og:url are removed; the job page sets its own when it renders.
+ * dist/spa.html: the plain app shell (no prerendered content) for job and article pages
+ * (/careers/jobs/{slug}, /blog/{slug}) that have no prerendered file — added in Admin after the
+ * build (see firebase.json). Written first, from Vite's untouched index.html, so it exists even if
+ * prerendering below fails. The homepage's canonical/og:url are removed; the page sets its own.
  */
 const writeSpaShell = async (manifest) => {
   const shell = (await readFile(path.join(DIST, "index.html"), "utf8"))
     .replace(/\s*<link rel="canonical"[^>]*>/, "")
     .replace(/\s*<meta property="og:url"[^>]*>/, "")
-    .replace(/<title>[^<]*<\/title>/, "<title>Careers | MintexCare</title>");
+    .replace(/<title>[^<]*<\/title>/, "<title>MintexCare</title>");
   await writeFile(path.join(DIST, "spa.html"), withSiteImages(shell, manifest), "utf8");
 };
 
-/** Adds the open job pages found on /careers/jobs to dist/sitemap.xml (jobs change in Admin, so they aren't in public/). */
-const addJobsToSitemap = async (jobPaths) => {
-  if (jobPaths.length === 0) return;
+/** Adds pages that come from Admin data (open jobs, published articles) to dist/sitemap.xml. */
+const addToSitemap = async (paths, what) => {
+  if (paths.length === 0) return;
   const file = path.join(DIST, "sitemap.xml");
   const xml = await readFile(file, "utf8");
   const today = new Date().toISOString().slice(0, 10);
-  const entries = jobPaths.map((p) => `  <url><loc>https://mintexcare.com${p}</loc><lastmod>${today}</lastmod></url>`).join("\n");
+  const entries = paths.map((p) => `  <url><loc>https://mintexcare.com${p}</loc><lastmod>${today}</lastmod></url>`).join("\n");
   await writeFile(file, xml.replace("</urlset>", `${entries}\n</urlset>`), "utf8");
-  console.log(`✓ sitemap.xml: added ${jobPaths.length} job page(s)`);
+  console.log(`✓ sitemap.xml: added ${paths.length} ${what}`);
 };
 
 const main = async () => {
@@ -273,9 +279,10 @@ const main = async () => {
   let browser;
   const pages = [];
   let jobPaths = [];
+  let articlePaths = [];
   try {
     browser = await chromium.launch();
-    // Job pages are appended once /careers/jobs has rendered and listed them.
+    // Job and article pages are appended once /careers/jobs and /blog have rendered and listed them.
     const queue = [...ROUTES];
     for (const route of queue) {
       const page = await browser.newPage({ viewport: { width: 1350, height: 900 } });
@@ -285,11 +292,12 @@ const main = async () => {
         await page.route(BLOCKED_HOSTS, (r) => r.abort());
         await page.goto(baseUrl + route.path, { waitUntil: "load", timeout: 60000 });
         if (route.canonical) {
-          // Indexable with its own canonical = the job was found and its tags are set (CareersFlow.tsx).
-          await page.waitForFunction((c) =>
+          // Indexable with its own canonical = the job/article was found and its tags are set
+          // (CareersFlow.tsx / Blog.tsx).
+          await page.waitForFunction(([c, id]) =>
             document.querySelector('link[rel="canonical"]')?.getAttribute("href") === c &&
             !document.querySelector('meta[name="robots"]')?.getAttribute("content")?.includes("noindex") &&
-            document.getElementById("job-schema"), route.canonical, { timeout: 30000 });
+            document.getElementById(id), [route.canonical, route.schemaId], { timeout: 30000 });
         } else {
           await page.waitForFunction((t) => document.title.startsWith(t), route.title, { timeout: 30000 });
         }
@@ -343,6 +351,12 @@ const main = async () => {
             [...new Set([...document.querySelectorAll('main a[href^="/careers/jobs/"]')].map((a) => a.getAttribute("href")))]);
           queue.push(...jobPaths.filter((p) => /^\/careers\/jobs\/[a-z0-9-]+$/.test(p)).map(jobRoute));
         }
+        if (route.path === "/blog") {
+          articlePaths = (await page.evaluate(() =>
+            [...new Set([...document.querySelectorAll('main a[href^="/blog/"]')].map((a) => a.getAttribute("href")))]))
+            .filter((p) => /^\/blog\/[a-z0-9-]+$/.test(p));
+          queue.push(...articlePaths.map(articleRoute));
+        }
       } catch (err) {
         if (!route.optional) throw err;
         console.warn(`\n⚠  prerender: skipped ${route.path} (${err.message}); it is served by dist/spa.html.\n`);
@@ -365,7 +379,8 @@ const main = async () => {
     await writeFile(out, p.html, "utf8");
     console.log(`✓ prerendered ${p.path.padEnd(10)} -> dist/${p.file.padEnd(14)} ${String(p.words).padStart(5)} words, ${(p.html.length / 1024).toFixed(0)} KB`);
   }
-  await addJobsToSitemap(jobPaths);
+  await addToSitemap(jobPaths, "job page(s)");
+  await addToSitemap(articlePaths, "article page(s)");
 };
 
 main().catch((err) => warn(err.message));

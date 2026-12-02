@@ -99,10 +99,8 @@
         { "source": "/paying-for-care/private-pay", "destination": "/paying-for-care/private-pay.html" },
         { "source": "/resources/guides", "destination": "/resources/guides.html" },
         { "source": "/blog", "destination": "/blog.html" },
-        { "source": "/blog/signs-aging-parent-needs-help-at-home", "destination": "/blog/signs-aging-parent-needs-help-at-home.html" },
-        { "source": "/blog/hospital-to-home-family-checklist", "destination": "/blog/hospital-to-home-family-checklist.html" },
-        { "source": "/blog/home-care-or-assisted-living", "destination": "/blog/home-care-or-assisted-living.html" },
-        { "source": "/careers/jobs/**", "destination": "/spa.html" }
+        { "source": "/careers/jobs/**", "destination": "/spa.html" },
+        { "source": "/blog/**", "destination": "/spa.html" }
       ],
       "headers": [
         {

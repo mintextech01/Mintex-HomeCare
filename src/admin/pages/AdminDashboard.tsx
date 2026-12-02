@@ -12,7 +12,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Switch } from "@/components/ui/switch";
-import { LayoutDashboard, MessageSquare, Users, Image, LogOut, Mail, Star, Trash2, Edit, Plus, Eye, EyeOff, Menu, Briefcase, Phone, MapPin, Layers, Upload, ClipboardList, Download, FileText as FileIcon, DollarSign } from "lucide-react";
+import { LayoutDashboard, MessageSquare, Users, Image, LogOut, Mail, Star, Trash2, Edit, Plus, Eye, EyeOff, Menu, Briefcase, Phone, MapPin, Layers, Upload, ClipboardList, Download, FileText as FileIcon, DollarSign, Newspaper } from "lucide-react";
+import { BlogTab } from "@/admin/components/BlogTab";
 import { useToast } from "@/hooks/use-toast";
 import { fullDb as db } from "@/lib/firestoreFull";
 import { doc, setDoc, getDoc } from "firebase/firestore";
@@ -20,10 +21,10 @@ import { doc, setDoc, getDoc } from "firebase/firestore";
 // The admin is its own site in production, so links to public pages need the public domain.
 const PUBLIC_SITE = import.meta.env.DEV ? "" : "https://mintexcare.com";
 
-type Tab = "dashboard" | "testimonials" | "team" | "gallery" | "site-images" | "submissions" | "applications" | "positions" | "contact-info" | "pricing";
+type Tab = "dashboard" | "testimonials" | "team" | "gallery" | "site-images" | "submissions" | "applications" | "positions" | "blog" | "contact-info" | "pricing";
 
 const AdminDashboard = () => {
-  const { isAuthenticated, logout, isLoading, testimonials, setTestimonials, teamMembers, setTeamMembers, gallery, setGallery, submissions, setSubmissions, updateSubmission, deleteSubmission, jobPositions, setJobPositions, contactInfo, setContactInfo, siteImages, setSiteImages, pricing, setPricing } = useAdmin();
+  const { isAuthenticated, logout, isLoading, testimonials, setTestimonials, teamMembers, setTeamMembers, gallery, setGallery, submissions, setSubmissions, updateSubmission, deleteSubmission, jobPositions, setJobPositions, blogPosts, setBlogPosts, contactInfo, setContactInfo, siteImages, setSiteImages, pricing, setPricing } = useAdmin();
   const { toast } = useToast();
   const [tab, setTab] = useState<Tab>("dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -45,6 +46,7 @@ const AdminDashboard = () => {
     { key: "gallery" as Tab, label: "Gallery", icon: Image },
     { key: "site-images" as Tab, label: "Site Images", icon: Layers },
     { key: "positions" as Tab, label: "Job Positions", icon: Briefcase },
+    { key: "blog" as Tab, label: "Blog Articles", icon: Newspaper },
     { key: "contact-info" as Tab, label: "Contact Info", icon: Phone },
     { key: "pricing" as Tab, label: "Pricing", icon: DollarSign },
     { key: "submissions" as Tab, label: "Submissions", icon: Mail },
@@ -89,6 +91,7 @@ const AdminDashboard = () => {
           {tab === "gallery" && <GalleryTab gallery={gallery} setGallery={setGallery} toast={toast} />}
           {tab === "site-images" && <SiteImagesTab siteImages={siteImages} setSiteImages={setSiteImages} teamMembers={teamMembers} setTeamMembers={setTeamMembers} toast={toast} />}
           {tab === "positions" && <PositionsTab positions={jobPositions} setPositions={setJobPositions} toast={toast} />}
+          {tab === "blog" && <BlogTab posts={blogPosts} setPosts={setBlogPosts} toast={toast} />}
           {tab === "contact-info" && <ContactInfoTab contactInfo={contactInfo} setContactInfo={setContactInfo} toast={toast} />}
           {tab === "pricing" && <PricingTab pricing={pricing} setPricing={setPricing} toast={toast} />}
           {tab === "submissions" && <SubmissionsTab submissions={submissions} setSubmissions={setSubmissions} updateSubmission={updateSubmission} />}

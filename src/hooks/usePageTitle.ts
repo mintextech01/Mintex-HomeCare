@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { ALL_SERVICES } from "@/data/serviceIndex";
 import { COUNTIES, TOWNS } from "@/data/areas";
-import { BLOG_POSTS } from "@/data/blog";
 
 export interface PageMeta {
   title: string;
@@ -179,23 +178,13 @@ const pageMeta: Record<string, PageMeta> = {
     parent: { name: "Resources", url: "https://mintexcare.com/resources" },
   },
   "/blog": {
-    title: "Care Articles & Advice for Families | MintexCare Blog",
+    title: "Insights: Care Articles & Advice for Families | MintexCare",
     description:
       "Practical articles for families caring for an aging parent or a loved one recovering at home: warning signs, hospital discharge, home care vs. assisted living.",
     canonical: "https://mintexcare.com/blog",
-    crumb: "Care Articles",
-    parent: { name: "Resources", url: "https://mintexcare.com/resources" },
+    crumb: "Insights",
   },
-  ...Object.fromEntries(BLOG_POSTS.map(p => [`/blog/${p.slug}`, {
-    title: `${p.title} | MintexCare`,
-    description: p.description,
-    canonical: `https://mintexcare.com/blog/${p.slug}`,
-    crumb: p.title,
-    parent: [
-      { name: "Resources", url: "https://mintexcare.com/resources" },
-      { name: "Care Articles", url: "https://mintexcare.com/blog" },
-    ],
-  }])),
+  // Article pages (/blog/{slug}) set their own tags from live Admin data (see Blog.tsx).
   "/careers/jobs": {
     title: "Open Positions | Caregiver & Nursing Jobs in NJ | MintexCare",
     description:
@@ -327,8 +316,8 @@ export const applyPageMeta = (meta: PageMeta) => {
   setMeta("twitter:description", meta.description);
 };
 
-/** Pages whose tags depend on live data set them themselves with applyPageMeta (job detail pages). */
-const SELF_MANAGED_PREFIXES = ["/careers/jobs/"];
+/** Pages whose tags depend on live data set them themselves with applyPageMeta (job and article pages). */
+const SELF_MANAGED_PREFIXES = ["/careers/jobs/", "/blog/"];
 
 const usePageTitle = () => {
   const location = useLocation();

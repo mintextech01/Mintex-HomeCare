@@ -1,6 +1,5 @@
 import { WHATSAPP_URL } from "@/config/contact";
 import StatsRow from "@/components/StatsRow";
-import { FeatureIcon } from "@/components/Feature";
 import { Link, useLocation } from "react-router-dom";
 import { useEffect, useState, type ReactNode } from "react";
 import Header from "@/components/Header";
@@ -8,17 +7,22 @@ import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import AccessibilityButton from "@/components/AccessibilityButton";
-import AnimatedSection from "@/components/AnimatedSection";
 import { useAdmin } from "@/contexts/AdminContext";
 import { storyLabel, initials, displayName, byline } from "@/lib/testimonials";
 import {
-  ArrowRight, Phone, MessageCircle, ShieldCheck, HeartPulse, UserCheck, ClipboardList, Clock, MapPin, Award,
+  ArrowRight, Phone, MessageCircle, ShieldCheck, HeartPulse, UserCheck, ClipboardList, Clock, Award,
   FileSearch, Users, BadgeCheck, FlaskConical, Stethoscope, GraduationCap, MessagesSquare, Check, ChevronLeft,
   ChevronRight, Quote, Heart, Star, Brain, ChevronDown,
 } from "lucide-react";
 import React from "react";
 
 // /about/why-mintexcare and /reviews share this chunk.
+//
+// Design audit (site-wide pass): no scroll fades; icons kept but plain blue (no light-blue
+// squares); decorative cards turned into hairline lists/columns; panels kept only where they
+// hold real content (licence card, agency checklist); FAQ as divided rows; CTA as a
+// full-width band. Section labels below the page top are hidden (kept in comments).
+// Wording unchanged.
 
 // Figures confirmed by MintexCare (also used on the About page and homepage).
 const STATS = [
@@ -38,7 +42,7 @@ const Breadcrumb = ({ trail }: { trail: { label: string; to?: string }[] }) => (
       <React.Fragment key={c.label}>
         {i > 0 && <span className="text-foreground/30">/</span>}
         {c.to
-          ? <Link to={c.to} className="transition-colors">{c.label}</Link>
+          ? <Link to={c.to} className="transition-colors hover:text-primary">{c.label}</Link>
           : <span className="text-foreground font-semibold" aria-current="page">{c.label}</span>}
       </React.Fragment>
     ))}
@@ -52,8 +56,12 @@ const Pill = ({ icon: Icon, children }: { icon: typeof ShieldCheck; children: Re
   </div>
 );
 
-const Eyebrow = ({ children, onSurface = false }: { children: ReactNode; onSurface?: boolean }) => (
-  <div className={`el-eyebrow mb-3`}>{children}</div>
+/** Left-aligned section heading with optional intro beside it on wide screens. */
+const SectionHeading = ({ title, intro }: { title: ReactNode; intro?: ReactNode }) => (
+  <div className={`grid ${intro ? "lg:grid-cols-2" : ""} gap-3 lg:gap-14 items-end mb-8 md:mb-10`}>
+    <h2 className="text-3xl md:text-[2.625rem] font-bold text-foreground leading-tight">{title}</h2>
+    {intro && <p className="text-muted-foreground text-lg leading-relaxed lg:pb-1">{intro}</p>}
+  </div>
 );
 
 const StatsStrip = () => (
@@ -64,32 +72,31 @@ const StatsStrip = () => (
   </section>
 );
 
+/** Full-width mist-blue band (was a rounded box): text left, buttons right. */
 const CtaBlock = ({ tel, phone, title, text }: { tel: string; phone: string; title: string; text: string }) => (
-  <section className="py-12 md:py-16">
+  <section className="py-12 md:py-16 bg-accent">
     <div className="container mx-auto px-6 md:px-10">
-      <AnimatedSection>
-        <div className="rounded-[28px] bg-accent px-6 py-12 sm:px-10 sm:py-16 md:px-16 text-center">
-          <div className="max-w-2xl mx-auto">
-            <div className="el-eyebrow mb-3">
-              <ShieldCheck className="w-3.5 h-3.5 text-primary" />
-              Licensed by the state of New Jersey
-            </div>
-            <h2 className="text-2xl md:text-4xl font-bold text-accent-foreground leading-snug mb-3">{title}</h2>
-            <p className="text-accent-foreground/75 text-sm md:text-base leading-relaxed mb-9">{text}</p>
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3">
-              <Link to="/free-consultation" className="el-btn-primary whitespace-nowrap">
-                Free Consultation <ArrowRight className="h-4 w-4" />
-              </Link>
-              <a href={`tel:+1${tel}`} className="el-btn bg-background text-foreground whitespace-nowrap">
-                <Phone className="h-4 w-4" /> Call {phone}
-              </a>
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="el-btn bg-background text-foreground whitespace-nowrap">
-                <MessageCircle className="h-4 w-4" /> WhatsApp
-              </a>
-            </div>
+      <div className="grid lg:grid-cols-[1fr_auto] gap-8 lg:gap-14 items-center">
+        <div className="max-w-2xl">
+          <div className="el-eyebrow mb-3">
+            <ShieldCheck className="w-3.5 h-3.5 text-primary" />
+            Licensed by the state of New Jersey
           </div>
+          <h2 className="text-2xl md:text-4xl font-bold text-accent-foreground leading-snug mb-3">{title}</h2>
+          <p className="text-accent-foreground/75 text-base leading-relaxed">{text}</p>
         </div>
-      </AnimatedSection>
+        <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row sm:flex-wrap items-stretch gap-3">
+          <Link to="/free-consultation" className="el-btn-primary whitespace-nowrap">
+            Free Consultation <ArrowRight className="h-4 w-4" />
+          </Link>
+          <a href={`tel:+1${tel}`} className="el-btn bg-background text-foreground hover:text-primary whitespace-nowrap">
+            <Phone className="h-4 w-4" /> Call {phone}
+          </a>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="el-btn bg-background text-foreground hover:text-primary whitespace-nowrap">
+            <MessageCircle className="h-4 w-4" /> WhatsApp
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 );
@@ -143,7 +150,7 @@ const WhyMintexCare = ({ tel, phone }: { tel: string; phone: string }) => {
       <section className="pt-32 md:pt-40 pb-12 md:pb-14">
         <div className="container mx-auto px-6 md:px-10">
           <div className="grid lg:grid-cols-[1.1fr_1fr] 2xl:grid-cols-[minmax(0,680px)_minmax(0,1fr)] gap-12 xl:gap-16 items-center">
-            <AnimatedSection>
+            <div>
               <Breadcrumb trail={[{ label: "Home", to: "/" }, { label: "About", to: "/about" }, { label: "Why MintexCare" }]} />
               <Pill icon={ShieldCheck}>Why MintexCare</Pill>
               <h1 className="font-bold text-foreground leading-[1.07] mb-6" style={{ fontSize: "clamp(2.3rem, 5vw, 3.6rem)" }}>
@@ -155,91 +162,82 @@ const WhyMintexCare = ({ tel, phone }: { tel: string; phone: string }) => {
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link to="/free-consultation" className="el-btn-primary group">
-                  Free Consultation <ArrowRight className="h-4 w-4 transition-transform" />
+                  Free Consultation <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <a href={`tel:+1${tel}`} className="el-btn-soft">
                   <Phone className="h-4 w-4" /> Call {phone}
                 </a>
               </div>
-            </AnimatedSection>
+            </div>
 
-            {/* License card */}
-            <AnimatedSection delay={0.1} className="relative max-w-[480px] 2xl:max-w-none w-full mx-auto lg:mx-0 lg:justify-self-end">
-              <div className="rounded-[28px] p-8 sm:p-10 bg-foreground text-background text-center">
-                <div className="w-24 h-24 rounded-[1.75rem] mx-auto mb-6 flex items-center justify-center bg-accent">
-                  <ShieldCheck className="w-12 h-12 text-accent-foreground" strokeWidth={1.5} />
-                </div>
+            {/* Licence card — kept (it's the page's main fact); smaller corners, plain ticks */}
+            <div className="relative max-w-[480px] 2xl:max-w-none w-full mx-auto lg:mx-0 lg:justify-self-end">
+              <div className="rounded-2xl p-8 sm:p-10 bg-foreground text-background text-center">
+                <ShieldCheck className="w-14 h-14 mx-auto mb-5 text-background" strokeWidth={1.4} aria-hidden="true" />
                 <p className="text-sm text-background/60 font-semibold mb-2">MintexCare is</p>
                 <p className="text-2xl font-bold leading-snug mb-7">Licensed by the State<br />of New Jersey</p>
-                <ul className="space-y-2.5 text-left max-w-[260px] mx-auto">
+                <ul className="text-left max-w-[280px] mx-auto border-t border-background/15">
                   {["Bonded & insured", "RN-supervised care plans", "7-step caregiver screening", "Office: Mon–Fri, 9–5"].map(t => (
-                    <li key={t} className="flex items-center gap-2.5 text-base text-background/85">
-                      <span className="w-5 h-5 rounded-full bg-accent flex items-center justify-center shrink-0">
-                        <Check className="w-3 h-3 text-accent-foreground" strokeWidth={3} />
-                      </span>
+                    <li key={t} className="flex items-center gap-3 py-2.5 border-b border-background/15 text-base text-background/90">
+                      <Check className="w-4 h-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
                       {t}
                     </li>
                   ))}
                 </ul>
               </div>
-            </AnimatedSection>
+            </div>
           </div>
         </div>
       </section>
 
       <StatsStrip />
 
-      {/* PILLARS */}
+      {/* PILLARS — 6 open cells split by hairlines, plain blue icons (were white cards with icon squares) */}
       <section className="py-14 md:py-20 bg-surface">
         <div className="container mx-auto px-6 md:px-10">
-          <AnimatedSection className="text-center mb-10">
-            <Eyebrow onSurface>Our standards</Eyebrow>
-            <h2 className="text-3xl md:text-[2.625rem] font-bold text-foreground leading-tight">Our standards of care</h2>
-          </AnimatedSection>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-            {PILLARS.map(({ icon: I, title, text }, i) => (
-              <AnimatedSection key={title} delay={Math.min(i, 4) * 0.05} className="h-full">
-                <div className="h-full bg-background rounded-[20px] p-7">
-                  <FeatureIcon icon={I} className="mb-8" />
-                  <h3 className="text-lg font-bold text-foreground mb-2">{title}</h3>
-                  <p className="text-muted-foreground leading-relaxed text-sm">{text}</p>
-                </div>
-              </AnimatedSection>
+          {/* Label hidden per audit: Our standards */}
+          <SectionHeading title="Our standards of care" />
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 border-t border-border">
+            {PILLARS.map(({ icon: I, title, text }) => (
+              <li key={title} className="py-7 border-b border-border">
+                <I className="w-7 h-7 text-primary mb-4" strokeWidth={1.75} aria-hidden="true" />
+                <h3 className="text-lg font-bold text-foreground mb-2">{title}</h3>
+                <p className="text-muted-foreground leading-relaxed text-sm">{text}</p>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* SCREENING */}
+      {/* SCREENING — numbered list with icons (were cards with icon squares + "Step N" pills) */}
       <section className="py-14 md:py-20">
         <div className="container mx-auto px-6 md:px-10">
-          <AnimatedSection className="text-center mb-10">
-            <Eyebrow>Caregiver screening</Eyebrow>
-            <h2 className="text-3xl md:text-[2.625rem] font-bold text-foreground mb-3 leading-tight">Our 7-step screening</h2>
-            <p className="text-muted-foreground max-w-xl mx-auto leading-relaxed">Before any caregiver meets your family, they complete every one of these steps.</p>
-          </AnimatedSection>
-          <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+          {/* Label hidden per audit: Caregiver screening */}
+          <SectionHeading
+            title="Our 7-step screening"
+            intro="Before any caregiver meets your family, they complete every one of these steps."
+          />
+          <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 border-t border-border">
             {SCREENING.map(({ icon: I, title, text }, i) => (
-              <AnimatedSection key={title} delay={Math.min(i, 4) * 0.05} className="h-full">
-                <li className="h-full el-card p-6 list-none">
-                  <div className="flex items-center justify-between gap-3 mb-6">
-                    <FeatureIcon icon={I} size="sm" />
-                    <span className="rounded-full bg-accent px-3.5 py-1 text-sm font-bold text-primary">Step {i + 1}</span>
-                  </div>
-                  <p className="font-bold text-foreground mb-1">{title}</p>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{text}</p>
-                </li>
-              </AnimatedSection>
-            ))}
-            <AnimatedSection delay={0.2} className="h-full">
-              <li className="h-full rounded-[20px] p-6 bg-foreground text-background flex flex-col justify-center list-none">
-                <span className="w-11 h-11 rounded-full bg-accent flex items-center justify-center mb-4">
-                  <Check className="w-5 h-5 text-accent-foreground" strokeWidth={3} />
-                </span>
-                <p className="font-bold text-lg leading-snug">Then matched to your loved one</p>
-                <p className="text-sm text-background/70 mt-1">Based on needs, skills and personality.</p>
+              <li key={title} className="py-6 border-b border-border">
+                <div className="flex items-center justify-between gap-3 mb-4">
+                  <span className="font-serif font-bold text-primary text-3xl leading-none">
+                    <span className="sr-only">Step </span>{i + 1}
+                  </span>
+                  <I className="w-6 h-6 text-primary/70" strokeWidth={1.75} aria-hidden="true" />
+                </div>
+                <p className="font-bold text-foreground mb-1">{title}</p>
+                <p className="text-sm text-muted-foreground leading-relaxed">{text}</p>
               </li>
-            </AnimatedSection>
+            ))}
+            {/* The outcome — the one highlighted cell */}
+            <li className="py-6 border-b border-border">
+              <div className="h-full rounded-lg bg-accent p-5 flex flex-col justify-center">
+                <Check className="w-7 h-7 text-primary mb-3" strokeWidth={2.5} aria-hidden="true" />
+                <p className="font-bold text-lg text-foreground leading-snug">Then matched to your loved one</p>
+                <p className="text-sm text-muted-foreground mt-1">Based on needs, skills and personality.</p>
+              </div>
+            </li>
           </ol>
         </div>
       </section>
@@ -247,86 +245,87 @@ const WhyMintexCare = ({ tel, phone }: { tel: string; phone: string }) => {
       {/* NURSE OVERSIGHT + CHECKLIST */}
       <section className="py-14 md:py-20 bg-surface">
         <div className="container mx-auto px-6 md:px-10">
-          <div className="grid lg:grid-cols-2 gap-10 items-start">
-            <AnimatedSection>
+          <div className="grid lg:grid-cols-2 gap-10 xl:gap-16 items-start">
+            <div>
               <div className="el-eyebrow mb-3">
                 <HeartPulse className="w-3.5 h-3.5 text-primary" />
                 Nurse oversight
               </div>
               <h2 className="text-3xl md:text-4xl font-bold text-foreground leading-tight mb-5">Nurse-supervised care</h2>
-              <p className="text-muted-foreground leading-relaxed mb-8">Our RNs don't just sign off on paperwork. They stay involved in your loved one's care from the first visit.</p>
-              <ul className="space-y-3">
+              <p className="text-muted-foreground leading-relaxed mb-7">Our RNs don't just sign off on paperwork. They stay involved in your loved one's care from the first visit.</p>
+              <ol className="border-t border-border">
                 {[
                   { title: "Assess", text: "An in-home assessment of health, safety and daily routines." },
                   { title: "Plan", text: "A written, personalized care plan the caregiver follows." },
                   { title: "Supervise", text: "Regular oversight of caregivers and check-ins with your family." },
                   { title: "Update", text: "Changes to the plan whenever your loved one's needs change." },
                 ].map(({ title, text }, i) => (
-                  <li key={title} className="flex gap-4 bg-background rounded-2xl p-5">
-                    <span className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-foreground text-background text-sm font-bold">{i + 1}</span>
+                  <li key={title} className="flex gap-5 py-4 border-b border-border">
+                    <span className="w-7 shrink-0 font-serif font-bold text-primary text-2xl leading-none pt-0.5">{i + 1}</span>
                     <div>
                       <p className="font-bold text-foreground">{title}</p>
                       <p className="text-sm text-muted-foreground leading-relaxed">{text}</p>
                     </div>
                   </li>
                 ))}
-              </ul>
-            </AnimatedSection>
-            <AnimatedSection delay={0.1}>
-              <div className="bg-background rounded-[28px] p-2">
-                <div className="rounded-[20px] px-7 py-6 bg-foreground text-background">
-                  <p className="text-sm text-background/60 font-semibold mb-1">Choosing an agency?</p>
-                  <h3 className="text-xl font-bold">What to look for, and what you get with MintexCare</h3>
-                </div>
-                <ul className="divide-y divide-border px-2">
-                  {CHECKLIST.map(item => (
-                    <li key={item} className="flex items-center justify-between gap-4 px-5 py-3.5">
-                      <span className="text-foreground/85 text-sm">{item}</span>
-                      <span className="w-6 h-6 rounded-full bg-accent flex items-center justify-center shrink-0" aria-label="Yes">
-                        <Check className="w-3.5 h-3.5 text-accent-foreground" strokeWidth={3} />
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="rounded-[20px] bg-surface px-7 py-5">
-                  <Link to="/resources/guides#agency-questions" className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition-all">
-                    Printable: questions to ask any agency <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
+              </ol>
+            </div>
+
+            {/* Agency checklist — kept as a panel (real content); white with a hairline, no dark header box */}
+            <div className="bg-background rounded-xl border border-border">
+              <div className="px-7 pt-7 pb-5 border-b border-border">
+                <p className="text-sm text-muted-foreground font-semibold mb-1">Choosing an agency?</p>
+                <h3 className="text-xl font-bold text-foreground">What to look for, and what you get with MintexCare</h3>
               </div>
-            </AnimatedSection>
+              <ul className="divide-y divide-border px-7">
+                {CHECKLIST.map(item => (
+                  <li key={item} className="flex items-center justify-between gap-4 py-3.5">
+                    <span className="text-foreground text-sm">{item}</span>
+                    <Check className="w-4 h-4 text-primary shrink-0" strokeWidth={2.5} aria-label="Yes" />
+                  </li>
+                ))}
+              </ul>
+              <div className="px-7 py-4 border-t border-border">
+                <Link to="/resources/guides#agency-questions" className="el-link group text-sm">
+                  Printable: questions to ask any agency <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* FAQ */}
+      {/* FAQ — heading left, divided rows right */}
       <section className="py-14 md:py-20">
-        <div className="container mx-auto px-6 md:px-10 max-w-4xl">
-          <AnimatedSection className="text-center mb-12">
-            <Eyebrow>FAQ</Eyebrow>
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground leading-tight">Trust & safety questions</h2>
-          </AnimatedSection>
-          <div className="space-y-3">
-            {WHY_FAQS.map((f, i) => {
-              const open = openFaq === i;
-              return (
-                <div key={f.q} className="el-card rounded-2xl">
-                  <button type="button" onClick={() => setOpenFaq(open ? null : i)} aria-expanded={open} aria-controls={`wfaq-${i}`}
-                    className="w-full flex items-center gap-4 text-left px-5 md:px-6 py-5">
-                    <span className="flex-1 font-semibold text-foreground leading-snug">{f.q}</span>
-                    <span className={`h-9 w-9 rounded-full flex items-center justify-center shrink-0 transition-colors ${open ? "bg-foreground text-background" : "bg-background text-foreground"}`}>
-                      <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
-                    </span>
-                  </button>
-                  {/* Answer stays in the HTML when closed so search engines can read it. */}
-                  <div id={`wfaq-${i}`} className="grid transition-all duration-300 ease-out" style={{ gridTemplateRows: open ? "1fr" : "0fr" }}>
-                    <div className="overflow-hidden">
-                      <p className="text-muted-foreground leading-relaxed px-5 md:px-6 pb-6">{f.a}</p>
+        <div className="container mx-auto px-6 md:px-10">
+          {/* Heading left (sticks while you read the questions), numbered divided rows right */}
+          <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] gap-8 lg:gap-16 items-start">
+            <div className="lg:sticky lg:top-32 lg:pt-4">
+              {/* Label hidden per audit: FAQ */}
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground leading-tight">Trust & safety questions</h2>
+              <span aria-hidden="true" className="block h-1 w-14 bg-primary rounded-full mt-5" />
+            </div>
+            <div className="border-t border-border">
+              {WHY_FAQS.map((f, i) => {
+                const open = openFaq === i;
+                return (
+                  <div key={f.q} className="border-b border-border">
+                    <button type="button" onClick={() => setOpenFaq(open ? null : i)} aria-expanded={open} aria-controls={`wfaq-${i}`}
+                      className="w-full flex items-center gap-4 md:gap-5 text-left py-5 md:py-6 group">
+                      <span aria-hidden="true" className="w-7 shrink-0 text-sm font-bold tabular-nums text-primary/60">{String(i + 1).padStart(2, "0")}</span>
+                      <span className={`flex-1 text-[17px] font-semibold leading-snug transition-colors ${open ? "text-primary" : "text-foreground group-hover:text-primary"}`}>{f.q}</span>
+                      <ChevronDown className={`h-5 w-5 shrink-0 text-primary transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+                    </button>
+                    {/* Answer stays in the HTML when closed so search engines can read it. */}
+                    <div id={`wfaq-${i}`} className="grid transition-all duration-300 ease-out" style={{ gridTemplateRows: open ? "1fr" : "0fr" }}>
+                      <div className="overflow-hidden">
+                        <p className="text-muted-foreground leading-relaxed pb-6 pl-11 md:pl-12 pr-9">{f.a}</p>
+                      </div>
                     </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
@@ -337,7 +336,7 @@ const WhyMintexCare = ({ tel, phone }: { tel: string; phone: string }) => {
 };
 
 /* ════════════════════════════════════════════
-   /reviews — testimonial carousel (same pattern as Mintex Staffing)
+   /reviews — testimonials, paged (same open-column style as the home page)
    ════════════════════════════════════════════ */
 
 const Reviews = ({ tel, phone }: { tel: string; phone: string }) => {
@@ -345,7 +344,7 @@ const Reviews = ({ tel, phone }: { tel: string; phone: string }) => {
   const [start, setStart] = useState(0);
   const [perView, setPerView] = useState(3);
 
-  // Cards per slide follow the screen width.
+  // Reviews per page follow the screen width.
   useEffect(() => {
     const update = () => setPerView(window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1);
     update();
@@ -363,7 +362,7 @@ const Reviews = ({ tel, phone }: { tel: string; phone: string }) => {
     <>
       <section className="pt-32 md:pt-40 pb-10 md:pb-12">
         <div className="container mx-auto px-6 md:px-10">
-          <AnimatedSection className="max-w-3xl">
+          <div className="max-w-3xl">
             <Breadcrumb trail={[{ label: "Home", to: "/" }, { label: "About", to: "/about" }, { label: "Reviews" }]} />
             <Pill icon={Heart}>Testimonials</Pill>
             <h1 className="font-bold text-foreground leading-[1.07] mb-6" style={{ fontSize: "clamp(2.3rem, 5vw, 3.6rem)" }}>
@@ -372,7 +371,7 @@ const Reviews = ({ tel, phone }: { tel: string; phone: string }) => {
             <p className="text-muted-foreground text-base md:text-lg leading-relaxed max-w-[600px]">
               Real words from the families and clients we've had the privilege of caring for across New Jersey.
             </p>
-          </AnimatedSection>
+          </div>
         </div>
       </section>
 
@@ -380,81 +379,80 @@ const Reviews = ({ tel, phone }: { tel: string; phone: string }) => {
 
       <section className="py-14 md:py-20 bg-surface">
         <div className="container mx-auto px-6 md:px-10">
-          <AnimatedSection className="text-center mb-12">
-            <Eyebrow onSurface>Testimonials</Eyebrow>
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8 md:mb-10">
+            {/* Label hidden per audit: Testimonials */}
             <h2 className="text-3xl md:text-4xl font-bold text-foreground leading-tight">Family reviews</h2>
-          </AnimatedSection>
+            {count > 0 && pages > 1 && (
+              <div className="flex items-center gap-3 self-start md:self-auto">
+                <button type="button" onClick={() => go(page - 1)} aria-label="Previous testimonials"
+                  className="h-12 w-12 rounded-full border border-border bg-background flex items-center justify-center text-foreground transition-colors hover:border-primary hover:text-primary">
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <span className="text-sm font-semibold text-muted-foreground tabular-nums">{page + 1} / {pages}</span>
+                <button type="button" onClick={() => go(page + 1)} aria-label="Next testimonials"
+                  className="h-12 w-12 rounded-full border border-border bg-background flex items-center justify-center text-foreground transition-colors hover:border-primary hover:text-primary">
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </div>
+            )}
+          </div>
 
           {count === 0 ? (
-            <AnimatedSection>
-              <div className="max-w-2xl mx-auto text-center bg-background rounded-[28px] p-10">
-                <FeatureIcon icon={Quote} className="mx-auto mb-5" />
-                <p className="text-xl font-bold text-foreground mb-2">Family stories are on their way</p>
-                <p className="text-muted-foreground leading-relaxed mb-6">We're gathering testimonials from the families we care for. In the meantime, we're happy to talk about our care, our nurses and our caregivers.</p>
-                <a href={`tel:+1${tel}`} className="el-btn-primary">
-                  <Phone className="h-4 w-4" /> Call {phone}
-                </a>
-              </div>
-            </AnimatedSection>
+            <div className="max-w-2xl border-t border-border pt-8">
+              <Quote className="w-8 h-8 text-primary mb-4" strokeWidth={1.75} aria-hidden="true" />
+              <p className="text-xl font-bold text-foreground mb-2">Family stories are on their way</p>
+              <p className="text-muted-foreground leading-relaxed mb-6">We're gathering testimonials from the families we care for. In the meantime, we're happy to talk about our care, our nurses and our caregivers.</p>
+              <a href={`tel:+1${tel}`} className="el-btn-primary">
+                <Phone className="h-4 w-4" /> Call {phone}
+              </a>
+            </div>
           ) : (
-            <>
-              <div className={`grid gap-5 ${perView === 3 ? "lg:grid-cols-3" : perView === 2 ? "sm:grid-cols-2" : ""}`}>
-                {visible.map(t => (
-                  <article key={t.id} className="h-full flex flex-col bg-background rounded-[28px] p-7 md:p-8">
-                    <div className="flex items-center justify-between gap-3 mb-6">
-                      <span className="text-sm font-bold text-primary">{storyLabel(t)}</span>
+            <ul className={`grid border-t border-border ${perView === 3 ? "lg:grid-cols-3" : perView === 2 ? "sm:grid-cols-2" : ""}`}>
+              {visible.map((t, i) => (
+                <li
+                  key={t.id}
+                  className={[
+                    "flex flex-col py-8 sm:px-8",
+                    i === 0 ? "sm:pl-0" : "border-t sm:border-t-0 sm:border-l border-border",
+                    i === visible.length - 1 ? "sm:pr-0" : "",
+                  ].join(" ")}
+                >
+                  <div className="flex items-start justify-between gap-3 mb-5">
+                    <span aria-hidden="true" className="font-serif font-bold text-primary/90 leading-none text-[4rem] h-8 -mt-1 select-none">&ldquo;</span>
+                    <div className="flex flex-col items-end gap-1.5 pt-1">
                       <div className="flex gap-0.5" aria-label={`${t.rating} out of 5 stars`}>
-                        {Array.from({ length: 5 }).map((_, i) => (
-                          <Star key={i} className={`h-4 w-4 ${i < t.rating ? "fill-amber-400 text-amber-400" : "fill-border text-border"}`} />
+                        {Array.from({ length: 5 }).map((_, s) => (
+                          <Star key={s} className={`h-4 w-4 ${s < t.rating ? "fill-amber-400 text-amber-400" : "fill-border text-border"}`} />
                         ))}
                       </div>
+                      <span className="text-xs font-bold uppercase tracking-wider text-primary">{storyLabel(t)}</span>
                     </div>
-                    <Quote className="w-6 h-6 text-primary/30 mb-3" />
-                    <p className="text-foreground/85 leading-relaxed flex-1 mb-7">"{t.text}"</p>
-                    <div className="flex items-center gap-3 pt-5 border-t border-border">
-                      <span className="w-12 h-12 rounded-full flex items-center justify-center shrink-0 bg-foreground text-background font-bold">
-                        {initials(t.name)}
-                      </span>
-                      <div className="min-w-0">
-                        <p className="font-bold text-foreground leading-tight truncate">{displayName(t)}</p>
-                        {byline(t) && <p className="text-sm text-muted-foreground">{byline(t)}</p>}
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
-
-              {pages > 1 && (
-                <div className="flex items-center justify-center gap-4 mt-10">
-                  <button type="button" onClick={() => go(page - 1)} aria-label="Previous testimonials"
-                    className="h-12 w-12 rounded-full border border-border bg-background flex items-center justify-center text-foreground transition-colors">
-                    <ChevronLeft className="h-5 w-5" />
-                  </button>
-                  <div className="flex gap-1.5">
-                    {Array.from({ length: pages }).map((_, i) => (
-                      <button key={i} type="button" onClick={() => go(i)} aria-label={`Show testimonials page ${i + 1}`}
-                        className={`h-1.5 rounded-full transition-all duration-300 ${i === page ? "bg-foreground w-8" : "bg-foreground/15 w-1.5"}`} />
-                    ))}
                   </div>
-                  <button type="button" onClick={() => go(page + 1)} aria-label="Next testimonials"
-                    className="h-12 w-12 rounded-full border border-border bg-background flex items-center justify-center text-foreground transition-colors">
-                    <ChevronRight className="h-5 w-5" />
-                  </button>
-                </div>
-              )}
-            </>
+                  <p className="text-foreground text-[1.0625rem] leading-relaxed flex-1 mb-7">"{t.text}"</p>
+                  <div className="flex items-center gap-3 pt-5 border-t border-border/70">
+                    <span className="w-11 h-11 rounded-full flex items-center justify-center shrink-0 bg-accent text-primary font-bold">
+                      {initials(t.name)}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-bold text-foreground leading-tight truncate">{displayName(t)}</p>
+                      {byline(t) && <p className="text-sm text-muted-foreground">{byline(t)}</p>}
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
           )}
 
-          <AnimatedSection className="mt-14">
-            <Link to="/about/why-mintexcare" className="group flex flex-col sm:flex-row sm:items-center gap-4 rounded-[20px] bg-foreground text-background p-6 md:px-8 max-w-4xl mx-auto">
-              <FeatureIcon icon={ShieldCheck} size="md" onDark />
-              <span className="flex-1">
-                <span className="block font-bold">Why families trust MintexCare</span>
-                <span className="block text-sm text-background/70">State licensing, nurse supervision and our 7-step caregiver screening.</span>
-              </span>
-              <ArrowRight className="h-5 w-5 transition-transform" />
-            </Link>
-          </AnimatedSection>
+          {/* Link to the trust page — a bordered row with a plain icon (was a dark card) */}
+          <Link to="/about/why-mintexcare"
+            className="group mt-12 flex flex-col sm:flex-row sm:items-center gap-4 rounded-xl border border-border bg-background p-6 md:px-8 hover:border-primary transition-colors">
+            <ShieldCheck className="w-8 h-8 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            <span className="flex-1">
+              <span className="block font-bold text-foreground group-hover:text-primary transition-colors">Why families trust MintexCare</span>
+              <span className="block text-sm text-muted-foreground">State licensing, nurse supervision and our 7-step caregiver screening.</span>
+            </span>
+            <ArrowRight className="h-5 w-5 text-primary transition-transform group-hover:translate-x-0.5" />
+          </Link>
         </div>
       </section>
 

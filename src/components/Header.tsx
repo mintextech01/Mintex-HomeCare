@@ -1,8 +1,7 @@
 import { WHATSAPP_URL } from "@/config/contact";
-import { FeatureIcon } from "@/components/Feature";
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Phone, Menu, X, ChevronDown, MessageCircle, Briefcase, MapPin, ArrowRight, Clock, Building2, Search, ListChecks, HelpCircle, Mail, ClipboardList, Newspaper, Calculator, Wallet, Receipt, Heart, ShieldCheck, Quote, type LucideIcon } from "lucide-react";
+import { Phone, Menu, X, ChevronDown, MessageCircle, Briefcase, MapPin, ArrowRight, Clock, Building2, Search, ListChecks, HelpCircle, Mail, ClipboardList, Calculator, Wallet, Receipt, Heart, ShieldCheck, Quote, type LucideIcon } from "lucide-react";
 import logo from "@/assets/Mintex-care-logo.svg";
 import { motion } from "@/lib/motion";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -25,7 +24,8 @@ const navItems: NavItem[] = [
   { label: "Areas We Serve",    href: "/areas-we-serve",    menu: "areas" },
   { label: "Costs & Payment",   href: "/paying-for-care",   menu: "costs", short: "Costs" },
   { label: "Resources",         href: "/resources",         menu: "resources" },
-  { label: "About",             href: "/about",             menu: "about" },
+  { label: "Insights",          href: "/blog" },
+  { label: "About",            href: "/about",             menu: "about" },
   { label: "Careers",           href: "/careers" },
   { label: "Contact",           href: "/contact",           drawerOnly: true },
 ];
@@ -34,16 +34,19 @@ const RESOURCE_LINKS = [
   { to: "/how-it-works",     icon: ListChecks,    title: "How It Works",       text: "From your first call to care at home" },
   { to: "/faq",              icon: HelpCircle,    title: "FAQ",                text: "Answers to common questions" },
   { to: "/resources/guides", icon: ClipboardList, title: "Family Guides",      text: "Printable checklists for families" },
-  { to: "/blog",             icon: Newspaper,     title: "Care Articles",      text: "Advice for families planning care" },
   { to: "/resources",        icon: Search,        title: "Search & Resources", text: "Search the whole site" },
 ];
 
 const CONSULTATION_HREF = "/free-consultation";
 
 // Solid Mintex blue (style tile) — used for every "Free Consultation" button in the header.
-const INK_BTN = "bg-primary text-primary-foreground hover:bg-primary/90 transition-colors";
-// Promo card in the mega menus.
-const PROMO_CARD = "relative rounded-2xl p-6 overflow-hidden bg-foreground text-background flex flex-col";
+const INK_BTN = "bg-primary text-primary-foreground hover:bg-[#173F75] transition-colors !rounded-full shadow-lg";
+// Promo card in the mega menus — mist-blue panel (design audit; was dark charcoal), same style as
+// the approved panels on the pages.
+const PROMO_CARD = "relative rounded-2xl p-6 overflow-hidden bg-accent text-foreground flex flex-col";
+// Its secondary (small grey) line, and its main button.
+const PROMO_KICKER = "relative text-sm font-semibold text-muted-foreground mb-2";
+const PROMO_BTN = "relative el-btn-primary w-full text-sm";
 
 const isActive = (pathname: string, href: string) =>
   pathname === href || pathname.startsWith(`${href}/`) || (href === "/about" && pathname === "/reviews");
@@ -58,10 +61,10 @@ const ServicesPanel = ({ tel, phone }: { tel: string; phone: string }) => (
         <ul className="space-y-0.5">
           {SERVICE_INDEX.filter(s => s.group === group).map(s => (
             <li key={s.slug}>
-              <Link to={`/services/${s.slug}`} className="group flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors">
-                <FeatureIcon icon={s.icon} size="xs" className="shrink-0" />
+              <Link to={`/services/${s.slug}`} className="group flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-surface">
+                <s.icon className="h-[18px] w-[18px] text-primary shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
                 <span className="min-w-0">
-                  <span className="block text-sm font-semibold text-foreground transition-colors">{s.name}</span>
+                  <span className="block text-sm font-semibold text-foreground group-hover:text-primary transition-colors">{s.name}</span>
                   <span className="text-xs text-muted-foreground leading-snug line-clamp-1">{s.short}</span>
                 </span>
               </Link>
@@ -71,22 +74,22 @@ const ServicesPanel = ({ tel, phone }: { tel: string; phone: string }) => (
       </div>
     ))}
     <div className={PROMO_CARD}>
-      <p className="relative text-sm font-semibold text-background/70 mb-2">Not sure what you need?</p>
+      <p className={PROMO_KICKER}>Not sure what you need?</p>
       <p className="relative text-lg font-bold leading-snug mb-4">Talk to a care coordinator. It's free.</p>
       <div className="relative mt-auto space-y-2">
-        <Link to={CONSULTATION_HREF} className="flex items-center justify-center gap-2 text-sm font-bold rounded-xl px-4 min-h-12 bg-accent text-primary transition-colors">
+        <Link to={CONSULTATION_HREF} className={PROMO_BTN}>
           Free Consultation <ArrowRight className="h-4 w-4" />
         </Link>
-        <a href={`tel:+1${tel}`} className="flex items-center justify-center gap-2 text-sm font-semibold rounded-full px-4 py-2.5 bg-background/15 transition-colors">
-          <Phone className="h-4 w-4" /> {phone}
+        <a href={`tel:+1${tel}`} className="flex items-center justify-center gap-2 text-sm font-semibold rounded-full px-4 py-2.5 bg-background text-foreground hover:text-primary transition-colors">
+          <Phone className="h-4 w-4 text-primary" /> {phone}
         </a>
       </div>
     </div>
     <div className="col-span-3 flex items-center justify-between border-t border-border pt-4 -mb-1 text-sm">
-      <Link to="/services" className="inline-flex items-center gap-2 font-semibold text-primary transition-all">
-        View all care services <ArrowRight className="h-4 w-4" />
+      <Link to="/services" className="group inline-flex items-center gap-2 font-semibold text-primary transition-all">
+        View all care services <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
       </Link>
-      <Link to="/facility-staffing" className="inline-flex items-center gap-2 font-medium text-muted-foreground transition-colors">
+      <Link to="/facility-staffing" className="inline-flex items-center gap-2 font-medium text-muted-foreground hover:text-primary transition-colors">
         <Building2 className="h-4 w-4" /> Staffing for care facilities
       </Link>
     </div>
@@ -101,7 +104,7 @@ const AreasPanel = () => (
         <ul className="space-y-0.5">
           {COUNTIES.filter(c => c.region === region).map(c => (
             <li key={c.slug}>
-              <Link to={`/areas-we-serve/${c.slug}`} className="group flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-foreground transition-colors">
+              <Link to={`/areas-we-serve/${c.slug}`} className="group flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface hover:text-primary">
                 <MapPin className="h-4 w-4 text-primary shrink-0" /> {c.name} County
               </Link>
             </li>
@@ -110,9 +113,9 @@ const AreasPanel = () => (
       </div>
     ))}
     <div className={PROMO_CARD}>
-      <p className="relative text-sm font-semibold text-background/70 mb-2">12 NJ counties</p>
+      <p className={PROMO_KICKER}>12 NJ counties</p>
       <p className="relative text-lg font-bold leading-snug mb-4">Is my town covered?</p>
-      <Link to="/areas-we-serve" className="relative mt-auto flex items-center justify-center gap-2 text-sm font-bold rounded-xl px-4 min-h-12 bg-accent text-primary transition-colors">
+      <Link to="/areas-we-serve" className={`${PROMO_BTN} mt-auto`}>
         <Search className="h-4 w-4" /> Find your town
       </Link>
     </div>
@@ -125,10 +128,10 @@ const COST_LINKS = [
   { to: "/paying-for-care",             icon: Receipt,    title: "Costs & Payment overview", text: "How pricing works, from first call to quote" },
 ];
 
-/** Dropdown link: open row (no border box) with the icon beside the text and a soft hover background. */
+/** Dropdown link: open row (no border box) with a plain blue icon beside the text and a soft hover background. */
 const PanelLink = ({ to, icon: I, title, text }: { to: string; icon: LucideIcon; title: string; text: string }) => (
   <Link to={to} className="group flex items-start gap-3 rounded-xl px-3 py-3 transition-colors hover:bg-surface">
-    <FeatureIcon icon={I} size="sm" className="shrink-0" />
+    <I className="h-5 w-5 text-primary shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
     <span className="min-w-0">
       <span className="block font-semibold text-foreground group-hover:text-primary transition-colors">{title}</span>
       <span className="block text-sm text-muted-foreground mt-0.5 leading-snug">{text}</span>
@@ -140,9 +143,9 @@ const CostsPanel = () => (
   <div className="grid grid-cols-[1fr_1fr_1fr_280px] gap-5">
     {COST_LINKS.map(l => <PanelLink key={l.to} {...l} />)}
     <div className={PROMO_CARD}>
-      <p className="relative text-sm font-semibold text-background/70 mb-2">Free, no obligation</p>
+      <p className={PROMO_KICKER}>Free, no obligation</p>
       <p className="relative text-lg font-bold leading-snug mb-4">Get a clear, written quote</p>
-      <Link to={CONSULTATION_HREF} className="relative mt-auto flex items-center justify-center gap-2 text-sm font-bold rounded-xl px-4 min-h-12 bg-accent text-primary transition-colors">
+      <Link to={CONSULTATION_HREF} className={`${PROMO_BTN} mt-auto`}>
         Get a Free Quote <ArrowRight className="h-4 w-4" />
       </Link>
     </div>
@@ -159,9 +162,9 @@ const AboutPanel = () => (
   <div className="grid grid-cols-[1fr_1fr_1fr_280px] gap-5">
     {ABOUT_LINKS.map(l => <PanelLink key={l.to} {...l} />)}
     <div className={PROMO_CARD}>
-      <ShieldCheck className="relative w-8 h-8 mb-3" />
+      <ShieldCheck className="relative w-8 h-8 mb-3 text-primary" strokeWidth={1.75} />
       <p className="relative text-lg font-bold leading-snug">Licensed by the State of New Jersey</p>
-      <p className="relative text-xs text-background/75 mt-1">Bonded, insured and RN-supervised</p>
+      <p className="relative text-xs text-muted-foreground mt-1">Bonded, insured and RN-supervised</p>
     </div>
   </div>
 );
@@ -172,9 +175,9 @@ const ResourcesPanel = ({ tel, phone }: { tel: string; phone: string }) => (
       {RESOURCE_LINKS.map(l => <PanelLink key={l.to} {...l} />)}
     </div>
     <div className={PROMO_CARD}>
-      <p className="relative text-sm font-semibold text-background/70 mb-2">Still have questions?</p>
+      <p className={PROMO_KICKER}>Still have questions?</p>
       <p className="relative text-lg font-bold leading-snug mb-4">We're here Mon–Fri, 9–5</p>
-      <a href={`tel:+1${tel}`} className="relative mt-auto flex items-center justify-center gap-2 text-sm font-bold rounded-xl px-4 min-h-12 bg-accent text-primary transition-colors">
+      <a href={`tel:+1${tel}`} className={`${PROMO_BTN} mt-auto`}>
         <Phone className="h-4 w-4" /> {phone}
       </a>
     </div>
@@ -272,24 +275,28 @@ const Header = () => {
           style={{ maxHeight: scrolled ? 0 : 36 }}
         >
           <div className="container mx-auto px-4 h-9 flex items-center justify-between text-xs font-medium text-foreground/75">
-            <Link to="/areas-we-serve" className="flex items-center gap-1.5 transition-colors">
-              <MapPin className="h-3.5 w-3.5" /> Serving 12 NJ counties
+            <Link to="/areas-we-serve" className="flex items-center gap-1.5 transition-colors hover:text-primary">
+              <MapPin className="h-3.5 w-3.5 text-primary" /> Serving 12 NJ counties
             </Link>
             <div className="flex items-center gap-5">
-              <a href={`tel:+1${phoneLink}`} className="flex items-center gap-1.5 font-semibold text-foreground transition-colors">
-                <Clock className="h-3.5 w-3.5" /> Mon–Fri 9–5: {contactInfo.phone}
+              <span className="flex items-center gap-1.5">
+                <Clock className="h-3.5 w-3.5 text-primary" /> Office Hours: Mon–Fri, 9 AM – 5 PM
+              </span>
+              <span className="h-3.5 w-px bg-border" />
+              <a href={`tel:+1${phoneLink}`} className="flex items-center gap-1.5 font-semibold text-foreground transition-colors hover:text-primary">
+                <Phone className="h-3.5 w-3.5 text-primary" /> {contactInfo.phone}
               </a>
               <span className="h-3.5 w-px bg-border" />
-              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 transition-colors">
-                <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 transition-colors hover:text-primary">
+                <MessageCircle className="h-3.5 w-3.5 text-primary" /> WhatsApp
               </a>
               <span className="h-3.5 w-px bg-border" />
-              <Link to="/careers/jobs" className="flex items-center gap-1.5 transition-colors">
-                <Briefcase className="h-3.5 w-3.5" /> Caregiver Jobs
+              <Link to="/careers/jobs" className="flex items-center gap-1.5 transition-colors hover:text-primary">
+                <Briefcase className="h-3.5 w-3.5 text-primary" /> Caregiver Jobs
               </Link>
               <span className="h-3.5 w-px bg-border" />
-              <Link to="/contact" className="flex items-center gap-1.5 transition-colors">
-                <Mail className="h-3.5 w-3.5" /> Contact
+              <Link to="/contact" className="flex items-center gap-1.5 transition-colors hover:text-primary">
+                <Mail className="h-3.5 w-3.5 text-primary" /> Contact
               </Link>
               <ThemeToggle compact />
             </div>
@@ -307,7 +314,7 @@ const Header = () => {
             <nav aria-label="Main" className="hidden lg:flex items-center xl:gap-2">
               {navItems.map(item => {
                 const active = isActive(location.pathname, item.href);
-                const cls = `relative flex items-center gap-1 whitespace-nowrap text-[13px] min-[1400px]:text-sm font-medium px-1.5 min-[1400px]:px-3 py-2 rounded-full transition-colors duration-200 ${
+                const cls = `relative flex items-center gap-1 whitespace-nowrap text-[13px] min-[1400px]:text-sm font-medium px-1.5 min-[1400px]:px-3 py-2 rounded-full transition-colors duration-200 hover:text-primary ${
                   active ? "text-foreground font-semibold" : "text-foreground/70"
                 }`;
                 if (!item.menu) {
@@ -315,7 +322,7 @@ const Header = () => {
                     <Link key={item.label} to={item.href} className={`${cls} ${item.drawerOnly ? "hidden" : ""}`} aria-current={location.pathname === item.href ? "page" : undefined}
                       onMouseEnter={scheduleClose}>
                       {item.label}
-                      {active && <span className="absolute left-3 right-3 -bottom-0.5 h-0.5 rounded-full bg-foreground" />}
+                      {active && <span className="absolute left-3 right-3 -bottom-0.5 h-0.5 rounded-full bg-primary" />}
                     </Link>
                   );
                 }
@@ -328,11 +335,11 @@ const Header = () => {
                       {item.short
                         ? <><span className="min-[1400px]:hidden" aria-hidden="true">{item.short}</span><span className="hidden min-[1400px]:inline">{item.label}</span><span className="sr-only min-[1400px]:hidden">{item.label}</span></>
                         : item.label}
-                      {active && <span className="absolute left-3 right-1 -bottom-0.5 h-0.5 rounded-full bg-foreground" />}
+                      {active && <span className="absolute left-3 right-1 -bottom-0.5 h-0.5 rounded-full bg-primary" />}
                     </Link>
                     <button type="button"
-                      className={`h-7 w-6 flex items-center justify-center rounded-full transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/40 ${
-                        open || active ? "text-foreground" : "text-foreground/70"
+                      className={`h-7 w-6 flex items-center justify-center rounded-full transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/40 hover:text-primary ${
+                        open ? "text-primary" : active ? "text-foreground" : "text-foreground/70"
                       }`}
                       aria-label={`${open ? "Hide" : "Show"} ${item.label} menu`}
                       aria-expanded={open} aria-controls={`mega-${item.menu}`}
@@ -349,7 +356,7 @@ const Header = () => {
               {/* The light/dark switch is in the utility bar on desktop, to keep this row on one line. */}
               {/* Compact call button (the full number is in the utility bar), so the row never overflows. */}
               <a href={`tel:+1${phoneLink}`} aria-label={`Call MintexCare at ${contactInfo.phone}`} title={contactInfo.phone}
-                className="hidden xl:flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors">
+                className="hidden xl:flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-primary transition-colors hover:border-primary">
                 <Phone className="h-4 w-4" />
               </a>
               <Link to={CONSULTATION_HREF} className={`inline-flex items-center rounded-xl px-4 xl:px-6 h-12 text-[13px] xl:text-sm font-bold whitespace-nowrap ${INK_BTN}`}>
@@ -386,7 +393,7 @@ const Header = () => {
                 className={`hidden lg:block absolute left-0 right-0 top-full transition-all duration-200 ${open ? "opacity-100 visible translate-y-0" : "opacity-0 invisible -translate-y-2 pointer-events-none"}`}
                 onMouseEnter={() => openMenu(id)}>
                 <div className="container mx-auto px-4 pt-2">
-                  <div className="rounded-3xl border border-border bg-background shadow-2xl p-6 xl:p-7">
+                  <div className="rounded-2xl border border-border bg-background shadow-xl p-6 xl:p-7">
                     {id === "services" ? <ServicesPanel tel={phoneLink} phone={contactInfo.phone} />
                       : id === "areas" ? <AreasPanel />
                       : id === "costs" ? <CostsPanel />

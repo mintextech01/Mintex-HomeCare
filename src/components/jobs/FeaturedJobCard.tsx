@@ -15,15 +15,10 @@ interface FeaturedJobCardProps {
 
 export function FeaturedJobCard({ job, onDetailsClick, onApplyClick }: FeaturedJobCardProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4 }}
-      className="md:col-span-2 lg:col-span-2"
-    >
+    <motion.div className="md:col-span-2 lg:col-span-2">
+      {/* Design audit: no scroll fade; 16px corners instead of 28px. */}
       <Card
-        className="h-full overflow-hidden rounded-[28px] border-0 shadow-none bg-accent transition-shadow duration-300 cursor-pointer"
+        className="h-full overflow-hidden rounded-2xl border-0 shadow-none bg-accent transition-shadow duration-300 cursor-pointer"
         onClick={() => onDetailsClick(job)}
       >
         <div className="grid md:grid-cols-2 gap-6 p-6 md:p-8">
@@ -82,7 +77,7 @@ export function FeaturedJobCard({ job, onDetailsClick, onApplyClick }: FeaturedJ
               <motion.div className="flex-1">
                 <Button
                   size="lg"
-                  className="w-full rounded-full font-semibold text-base bg-foreground text-background"
+                  className="w-full rounded-xl font-bold text-base bg-primary text-primary-foreground hover:bg-primary/90"
                   onClick={(e) => {
                     e.stopPropagation();
                     onApplyClick(job);

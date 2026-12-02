@@ -17,19 +17,20 @@ export function BenefitsSection({
     <section className="py-14 md:py-20 bg-surface">
       <div className="container mx-auto px-6 md:px-10">
         {/* Header */}
-        <AnimatedSection className="text-center max-w-2xl mx-auto mb-12 md:mb-16">
-          <div className="el-eyebrow mb-3">Why join us</div>
-          <h2 className="heading-h2 mb-4 text-balance">
+        {/* Design audit: heading left with the description beside it; label hidden (kept here):
+            <div className="el-eyebrow mb-3">Why join us</div> */}
+        <div className="grid lg:grid-cols-2 gap-3 lg:gap-14 items-end mb-8 md:mb-10">
+          <h2 className="heading-h2 text-balance">
             {title} {subtitle}
           </h2>
-          <p className="body-text text-muted-foreground">
+          <p className="body-text text-muted-foreground lg:pb-1">
             {description}
           </p>
-        </AnimatedSection>
+        </div>
 
-        {/* Benefits Grid */}
-        <AnimatedSection delay={0.1}>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+        {/* Benefits: open list in columns with hairlines (were white cards) */}
+        <AnimatedSection>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 border-t border-border">
             {benefitsData.map((benefit, idx) => (
               <BenefitCard key={benefit.id} benefit={benefit} delay={idx * 0.05} />
             ))}
