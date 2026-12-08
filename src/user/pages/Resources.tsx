@@ -15,12 +15,13 @@ import { CHECKLISTS, type Checklist } from "@/data/guides";
 import { publishedPosts, type BlogPost } from "@/data/blog";
 import {
   ArrowRight, Phone, MessageCircle, Search, X, BookOpen, HelpCircle, ListChecks, PhoneCall, ClipboardList,
-  UserCheck, HeartPulse, Pill as PillIcon, Stethoscope, FileText, CalendarDays, Heart, ChevronRight, ChevronDown,
+  UserCheck, HeartPulse, Pill as PillIcon, Stethoscope, FileText, CalendarDays, Heart, ChevronDown,
   MapPin, Building2, Briefcase, Sparkles, Check, ShieldCheck, Printer, RotateCcw, Newspaper, DollarSign,
 } from "lucide-react";
 import {
   Badge, TwoTone, SectionHead, PillLink, CallPill, Crumbs, CtaPanel,
   CARD, CARD_HOVER, ICON_CIRCLE, DIVIDE, LINE, TEXT_INK, TEXT_MUTED, HERO_BG, PHOTO_SHADOW,
+  SplitSection, RowGrid, RowCard, ROW_CARD, HERO_PANEL,
 } from "@/components/site/ui";
 
 // /resources (hub + site search), /how-it-works and /faq share this chunk.
@@ -68,12 +69,8 @@ const CtaBlock = ({ tel, phone, light, bold, text }: { tel: string; phone: strin
 );
 
 /** White card linking to a related page, icon in a mist circle. */
-const LinkBanner = ({ to, icon: I, title, text }: { to: string; icon: typeof BookOpen; title: string; text: string }) => (
-  <Link to={to} className={`group flex items-center gap-4 rounded-2xl ${CARD} ${CARD_HOVER} p-5 md:p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`}>
-    <span className={`${ICON_CIRCLE} h-12 w-12`}><I className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" /></span>
-    <span className="flex-1"><span className={`block font-bold ${TEXT_INK} group-hover:text-primary transition-colors`}>{title}</span><span className={`block text-sm ${TEXT_MUTED}`}>{text}</span></span>
-    <ArrowRight className="h-5 w-5 text-primary shrink-0" />
-  </Link>
+const LinkBanner = ({ to, icon, title, text }: { to: string; icon: typeof BookOpen; title: string; text: string }) => (
+  <RowCard to={to} icon={icon} title={title} text={text} as="p" />
 );
 
 /**
@@ -249,44 +246,32 @@ const Hub = ({ tel, phone }: { tel: string; phone: string }) => {
 
       <section className="py-12 md:py-16">
         <div className="container mx-auto px-6 md:px-10">
-          {/* Guide directory: white cards, icons in mist circles */}
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-            {HUB_CARDS.map(({ to, icon: I, title, text }) => (
+          {/* Guide directory: homepage-style row cards */}
+          <RowGrid className="lg:grid-cols-3">
+            {HUB_CARDS.map(({ to, icon, title, text }) => (
               <li key={to}>
-                <Link to={to} className={`group h-full flex flex-col rounded-2xl ${CARD} ${CARD_HOVER} p-5 md:p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`}>
-                  <span className={`${ICON_CIRCLE} h-11 w-11 mb-4`}><I className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" /></span>
-                  <h2 className={`text-base md:text-[17px] font-bold ${TEXT_INK} mb-1.5 group-hover:text-primary transition-colors`}>{title}</h2>
-                  <p className={`text-sm ${TEXT_MUTED} leading-relaxed flex-1`}>{text}</p>
-                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary mt-4">
-                    Read more <ArrowRight className="h-4 w-4" />
-                  </span>
-                </Link>
+                <RowCard to={to} icon={icon} title={title} text={text} as="h2" linkLabel={`${title}: read more`} />
               </li>
             ))}
-          </ul>
+          </RowGrid>
         </div>
       </section>
 
-      {/* Popular questions: white cards */}
-      <section className="py-12 md:py-16">
-        <div className="container mx-auto px-6 md:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-            <SectionHead light="Popular" bold="questions" className="mb-0" />
-            <Link to="/faq" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary self-start md:self-auto">All FAQs <ArrowRight className="h-4 w-4" /></Link>
-          </div>
-          <ul className="grid md:grid-cols-2 gap-3">
-            {FAQ_GROUPS.slice(0, 4).map(g => g.items[0]).map(item => (
-              <li key={item.q}>
-                <Link to="/faq" className={`group h-full flex items-center gap-4 rounded-2xl ${CARD} ${CARD_HOVER} px-5 py-4`}>
-                  <span className={`${ICON_CIRCLE} h-10 w-10`}><HelpCircle className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" /></span>
-                  <span className={`flex-1 font-semibold ${TEXT_INK} group-hover:text-primary transition-colors`}>{item.q}</span>
-                  <ChevronRight className="h-5 w-5 text-primary/50 group-hover:text-primary transition-colors shrink-0" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* Popular questions: heading on the right, question cards on the left */}
+      <SplitSection
+        flip
+        light="Popular"
+        bold="questions"
+        after={<PillLink to="/faq">All FAQs</PillLink>}
+      >
+        <RowGrid>
+          {FAQ_GROUPS.slice(0, 4).map(g => g.items[0]).map(item => (
+            <li key={item.q}>
+              <RowCard to="/faq" icon={HelpCircle} title={item.q} as="p" />
+            </li>
+          ))}
+        </RowGrid>
+      </SplitSection>
 
       <CtaBlock tel={tel} phone={phone} light="Still have" bold="questions?" text="Our care coordinators are happy to talk through your situation, with no obligation." />
     </>
@@ -327,21 +312,23 @@ const HowItWorks = ({ tel, phone }: { tel: string; phone: string }) => (
       </div>
     </PageHero>
 
-    {/* Steps: white cards with blue number circles; each step's icon and timing kept */}
+    {/* Steps: homepage-style row cards with blue number circles; each step's icon and timing kept */}
     <section className="pb-12 md:pb-16">
       <div className="container mx-auto px-6 md:px-10">
-        <ol className="grid md:grid-cols-2 gap-4 md:gap-5">
+        <ol className="grid md:grid-cols-2 gap-3 md:gap-4">
           {STEPS.map(({ icon: I, title, time, text }, i) => (
-            <li key={title} className={`rounded-2xl ${CARD} p-5 md:p-6`}>
-              <div className="flex items-center gap-3 mb-4">
-                <span className="grid place-items-center h-11 w-11 rounded-full bg-primary text-white font-bold text-base shadow-[0_10px_24px_-12px_rgba(42,102,176,0.6)] shrink-0">
-                  <span className="sr-only">Step </span>{i + 1}
-                </span>
-                <span className={`${ICON_CIRCLE} h-11 w-11`}><I className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" /></span>
-                <span className="ml-auto text-xs font-semibold text-primary bg-[#EEF3FA] dark:bg-[rgba(255,255,255,0.08)] rounded-full px-3 py-1">{time}</span>
+            <li key={title} className={`flex h-full items-start gap-4 rounded-2xl p-4 md:p-5 ${ROW_CARD}`}>
+              <span className="grid place-items-center h-14 w-14 shrink-0 rounded-full bg-primary text-white font-bold text-lg">
+                <span className="sr-only">Step </span>{i + 1}
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2 mb-1">
+                  <I className="w-4 h-4 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  <span className="text-xs font-semibold text-primary">{time}</span>
+                </div>
+                <h2 className={`font-bold text-base md:text-lg ${TEXT_INK} leading-snug mb-1`}>{title}</h2>
+                <p className={`text-[13px] md:text-sm ${TEXT_MUTED} leading-relaxed`}>{text}</p>
               </div>
-              <h2 className={`text-lg font-bold ${TEXT_INK} mb-1.5`}>{title}</h2>
-              <p className={`text-sm md:text-[15px] ${TEXT_MUTED} leading-relaxed`}>{text}</p>
             </li>
           ))}
         </ol>
@@ -360,21 +347,20 @@ const HowItWorks = ({ tel, phone }: { tel: string; phone: string }) => (
               intro="You don't need everything, but these help us build an accurate plan at the first visit."
               className="mb-7"
             />
-            <ul className="grid sm:grid-cols-2 gap-3">
-              {PREPARE.map(({ icon: I, text }) => (
-                <li key={text} className={`flex items-center gap-4 rounded-2xl ${CARD} px-4 py-3.5`}>
-                  <span className={`${ICON_CIRCLE} h-10 w-10`}><I className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" /></span>
-                  <span className={`${TEXT_INK} text-[15px] leading-snug`}>{text}</span>
+            <RowGrid>
+              {PREPARE.map(({ icon, text }) => (
+                <li key={text}>
+                  <RowCard icon={icon} title={text} as="p" />
                 </li>
               ))}
-            </ul>
+            </RowGrid>
           </div>
           <div className="lg:sticky lg:top-32">
-            {/* Promise card: white card like the service pages */}
-            <div className={`rounded-3xl p-6 md:p-7 ${CARD}`}>
+            {/* Promise card: the hero's white panel with a hairline tick list */}
+            <div className={`${HERO_PANEL} p-6 md:p-8`}>
               <span className={`${ICON_CIRCLE} h-12 w-12 mb-5`}><Sparkles className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" /></span>
-              <h3 className={`text-xl font-bold ${TEXT_INK} mb-4 leading-snug`}>Our promise to your family</h3>
-              <ul className={`mb-7 divide-y ${DIVIDE}`}>
+              <h3 className={`text-xl font-bold ${TEXT_INK} leading-snug`}>Our promise to your family</h3>
+              <ul className={`mt-5 pt-5 mb-7 border-t ${LINE} flex flex-col gap-3`}>
                 {[
                   "Free consultation and assessment, no obligation",
                   "Clear pricing before care starts",
@@ -383,8 +369,8 @@ const HowItWorks = ({ tel, phone }: { tel: string; phone: string }) => (
                   "Change hours or services any time",
                   "Office open Mon–Fri, 9 AM – 5 PM",
                 ].map(t => (
-                  <li key={t} className={`flex items-start gap-3 py-3 text-[15px] ${TEXT_INK}`}>
-                    <Check className="w-4 h-4 text-primary shrink-0 mt-1" strokeWidth={2.5} aria-hidden="true" />
+                  <li key={t} className={`flex items-start gap-2.5 text-sm font-medium ${TEXT_INK}`}>
+                    <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
                     {t}
                   </li>
                 ))}

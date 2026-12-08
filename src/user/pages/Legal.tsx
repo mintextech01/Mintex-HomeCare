@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import {
   Badge, TwoTone, Crumbs, CtaPanel,
-  CARD, CARD_HOVER, ICON_CIRCLE, DIVIDE, LINE, TEXT_INK, TEXT_MUTED, HERO_BG,
+  CARD, CARD_HOVER, ICON_CIRCLE, DIVIDE, LINE, TEXT_INK, TEXT_MUTED, HERO_BG, HERO_PANEL,
 } from "@/components/site/ui";
 
 // Privacy, Terms, HIPAA, Accessibility and Non-Discrimination share one layout and one chunk.
@@ -514,7 +514,7 @@ const Legal = () => {
               </div>
 
               {/* The page's icon in a mist circle on a white card */}
-              <div className={`hidden lg:grid place-items-center w-52 h-52 rounded-3xl ${CARD}`}>
+              <div className={`hidden lg:grid place-items-center w-52 h-52 ${HERO_PANEL}`}>
                 <span className={`${ICON_CIRCLE} h-28 w-28`}>
                   <DocIcon className="w-14 h-14" strokeWidth={1.3} aria-hidden="true" />
                 </span>
@@ -591,7 +591,7 @@ const Legal = () => {
               {/* Document */}
               <article className="min-w-0 max-w-3xl">
                 {/* One white document card: the intro note on top, then the sections split by hairlines */}
-                <div className={`rounded-3xl ${CARD} p-6 md:p-10`}>
+                <div className={`${HERO_PANEL} p-6 md:p-10`}>
                   <div className={`flex gap-4 pb-7 mb-1 border-b ${LINE}`}>
                     <span className={`${ICON_CIRCLE} h-10 w-10`}>
                       <Info className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />

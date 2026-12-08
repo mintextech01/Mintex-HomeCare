@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import {
   Badge, TwoTone, SectionHead, PillLink, SoftPill, Crumbs, CtaPanel,
+  SplitSection, RowGrid, RowCard, ROW_CARD, HERO_PANEL,
   CARD, ICON_CIRCLE, LINE, TEXT_INK, TEXT_MUTED, HERO_BG, PHOTO_SHADOW,
 } from "@/components/site/ui";
 
@@ -134,14 +135,15 @@ const About = () => {
         </section>
 
         {/* ══════════════════════════════════════
-            OUR STORY — framed photo left, text right
+            OUR STORY — like the homepage About section: framed photo left, text in the hero's white
+            rounded panel on the right, overlapping the photo on desktop
         ══════════════════════════════════════ */}
         <section className="py-12 md:py-16">
           <div className="container mx-auto px-6 md:px-10">
-            <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
+            <div className="grid lg:grid-cols-[6fr_5fr] gap-10 lg:gap-0 items-center">
 
               {/* Original size (fills the column) in the homepage About photo frame */}
-              <div className="relative">
+              <div className="relative order-2 lg:order-1">
                 <div className={`rounded-[32px] p-2 ${CARD} ${PHOTO_SHADOW}`}>
                   <div className="relative rounded-[26px] overflow-hidden">
                     <img
@@ -155,7 +157,8 @@ const About = () => {
                 <PhotoFacts plain facts={[{ icon: ShieldCheck, title: "NJ State Licensed", text: "Bonded & insured" }]} />
               </div>
 
-              <div>
+              <div className={`order-1 lg:order-2 relative z-10 lg:-ml-28 xl:-ml-36 ${HERO_PANEL}
+                               p-6 sm:p-8 lg:py-10 lg:px-10 xl:py-12 xl:px-14`}>
                 <SectionHead badge="Our story" light="Who" bold="we are" className="mb-6" />
 
                 <div className={`space-y-4 ${TEXT_MUTED} leading-relaxed text-[15px] md:text-base mb-8`}>
@@ -188,52 +191,50 @@ const About = () => {
         </section>
 
         {/* ══════════════════════════════════════
-            MISSION · VISION · VALUES — three white cards
+            MISSION · VISION · VALUES — homepage layout: cards left, heading right
         ══════════════════════════════════════ */}
-        <section className="py-12 md:py-16">
-          <div className="container mx-auto px-6 md:px-10">
-            <SectionHead
-              light="Mission, vision"
-              bold="& values"
-              intro="The principles that guide every interaction and decision at MintexCare."
-            />
-
-            <div className="grid md:grid-cols-3 gap-4 md:gap-5">
-              <div className={`rounded-2xl ${CARD} p-6 md:p-7`}>
-                <span className={`${ICON_CIRCLE} h-11 w-11 mb-5`}><Target className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" /></span>
-                <h3 className={`font-bold ${TEXT_INK} text-xl leading-snug mb-3`}>Mission</h3>
-                <p className={`${TEXT_MUTED} leading-relaxed`}>
-                  To deliver exceptional, client-centered home care services that promote independence,
-                  dignity, and peace of mind for our clients and their families.
-                </p>
+        <SplitSection
+          flip
+          light="Mission, vision"
+          bold="& values"
+          intro="The principles that guide every interaction and decision at MintexCare."
+        >
+          <RowGrid>
+            <li>
+              <RowCard
+                icon={Target}
+                title="Mission"
+                text="To deliver exceptional, client-centered home care services that promote independence, dignity, and peace of mind for our clients and their families."
+              />
+            </li>
+            <li>
+              <RowCard
+                icon={Eye}
+                title="Vision"
+                text="To be the most trusted home care provider in New Jersey, known for compassion, reliability, and excellence in care — transforming lives one family at a time."
+              />
+            </li>
+            {/* Values: one wide card in the same frame, icon left, the five values as a tick list */}
+            <li className="sm:col-span-2">
+              <div className={`flex items-start gap-4 rounded-2xl p-4 md:p-5 ${ROW_CARD}`}>
+                <span className={`${ICON_CIRCLE} h-14 w-14`}><Heart className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" /></span>
+                <div className="min-w-0 flex-1">
+                  <h3 className={`font-bold text-base ${TEXT_INK} leading-snug mb-3`}>Values</h3>
+                  <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2.5">
+                    {values.map(({ label, desc }) => (
+                      <li key={label} className="flex items-start gap-2.5">
+                        <Check className="h-4 w-4 text-primary shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
+                        <p className={`text-[13px] ${TEXT_MUTED} leading-relaxed`}>
+                          <span className={`font-bold ${TEXT_INK}`}>{label}</span> — {desc}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-
-              <div className={`rounded-2xl ${CARD} p-6 md:p-7`}>
-                <span className={`${ICON_CIRCLE} h-11 w-11 mb-5`}><Eye className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" /></span>
-                <h3 className={`font-bold ${TEXT_INK} text-xl leading-snug mb-3`}>Vision</h3>
-                <p className={`${TEXT_MUTED} leading-relaxed`}>
-                  To be the most trusted home care provider in New Jersey, known for compassion,
-                  reliability, and excellence in care — transforming lives one family at a time.
-                </p>
-              </div>
-
-              <div className={`rounded-2xl ${CARD} p-6 md:p-7`}>
-                <span className={`${ICON_CIRCLE} h-11 w-11 mb-5`}><Heart className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" /></span>
-                <h3 className={`font-bold ${TEXT_INK} text-xl leading-snug mb-4`}>Values</h3>
-                <ul className="space-y-3">
-                  {values.map(({ label, desc }) => (
-                    <li key={label} className="flex items-start gap-3">
-                      <Check className="h-4 w-4 text-primary shrink-0 mt-1" strokeWidth={2.5} />
-                      <p className={`${TEXT_MUTED} leading-snug`}>
-                        <span className={`font-bold ${TEXT_INK}`}>{label}</span> — {desc}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
+            </li>
+          </RowGrid>
+        </SplitSection>
 
         {/* ══════════════════════════════════════
             MEET OUR TEAM — like the homepage Nursing section: heading on the left (stays in view),

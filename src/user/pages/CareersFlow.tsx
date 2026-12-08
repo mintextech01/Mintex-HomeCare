@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import {
   Badge, TwoTone, SectionHead, PillLink, SoftPill, CallPill, Crumbs,
+  SplitSection, RowGrid, RowCard,
   CARD, CARD_HOVER, ICON_CIRCLE, DIVIDE, LINE, TEXT_INK, TEXT_MUTED, HERO_BG,
 } from "@/components/site/ui";
 
@@ -118,26 +119,20 @@ const OpenPositions = () => {
 
       <JobsSection title="Current openings" subtitle="Search by role or filter by schedule, then open a job to see the details" />
 
-      {/* Why join */}
-      <section className="py-12 md:py-16">
-        <div className="container mx-auto px-6 md:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 md:mb-10">
-            <SectionHead badge="Why MintexCare" light="What you" bold="can expect" className="" />
-            <SoftPill to="/careers" className="self-start md:self-auto">Why work with us</SoftPill>
-          </div>
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-            {benefitsData.map(({ id, icon: I, title, description }) => (
-              <li key={id} className={`rounded-2xl ${CARD} p-5 md:p-6`}>
-                <span className={`${ICON_CIRCLE} h-11 w-11 mb-4`}>
-                  <I className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
-                </span>
-                <p className={`font-bold ${TEXT_INK} mb-1.5`}>{title}</p>
-                <p className={`text-sm ${TEXT_MUTED} leading-relaxed`}>{description}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* Why join — homepage layout flipped: cards left, heading right, "Why work with us" under the cards */}
+      <SplitSection
+        flip
+        badge="Why MintexCare"
+        light="What you"
+        bold="can expect"
+        after={<SoftPill to="/careers">Why work with us</SoftPill>}
+      >
+        <RowGrid>
+          {benefitsData.map(({ id, icon, title, description }) => (
+            <li key={id}><RowCard icon={icon} as="p" title={title} text={description} /></li>
+          ))}
+        </RowGrid>
+      </SplitSection>
     </>
   );
 };

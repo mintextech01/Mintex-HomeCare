@@ -14,7 +14,8 @@ import {
 } from "lucide-react";
 import {
   Badge, TwoTone, SectionHead, PillLink, CallPill, Crumbs, CtaPanel,
-  CARD, CARD_HOVER, ICON_CIRCLE, DIVIDE, LINE, TEXT_INK, TEXT_MUTED, HERO_BG,
+  SplitSection, RowGrid, RowCard, ROW_CARD, HERO_PANEL,
+  CARD, ICON_CIRCLE, DIVIDE, LINE, TEXT_INK, TEXT_MUTED, HERO_BG,
 } from "@/components/site/ui";
 
 // /paying-for-care (hub), /paying-for-care/cost and /paying-for-care/private-pay share this chunk.
@@ -131,19 +132,9 @@ const CtaBlock = ({ tel, phone, light, bold, text }: { tel: string; phone: strin
   </section>
 );
 
-/** White card linking to a related page, icon in a mist circle. */
-const LinkBanner = ({ to, icon: I, title, text }: { to: string; icon: typeof DollarSign; title: string; text: string }) => (
-  <Link to={to} className={`group flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl ${CARD} ${CARD_HOVER} p-5 md:p-6
-                            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`}>
-    <span className={`${ICON_CIRCLE} h-11 w-11`}>
-      <I className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
-    </span>
-    <span className="flex-1">
-      <span className={`block font-bold ${TEXT_INK} group-hover:text-primary transition-colors`}>{title}</span>
-      <span className={`block text-sm ${TEXT_MUTED}`}>{text}</span>
-    </span>
-    <ArrowRight className="h-5 w-5 text-primary" />
-  </Link>
+/** Homepage card linking to a related page (icon left, title + arrow, text). */
+const LinkBanner = ({ to, icon, title, text }: { to: string; icon: typeof DollarSign; title: string; text: string }) => (
+  <RowCard to={to} icon={icon} as="p" title={title} text={text} />
 );
 
 type Step = { icon: typeof DollarSign; title: string; text: string };
@@ -152,17 +143,19 @@ type Step = { icon: typeof DollarSign; title: string; text: string };
 const NumberedSteps = ({ steps, layout = "line", cols = "" }: { steps: Step[]; layout?: "cards" | "line"; cols?: string }) => {
   if (layout === "cards") {
     return (
-      <ol className={`grid ${cols} gap-4 md:gap-5`}>
+      <ol className={`grid ${cols} gap-3 md:gap-4`}>
         {steps.map(({ icon: I, title, text }, i) => (
-          <li key={title} className={`rounded-2xl ${CARD} p-5 md:p-6`}>
-            <div className="flex items-center justify-between mb-4">
-              <span className="grid place-items-center h-11 w-11 rounded-full bg-primary text-white font-bold text-base">
-                <span className="sr-only">Step </span>{i + 1}
-              </span>
-              <I className="w-5 h-5 text-primary" strokeWidth={1.75} aria-hidden="true" />
+          <li key={title} className={`flex h-full items-center gap-4 rounded-2xl p-4 ${ROW_CARD}`}>
+            <span className="grid place-items-center h-14 w-14 shrink-0 rounded-full bg-primary text-white font-bold text-lg">
+              <span className="sr-only">Step </span>{i + 1}
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <p className={`font-bold text-base ${TEXT_INK} leading-snug`}>{title}</p>
+                <I className="w-4 h-4 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
+              </div>
+              <p className={`text-[13px] ${TEXT_MUTED} leading-relaxed`}>{text}</p>
             </div>
-            <p className={`font-bold ${TEXT_INK} mb-1`}>{title}</p>
-            <p className={`text-sm ${TEXT_MUTED} leading-relaxed`}>{text}</p>
           </li>
         ))}
       </ol>
@@ -196,14 +189,15 @@ const NumberedSteps = ({ steps, layout = "line", cols = "" }: { steps: Step[]; l
 
 /** White card with an icon circle, title and a ticked list. */
 const TickPanel = ({ icon: I, title, items, children }: { icon: typeof DollarSign; title: string; items: string[]; children?: ReactNode }) => (
-  <div className={`rounded-3xl p-6 md:p-7 ${CARD}`}>
+  <div className={`${HERO_PANEL} p-6 md:p-8`}>
     <span className={`${ICON_CIRCLE} h-12 w-12 mb-5`}>
       <I className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />
     </span>
-    <h3 className={`text-xl font-bold ${TEXT_INK} mb-4 leading-snug`}>{title}</h3>
-    <ul className={`divide-y ${DIVIDE} ${children ? "mb-7" : ""}`}>
+    <h3 className={`text-xl font-bold ${TEXT_INK} leading-snug`}>{title}</h3>
+    {/* Homepage hero panel list: ticks under one hairline */}
+    <ul className={`mt-5 pt-5 border-t ${LINE} flex flex-col gap-3 ${children ? "mb-7" : ""}`}>
       {items.map(t => (
-        <li key={t} className={`flex items-start gap-3 py-3 text-[15px] ${TEXT_INK}`}>
+        <li key={t} className={`flex items-start gap-2.5 text-sm font-medium ${TEXT_INK} leading-snug`}>
           <Check className="w-4 h-4 text-primary shrink-0 mt-[3px]" strokeWidth={2.5} aria-hidden="true" />
           {t}
         </li>
@@ -242,29 +236,19 @@ const Hub = ({ tel, phone }: { tel: string; phone: string }) => (
     <section className="pb-12 md:pb-16">
       <div className="container mx-auto px-6 md:px-10">
         {/* The two guides as white cards with mist icon circles */}
-        <ul className="grid md:grid-cols-2 gap-4 md:gap-5">
+        <RowGrid>
           {[
             { to: "/paying-for-care/cost", icon: Calculator, title: "Cost of Home Care in NJ", text: "What affects the price, example care plans, and how to get a clear quote." },
             { to: "/paying-for-care/private-pay", icon: Wallet, title: "Private Pay", text: "How paying directly works, the payment methods we accept, and what to expect." },
-          ].map(({ to, icon: I, title, text }) => (
+          ].map(({ to, icon, title, text }) => (
             <li key={to}>
-              <Link to={to} className={`group h-full flex flex-col rounded-2xl ${CARD} ${CARD_HOVER} p-6 md:p-7
-                                        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`}>
-                <span className={`${ICON_CIRCLE} h-11 w-11 mb-4`}>
-                  <I className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
-                </span>
-                <h2 className={`text-xl md:text-2xl font-bold ${TEXT_INK} mb-1.5 group-hover:text-primary transition-colors`}>{title}</h2>
-                <p className={`${TEXT_MUTED} leading-relaxed flex-1`}>{text}</p>
-                <span className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary mt-4">
-                  Read more <ArrowRight className="h-4 w-4" />
-                </span>
-              </Link>
+              <RowCard to={to} linkLabel={`${title}: read more`} icon={icon} as="h2" title={title} text={text} />
             </li>
           ))}
-        </ul>
+        </RowGrid>
 
-        {/* Insurance note: white card, icon in a mist circle */}
-        <div className={`mt-4 md:mt-5 flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl ${CARD} p-5 md:p-6`}>
+        {/* Insurance note: homepage card frame, icon in a mist circle */}
+        <div className={`mt-3 md:mt-4 flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl ${ROW_CARD} p-4 md:p-5`}>
           <span className={`${ICON_CIRCLE} h-11 w-11`}>
             <Info className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
           </span>
@@ -277,13 +261,10 @@ const Hub = ({ tel, phone }: { tel: string; phone: string }) => (
       </div>
     </section>
 
-    <section className="py-12 md:py-16">
-      <div className="container mx-auto px-6 md:px-10">
-        {/* Label hidden per audit (it repeated the heading): How pricing works */}
-        <SectionHead light="How pricing" bold="works" />
-        <NumberedSteps steps={QUOTE_STEPS} layout="cards" cols="sm:grid-cols-2 lg:grid-cols-4" />
-      </div>
-    </section>
+    {/* Homepage layout flipped: numbered cards left, heading right */}
+    <SplitSection flip light="How pricing" bold="works">
+      <NumberedSteps steps={QUOTE_STEPS} layout="cards" cols="sm:grid-cols-2" />
+    </SplitSection>
 
     <FaqSection light="Questions about" bold="paying for care" faqs={HUB_FAQS} />
     <CtaBlock tel={tel} phone={phone} light="Get a clear," bold="free quote" text="Tell us what your loved one needs. We'll explain the options and put the price in writing before care starts." />
@@ -378,42 +359,28 @@ const Cost = ({ tel, phone }: { tel: string; phone: string }) => {
         </div>
       </section>
 
-      {/* FACTORS — white cards with mist icon circles */}
-      <section className="py-12 md:py-16">
-        <div className="container mx-auto px-6 md:px-10">
-          {/* Label hidden per audit: What affects the cost */}
-          <SectionHead light="What affects" bold="the cost of care" />
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-            {COST_FACTORS.map(({ icon: I, title, text }) => (
-              <li key={title} className={`rounded-2xl ${CARD} p-5 md:p-6`}>
-                <span className={`${ICON_CIRCLE} h-11 w-11 mb-4`}>
-                  <I className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
-                </span>
-                <p className={`font-bold ${TEXT_INK} mb-1`}>{title}</p>
-                <p className={`text-sm ${TEXT_MUTED} leading-relaxed`}>{text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* FACTORS — homepage layout: heading left, homepage cards right */}
+      <SplitSection light="What affects" bold="the cost of care">
+        <RowGrid>
+          {COST_FACTORS.map(({ icon, title, text }) => (
+            <li key={title}><RowCard icon={icon} as="p" title={title} text={text} /></li>
+          ))}
+        </RowGrid>
+      </SplitSection>
 
-      {/* EXAMPLE PLANS — white cards */}
-      <section className="py-12 md:py-16">
-        <div className="container mx-auto px-6 md:px-10">
-          {/* Label hidden per audit: Typical care plans */}
-          <SectionHead light="Examples of how" bold="families use care" />
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-            {EXAMPLE_PLANS.map((p, i) => (
-              <li key={p.title} className={`flex flex-col rounded-2xl ${CARD} p-5 md:p-6`}>
-                <span className="text-xs font-semibold text-primary mb-2">Plan {i + 1}</span>
-                <p className={`font-bold ${TEXT_INK} mb-1.5 leading-snug`}>{p.title}</p>
-                <p className={`text-sm ${TEXT_MUTED} leading-relaxed flex-1`}>{p.text}</p>
-                <p className={`text-xs ${TEXT_INK} font-semibold mt-4 pt-4 border-t ${LINE} flex items-start gap-1.5`}><Users className="h-3.5 w-3.5 mt-0.5 shrink-0 text-primary" /> {p.for}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* EXAMPLE PLANS — homepage layout flipped: plan cards left, heading right */}
+      <SplitSection flip light="Examples of how" bold="families use care">
+        <RowGrid>
+          {EXAMPLE_PLANS.map((p, i) => (
+            <li key={p.title} className={`flex flex-col rounded-2xl p-5 ${ROW_CARD}`}>
+              <span className="text-xs font-semibold text-primary mb-1">Plan {i + 1}</span>
+              <p className={`font-bold text-base ${TEXT_INK} mb-1 leading-snug`}>{p.title}</p>
+              <p className={`text-[13px] ${TEXT_MUTED} leading-relaxed flex-1`}>{p.text}</p>
+              <p className={`text-xs ${TEXT_INK} font-semibold mt-4 pt-3 border-t ${LINE} flex items-start gap-1.5`}><Users className="h-3.5 w-3.5 mt-0.5 shrink-0 text-primary" /> {p.for}</p>
+            </li>
+          ))}
+        </RowGrid>
+      </SplitSection>
 
       {/* QUOTE STEPS + TIPS */}
       <section className="py-12 md:py-16">

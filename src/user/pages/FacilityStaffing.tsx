@@ -25,6 +25,7 @@ import {
 import React from "react";
 import {
   Badge, TwoTone, SectionHead, PillLink, CallPill, CtaPanel,
+  SplitSection, RowGrid, RowCard, ROW_CARD, HERO_PANEL,
   CARD, CARD_HOVER, ICON_CIRCLE, DIVIDE, LINE, TEXT_INK, TEXT_MUTED, HERO_BG, PHOTO_SHADOW,
 } from "@/components/site/ui";
 
@@ -81,24 +82,17 @@ const CtaBanner = ({ tel, phone, light, bold, text }: { tel: string; phone: stri
   </section>
 );
 
-/** Role card: white card, icon in a mist circle, role code in bold blue. */
-const RoleCard = ({ role }: { role: StaffingRole }) => {
-  const Icon = role.icon;
-  return (
-    <Link to={`/facility-staffing/roles#${role.code.toLowerCase()}`}
-      className={`group h-full flex flex-col rounded-2xl ${CARD} ${CARD_HOVER} p-5 md:p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`}>
-      <div className="flex items-center justify-between gap-3 mb-4">
-        <span className={`${ICON_CIRCLE} h-11 w-11`}><Icon className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" /></span>
-        <span className="text-sm font-extrabold tracking-wider text-primary">{role.code}</span>
-      </div>
-      <h3 className={`font-bold ${TEXT_INK} text-base md:text-[17px] leading-snug mb-1.5 group-hover:text-primary transition-colors`}>{role.title}</h3>
-      <p className={`text-sm ${TEXT_MUTED} leading-relaxed flex-1`}>{role.summary}</p>
-      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary mt-4">
-        View role <ArrowRight className="h-4 w-4" />
-      </span>
-    </Link>
-  );
-};
+/** Role card: the homepage card (icon left, role code as the small blue label, title + arrow, summary). */
+const RoleCard = ({ role }: { role: StaffingRole }) => (
+  <RowCard
+    to={`/facility-staffing/roles#${role.code.toLowerCase()}`}
+    linkLabel={`${role.title}: view role`}
+    icon={role.icon}
+    eyebrow={<span className="font-extrabold tracking-wider">{role.code}</span>}
+    title={role.title}
+    text={role.summary}
+  />
+);
 
 /* ════════════════════════════════════════════
    /facility-staffing (overview + partner FAQ)
@@ -210,7 +204,7 @@ const Overview = ({ tel, phone }: { tel: string; phone: string }) => {
             <SectionHead badge="Who we serve" light="Facilities" bold="we staff" className="mb-0" />
             <ul className="grid sm:grid-cols-2 xl:grid-cols-3 gap-3 md:gap-4">
               {FACILITIES.map(({ icon: I, label }) => (
-                <li key={label} className={`flex items-center gap-4 rounded-2xl ${CARD} px-4 py-4`}>
+                <li key={label} className={`flex items-center gap-4 rounded-2xl ${ROW_CARD} px-4 py-4`}>
                   <span className={`${ICON_CIRCLE} h-11 w-11`}><I className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" /></span>
                   <p className={`text-[15px] font-bold ${TEXT_INK} leading-snug`}>{label}</p>
                 </li>
@@ -220,31 +214,21 @@ const Overview = ({ tel, phone }: { tel: string; phone: string }) => {
         </div>
       </section>
 
-      {/* ROLES */}
-      <section className={SECTION}>
-        <div className="container mx-auto px-6 md:px-10">
-          <SectionHead badge="Roles we staff" light={<>Aides &amp;</>} bold="nurses" intro="Qualified staff for every level of care on your floor" />
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-            {STAFFING_ROLES.map(r => <li key={r.code}><RoleCard role={r} /></li>)}
-          </ul>
-        </div>
-      </section>
+      {/* ROLES — homepage layout flipped: role cards left, heading right */}
+      <SplitSection flip badge="Roles we staff" light={<>Aides &amp;</>} bold="nurses" intro="Qualified staff for every level of care on your floor">
+        <RowGrid>
+          {STAFFING_ROLES.map(r => <li key={r.code}><RoleCard role={r} /></li>)}
+        </RowGrid>
+      </SplitSection>
 
-      {/* STAFFING OPTIONS */}
-      <section className={SECTION}>
-        <div className="container mx-auto px-6 md:px-10">
-          <SectionHead badge="Staffing options" light="Per diem, short-term" bold="or long-term" intro="One shift, a few months or long term: tell us what your team needs" />
-          <ul className="grid md:grid-cols-3 gap-4 md:gap-5">
-            {OPTIONS.map(({ icon: I, title, text }) => (
-              <li key={title} className={`rounded-2xl ${CARD} p-6 md:p-7`}>
-                <span className={`${ICON_CIRCLE} h-11 w-11 mb-5`}><I className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" /></span>
-                <h3 className={`text-lg md:text-xl font-bold ${TEXT_INK} mb-2`}>{title}</h3>
-                <p className={`${TEXT_MUTED} leading-relaxed`}>{text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* STAFFING OPTIONS — homepage layout: heading left, cards right */}
+      <SplitSection badge="Staffing options" light="Per diem, short-term" bold="or long-term" intro="One shift, a few months or long term: tell us what your team needs">
+        <RowGrid>
+          {OPTIONS.map(({ icon, title, text }) => (
+            <li key={title}><RowCard icon={icon} title={title} text={text} /></li>
+          ))}
+        </RowGrid>
+      </SplitSection>
 
       {/* HOW IT WORKS + SCREENING */}
       <section className={SECTION}>
@@ -256,15 +240,17 @@ const Overview = ({ tel, phone }: { tel: string; phone: string }) => {
               {/* Numbered steps in white cards (blue number circles, as on the service pages) */}
               <ol className="grid sm:grid-cols-2 gap-4">
                 {PROCESS.map(({ icon: I, title, text }, i) => (
-                  <li key={title} className={`rounded-2xl ${CARD} p-5 md:p-6`}>
-                    <div className="flex items-center gap-3 mb-4">
-                      <span className="grid place-items-center h-10 w-10 rounded-full bg-primary text-white font-bold">
-                        <span className="sr-only">Step </span>{i + 1}
-                      </span>
-                      <I className="w-5 h-5 text-primary/70" strokeWidth={1.75} aria-hidden="true" />
+                  <li key={title} className={`flex h-full items-center gap-4 rounded-2xl p-4 ${ROW_CARD}`}>
+                    <span className="grid place-items-center h-14 w-14 shrink-0 rounded-full bg-primary text-white font-bold text-lg">
+                      <span className="sr-only">Step </span>{i + 1}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2 mb-1">
+                        <p className={`font-bold text-base ${TEXT_INK} leading-snug`}>{title}</p>
+                        <I className="w-4 h-4 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                      </div>
+                      <p className={`text-[13px] ${TEXT_MUTED} leading-relaxed`}>{text}</p>
                     </div>
-                    <p className={`font-bold ${TEXT_INK} mb-1`}>{title}</p>
-                    <p className={`text-sm ${TEXT_MUTED} leading-relaxed`}>{text}</p>
                   </li>
                 ))}
               </ol>
@@ -272,13 +258,14 @@ const Overview = ({ tel, phone }: { tel: string; phone: string }) => {
 
             <div className="lg:sticky lg:top-32">
               {/* Action panel kept — white with a hairline (was dark), plain icons kept */}
-              <div className={`rounded-3xl p-6 md:p-8 ${CARD}`}>
+              {/* Homepage hero panel: white rounded panel, tick list under a hairline */}
+              <div className={`${HERO_PANEL} p-6 md:p-8`}>
                 <span className={`${ICON_CIRCLE} h-12 w-12 mb-5`}><ShieldCheck className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" /></span>
-                <h3 className={`text-xl font-bold ${TEXT_INK} mb-4 leading-snug`}>Every placement is screened</h3>
-                <ul className={`mb-7 divide-y ${DIVIDE}`}>
+                <h3 className={`text-xl font-bold ${TEXT_INK} leading-snug`}>Every placement is screened</h3>
+                <ul className={`mt-5 pt-5 mb-7 border-t ${LINE} flex flex-col gap-3`}>
                   {SCREENING.map(({ icon: I, text }) => (
-                    <li key={text} className={`flex items-start gap-3 py-3 text-[15px] ${TEXT_INK}`}>
-                      <I className="w-4 h-4 mt-1 shrink-0 text-primary" aria-hidden="true" />{text}
+                    <li key={text} className={`flex items-start gap-2.5 text-sm font-medium ${TEXT_INK} leading-snug`}>
+                      <I className="w-4 h-4 mt-px shrink-0 text-primary" aria-hidden="true" />{text}
                     </li>
                   ))}
                 </ul>

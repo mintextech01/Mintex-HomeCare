@@ -10,9 +10,9 @@ import AccessibilityButton from "@/components/AccessibilityButton";
 import { useAdmin } from "@/contexts/AdminContext";
 import { BLOG_PATH_PREFIX, DEFAULT_AUTHOR, postBySlug, publishedPosts, type BlogPost } from "@/data/blog";
 import { useBlogCover } from "@/lib/blogCovers";
-import { ArrowRight, ArrowLeft, Newspaper, Check, ListChecks, Info, MessageCircle, Loader2, Mail } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ArrowLeft, CalendarDays, Newspaper, Check, ListChecks, Info, MessageCircle, Loader2, Mail } from "lucide-react";
 import {
-  Badge, SectionHead, PillLink, Crumbs, CtaPanel,
+  Badge, PillLink, Crumbs, CtaPanel, SplitSection, RowGrid, RowCard,
   CARD, CARD_HOVER, ICON_CIRCLE, LINE, TEXT_INK, TEXT_MUTED, HERO_BG, PHOTO_SHADOW,
 } from "@/components/site/ui";
 
@@ -39,15 +39,52 @@ const Cover = ({ post, className = "", eager = false }: { post: BlogPost; classN
   );
 };
 
-/** Article card: cover image, category, title, date (the whole card is one link). */
-const PostCard = ({ post }: { post: BlogPost }) => (
+/** Article card, homepage style: cover thumbnail, category, title with arrow, date (the whole card is one link). */
+const PostCard = ({ post, as = "h2" }: { post: BlogPost; as?: "h2" | "h3" }) => {
+  const src = useBlogCover(post);
+  return (
+    <RowCard
+      to={`/blog/${post.slug}`}
+      image={src || undefined}
+      icon={Newspaper}
+      eyebrow={post.category}
+      title={post.title}
+      text={formatDate(post.date)}
+      as={as}
+    />
+  );
+};
+
+/**
+ * Large article card for the /blog list (like the Mintex Staffing Insights cards, in this theme):
+ * framed cover with the category pill on it, title, description, date chip and a round arrow
+ * button that fills blue on hover. The whole card is one link.
+ */
+const FeatureCard = ({ post }: { post: BlogPost }) => (
   <Link to={`/blog/${post.slug}`}
-    className={`group h-full flex flex-col rounded-2xl ${CARD} ${CARD_HOVER} overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`}>
-    <Cover post={post} />
-    <div className="p-5 md:p-6 flex flex-col flex-1">
-      <span className="text-xs font-semibold text-primary mb-1.5">{post.category}</span>
-      <h2 className={`text-base md:text-[17px] font-bold ${TEXT_INK} group-hover:text-primary transition-colors leading-snug mb-3 flex-1`}>{post.title}</h2>
-      <span className={`text-sm ${TEXT_MUTED}`}>{formatDate(post.date)}</span>
+    className="group h-full flex flex-col rounded-[28px] p-2 bg-[#FFFFFF] dark:bg-[#1B1F25] border border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)]
+               shadow-[0_16px_40px_-24px_rgba(15,42,79,0.18)] transition-all duration-300
+               hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(15,42,79,0.3)]
+               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+    <div className="relative rounded-[22px] overflow-hidden ring-1 ring-[#E3E8EF] dark:ring-[rgba(255,255,255,0.08)]">
+      <Cover post={post} className="transition-transform duration-500 group-hover:scale-[1.03]" />
+      <span className="absolute top-3 left-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-[#0F2A4F] shadow-sm">
+        {post.category}
+      </span>
+    </div>
+    <div className="flex flex-col flex-1 px-3 pt-5 pb-3">
+      <h2 className={`text-lg font-bold ${TEXT_INK} leading-snug mb-2 group-hover:text-primary transition-colors`}>{post.title}</h2>
+      <p className={`text-sm ${TEXT_MUTED} leading-relaxed mb-5 line-clamp-2`}>{post.description}</p>
+      <div className="mt-auto flex items-center justify-between gap-3">
+        <span className={`inline-flex items-center gap-2 rounded-lg bg-[#F6F9FD] dark:bg-[rgba(255,255,255,0.05)] px-3 py-1.5 text-[13px] font-medium ${TEXT_MUTED}`}>
+          <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" /> {formatDate(post.date)}
+        </span>
+        <span className="grid place-items-center h-10 w-10 shrink-0 rounded-full bg-white dark:bg-[#232831] text-primary shadow-[0_6px_16px_-6px_rgba(15,42,79,0.35)]
+                         transition-colors duration-300 group-hover:bg-primary group-hover:text-white" aria-hidden="true">
+          <ArrowUpRight className="h-4 w-4 group-hover:hidden" />
+          <ArrowRight className="h-4 w-4 hidden group-hover:block" />
+        </span>
+      </div>
     </div>
   </Link>
 );
@@ -134,21 +171,17 @@ const BlogIndex = ({ posts, tel, phone }: { posts: BlogPost[]; tel: string; phon
                 </div>
               </div>
 
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-                {shown.map(p => <PostCard key={p.slug} post={p} />)}
-              </div>
+              <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+                {shown.map(p => <li key={p.slug}><FeatureCard post={p} /></li>)}
+              </ul>
             </>
           )}
 
-          {/* White card linking to the guides */}
-          <Link to="/resources/guides" className={`group mt-10 flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl ${CARD} ${CARD_HOVER} p-5 md:p-6 md:px-8`}>
-            <span className={`${ICON_CIRCLE} h-12 w-12`}><ListChecks className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" /></span>
-            <span className="flex-1">
-              <span className={`block font-bold ${TEXT_INK} group-hover:text-primary transition-colors`}>Family Guides & Checklists</span>
-              <span className={`block text-sm ${TEXT_MUTED}`}>Printable checklists for home safety, hospital discharge and choosing a home care agency.</span>
-            </span>
-            <ArrowRight className="h-5 w-5 text-primary shrink-0" />
-          </Link>
+          {/* Row card linking to the guides */}
+          <div className="mt-10">
+            <RowCard to="/resources/guides" icon={ListChecks} title="Family Guides & Checklists" as="p"
+              text="Printable checklists for home safety, hospital discharge and choosing a home care agency." />
+          </div>
         </div>
       </section>
 
@@ -296,19 +329,11 @@ const Article = ({ post, posts, tel, phone }: { post: BlogPost; posts: BlogPost[
       </section>
 
       {others.length > 0 && (
-        <section className="py-12 md:py-16">
-          <div className="container mx-auto px-6 md:px-10">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-              <SectionHead light="More" bold="articles" className="mb-0" />
-              <Link to="/blog" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary self-start sm:self-auto">
-                <ArrowLeft className="h-4 w-4" /> All articles
-              </Link>
-            </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-              {others.map(p => <PostCard key={p.slug} post={p} />)}
-            </div>
-          </div>
-        </section>
+        <SplitSection flip light="More" bold="articles" after={<PillLink to="/blog">All articles</PillLink>}>
+          <RowGrid>
+            {others.map(p => <li key={p.slug}><PostCard post={p} as="h3" /></li>)}
+          </RowGrid>
+        </SplitSection>
       )}
 
       <CtaBlock tel={tel} phone={phone} light="Talk to a" bold="care coordinator" text="Get answers about your loved one's situation and arrange a free in-home assessment, with no obligation." />

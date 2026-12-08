@@ -18,7 +18,8 @@ import {
 } from "lucide-react";
 import {
   Badge, TwoTone, SectionHead, PillLink, CallPill, Crumbs, CtaPanel,
-  CARD, SOFT_SHADOW, PANEL_SHADOW, CARD_HOVER, ICON_CIRCLE, DIVIDE, TEXT_INK, TEXT_MUTED, HERO_BG,
+  SplitSection, RowGrid, RowCard, HERO_PANEL,
+  CARD, SOFT_SHADOW, PANEL_SHADOW, ICON_CIRCLE, DIVIDE, TEXT_INK, TEXT_MUTED, HERO_BG,
 } from "@/components/site/ui";
 
 // One template for every /services/{slug} page: content from servicePages.ts,
@@ -215,15 +216,16 @@ const ServiceDetail = () => {
 
               {/* Promise card — the one action panel on this page */}
               <div className="lg:sticky lg:top-32">
-                <div className={`rounded-3xl p-6 md:p-7 ${CARD} ${PANEL_SHADOW}`}>
+                {/* Same white rounded panel + hairline tick list as the homepage hero panel */}
+                <div className={`${HERO_PANEL} p-6 md:p-8`}>
                   <span className={`${ICON_CIRCLE} h-12 w-12 mb-5`}>
                     <Icon className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />
                   </span>
-                  <h3 className={`text-xl font-bold ${TEXT_INK} mb-4 leading-snug`}>Every MintexCare plan includes</h3>
-                  <ul className={`mb-7 divide-y ${DIVIDE}`}>
+                  <h3 className={`text-xl font-bold ${TEXT_INK} leading-snug`}>Every MintexCare plan includes</h3>
+                  <ul className="mt-5 pt-5 mb-7 border-t border-[#E3E8EF] dark:border-[rgba(255,255,255,0.1)] flex flex-col gap-3">
                     {PROMISES.map(({ icon: I, text }) => (
-                      <li key={text} className={`flex items-start gap-3 py-3 text-[15px] ${TEXT_INK}`}>
-                        <I className="w-4 h-4 mt-1 shrink-0 text-primary" aria-hidden="true" />
+                      <li key={text} className={`flex items-start gap-2.5 text-sm font-medium ${TEXT_INK} leading-snug`}>
+                        <I className="w-4 h-4 mt-px shrink-0 text-primary" aria-hidden="true" />
                         {text}
                       </li>
                     ))}
@@ -329,41 +331,29 @@ const ServiceDetail = () => {
         </section>
 
         {/* ══════════════════════════════════════
-            RELATED SERVICES — the same white cards as the Services page
+            RELATED SERVICES — homepage layout: cards left, heading right, "View all services" under the cards
         ══════════════════════════════════════ */}
-        <section className="py-12 md:py-16">
-          <div className="container mx-auto px-6 md:px-10">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-              <SectionHead light="Often combined" bold="with" className="mb-0" />
-              <Link to="/services" className="group inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary self-start md:self-auto">
-                View all services <ArrowRight className="h-4 w-4 transition-transform " />
-              </Link>
-            </div>
-
-            <ul className="grid md:grid-cols-3 gap-4 md:gap-5">
-              {related.map(r => {
-                const RIcon = r.icon;
-                return (
-                  <li key={r.slug}>
-                    <Link to={`/services/${r.slug}`}
-                      className={`group h-full flex flex-col rounded-2xl ${CARD} ${SOFT_SHADOW} ${CARD_HOVER} p-5 md:p-6
-                                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`}>
-                      <span className={`${ICON_CIRCLE} h-11 w-11 mb-4`}>
-                        <RIcon className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
-                      </span>
-                      <p className="text-xs font-semibold text-primary mb-1">{SERVICE_GROUP_LABEL[r.group]}</p>
-                      <h3 className={`text-base md:text-[17px] font-bold ${TEXT_INK} mb-1.5 group-hover:text-primary transition-colors`}>{r.name}</h3>
-                      <p className={`text-sm ${TEXT_MUTED} leading-relaxed flex-1`}>{r.short}</p>
-                      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary mt-4">
-                        Learn more <ArrowRight className="h-4 w-4 transition-transform " />
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </section>
+        <SplitSection
+          flip
+          light="Often combined"
+          bold="with"
+          after={<PillLink to="/services">View All Services</PillLink>}
+        >
+          <RowGrid>
+            {related.map(r => (
+              <li key={r.slug}>
+                <RowCard
+                  to={`/services/${r.slug}`}
+                  linkLabel={`${r.name}: learn more`}
+                  icon={r.icon}
+                  eyebrow={SERVICE_GROUP_LABEL[r.group]}
+                  title={r.name}
+                  text={r.short}
+                />
+              </li>
+            ))}
+          </RowGrid>
+        </SplitSection>
 
         {/* ══════════════════════════════════════
             CTA — mist-blue panel like the homepage: one pill button, phone in bold blue, WhatsApp as a small link

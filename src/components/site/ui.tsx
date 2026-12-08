@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Phone } from "lucide-react";
+import { ArrowRight, Phone, type LucideIcon } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 
 /**
@@ -105,6 +105,90 @@ export const CallPill = ({ tel, children, className = "" }: { tel: string; child
     {children}
   </a>
 );
+
+/** The homepage white card's frame + soft shadow + hover lift (Our home care services / Nursing care cards). */
+export const ROW_CARD = `bg-[#FFFFFF] dark:bg-[#1B1F25] border border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)]
+  shadow-[0_16px_40px_-24px_rgba(15,42,79,0.18)] transition-all duration-300
+  hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_20px_44px_-22px_rgba(15,42,79,0.28)]`;
+
+/**
+ * The homepage card: picture (photo) or icon (mist circle) on the left, title + small blue arrow,
+ * short text underneath. With `to` the whole card is the link (no separate "Learn more" line);
+ * `linkLabel` keeps that wording for screen readers. Without `to` it is a plain card (no arrow).
+ */
+export const RowCard = ({
+  to, title, text, icon: Icon, image, eyebrow, linkLabel, as: Tag = "h3",
+}: {
+  to?: string; title: ReactNode; text?: ReactNode; icon?: LucideIcon; image?: string; eyebrow?: ReactNode;
+  linkLabel?: string; as?: "h2" | "h3" | "h4" | "p";
+}) => {
+  const body = (
+    <>
+      {image
+        ? <img src={image} alt="" className="h-20 w-20 object-cover shrink-0 rounded-xl" loading="lazy" decoding="async" />
+        : Icon && (
+          <span className={`${ICON_CIRCLE} h-14 w-14`}>
+            <Icon className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
+          </span>
+        )}
+      <div className="min-w-0 flex-1">
+        {eyebrow && <p className="text-xs font-semibold text-primary mb-0.5">{eyebrow}</p>}
+        <div className="flex items-center justify-between gap-2 mb-1">
+          <Tag className={`font-bold text-base ${TEXT_INK} leading-snug transition-colors ${to ? "group-hover:text-primary" : ""}`}>{title}</Tag>
+          {to && <ArrowRight className="h-4 w-4 text-primary shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />}
+        </div>
+        {text && <p className={`text-[13px] ${TEXT_MUTED} leading-relaxed`}>{text}</p>}
+      </div>
+    </>
+  );
+  const cls = `group flex h-full items-center gap-4 rounded-2xl p-4 ${ROW_CARD}`;
+  return to
+    ? <Link to={to} aria-label={linkLabel} className={`${cls} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`}>{body}</Link>
+    : <div className={cls}>{body}</div>;
+};
+
+/**
+ * Homepage section layout: heading block (badge + two-tone title + optional intro) on one side,
+ * sticky on desktop; content (usually a 2-column list of RowCards) on the other. `flip` puts the
+ * content on the left and the heading on the right. `after` sits under the content (e.g. a PillLink).
+ */
+export const SplitSection = ({
+  badge, light, bold, intro, children, after, flip = false, id, className = "py-12 md:py-16",
+}: {
+  badge?: ReactNode; light: ReactNode; bold: ReactNode; intro?: ReactNode; children: ReactNode;
+  after?: ReactNode; flip?: boolean; id?: string; className?: string;
+}) => (
+  <section id={id} className={`scroll-mt-28 ${className}`}>
+    <div className="container mx-auto px-6 md:px-10">
+      <div className={`grid gap-10 lg:gap-14 items-start ${flip ? "lg:grid-cols-[2fr_1fr]" : "lg:grid-cols-[1fr_2fr]"}`}>
+        <div className={`lg:sticky lg:top-36 ${flip ? "lg:order-2 lg:ml-auto lg:max-w-sm" : ""}`}>
+          {badge && <Badge>{badge}</Badge>}
+          <h2
+            className={`font-light text-[#0F2A4F] dark:text-white leading-[1.12] tracking-[-0.01em] ${intro ? "mb-4" : ""}`}
+            style={{ fontSize: "clamp(2rem, 3.4vw, 3rem)" }}
+          >
+            {light}<br />
+            <span className="font-bold text-primary">{bold}</span>
+          </h2>
+          {intro && <p className={`text-[15px] ${TEXT_MUTED} leading-relaxed max-w-sm`}>{intro}</p>}
+        </div>
+        <div className={flip ? "lg:order-1" : ""}>
+          {children}
+          {after && <div className={`mt-6 flex ${flip ? "justify-end lg:justify-start" : "justify-end"}`}>{after}</div>}
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+/** 2-column grid for RowCards (the homepage card grid). */
+export const RowGrid = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
+  <ul className={`grid sm:grid-cols-2 gap-3 md:gap-4 ${className}`}>{children}</ul>
+);
+
+/** White rounded panel like the homepage hero's right-hand panel. */
+export const HERO_PANEL = `rounded-3xl lg:rounded-[32px] bg-[#FFFFFF] dark:bg-[#1B1F25] border border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)]
+  shadow-[0_24px_60px_-24px_rgba(15,42,79,0.22)]`;
 
 /** Breadcrumb in the shared style. Last item is the current page. */
 export const Crumbs = ({ items }: { items: { label: ReactNode; to?: string }[] }) => (

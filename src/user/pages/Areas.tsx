@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import {
   Badge, TwoTone, SectionHead, PillLink, CallPill, Crumbs, CtaPanel,
+  SplitSection, RowGrid, RowCard,
   CARD, CARD_HOVER, ICON_CIRCLE, DIVIDE, LINE, TEXT_INK, TEXT_MUTED, HERO_BG, PHOTO_SHADOW,
 } from "@/components/site/ui";
 
@@ -111,21 +112,25 @@ const CtaBlock = ({ tel, phone, light, bold, text }: { tel: string; phone: strin
   </section>
 );
 
-/** County card used on the hub and in "nearby counties": white card, pin in a mist circle. */
+/** County card used on the hub and in "nearby counties": the homepage card (pin left, seat as the small label). */
 const CountyCard = ({ c }: { c: CountyArea }) => (
-  <Link to={`/areas-we-serve/${c.slug}`}
-    className={`group h-full flex flex-col rounded-2xl ${CARD} ${CARD_HOVER} p-5 md:p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`}>
-    <div className="flex items-center justify-between gap-3 mb-4">
-      <span className={`${ICON_CIRCLE} h-10 w-10`}><MapPin className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" /></span>
-      <span className={`text-xs font-semibold ${TEXT_MUTED} text-right leading-tight`}>Seat: {c.seat}</span>
-    </div>
-    <h3 className={`text-base md:text-[17px] font-bold ${TEXT_INK} mb-1 group-hover:text-primary transition-colors`}>{c.name} County</h3>
-    <p className={`text-sm ${TEXT_MUTED} leading-relaxed flex-1`}>{c.towns.slice(0, 4).join(", ")} and more</p>
-    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary mt-4">
-      Home care in {c.name} <ArrowRight className="h-4 w-4" />
-    </span>
-  </Link>
+  <RowCard
+    to={`/areas-we-serve/${c.slug}`}
+    linkLabel={`Home care in ${c.name}`}
+    icon={MapPin}
+    eyebrow={`Seat: ${c.seat}`}
+    title={`${c.name} County`}
+    text={`${c.towns.slice(0, 4).join(", ")} and more`}
+  />
 );
+
+/** Region name as a two-tone heading: "Central" / "New Jersey", "South Jersey" / "& the Shore". */
+const regionHeading = (label: string): [string, string] => {
+  const amp = label.indexOf(" & ");
+  if (amp > 0) return [label.slice(0, amp), label.slice(amp + 1)];
+  const sp = label.indexOf(" ");
+  return [label.slice(0, sp), label.slice(sp + 1)];
+};
 
 const cardGrid = "grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5";
 
@@ -245,36 +250,31 @@ const Hub = ({ tel, phone }: { tel: string; phone: string }) => {
         </div>
       </section>
 
-      {/* COUNTIES BY REGION */}
-      <section className="pt-8 pb-12 md:pt-10 md:pb-16">
+      {/* COUNTIES BY REGION — intro, then one homepage-layout section per region, sides alternating */}
+      <section className="pt-8 md:pt-10">
         <div className="container mx-auto px-6 md:px-10">
-          <SectionHead badge="Our counties" light="Choose your" bold="county" intro="See the towns we serve and the care available near you" />
-          {regions.map(region => (
-            <div key={region} className="mb-10 last:mb-0">
-              <h3 className="text-sm font-bold text-primary mb-4">{AREA_REGION_LABEL[region]}</h3>
-              <ul className={cardGrid}>
-                {COUNTIES.filter(c => c.region === region).map(c => <li key={c.slug}><CountyCard c={c} /></li>)}
-              </ul>
-            </div>
-          ))}
+          <SectionHead badge="Our counties" light="Choose your" bold="county" intro="See the towns we serve and the care available near you" className="mb-0" />
         </div>
       </section>
+      {regions.map((region, i) => {
+        const [light, bold] = regionHeading(AREA_REGION_LABEL[region]);
+        return (
+          <SplitSection key={region} flip={i % 2 === 1} light={light} bold={bold} className="py-10 md:py-12">
+            <RowGrid>
+              {COUNTIES.filter(c => c.region === region).map(c => <li key={c.slug}><CountyCard c={c} /></li>)}
+            </RowGrid>
+          </SplitSection>
+        );
+      })}
 
-      {/* WHY */}
-      <section className={SECTION}>
-        <div className="container mx-auto px-6 md:px-10">
-          <SectionHead light="The same standard of care" bold="in every county" />
-          <ul className={cardGrid}>
-            {PROMISES.map(({ icon: I, title, text }) => (
-              <li key={title} className={`rounded-2xl ${CARD} p-5 md:p-6`}>
-                <span className={`${ICON_CIRCLE} h-11 w-11 mb-4`}><I className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" /></span>
-                <p className={`font-bold ${TEXT_INK} text-base md:text-[17px] mb-1`}>{title}</p>
-                <p className={`text-sm ${TEXT_MUTED} leading-relaxed`}>{text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* WHY — homepage layout flipped: cards left, heading right */}
+      <SplitSection flip light="The same standard of care" bold="in every county">
+        <RowGrid>
+          {PROMISES.map(({ icon, title, text }) => (
+            <li key={title}><RowCard icon={icon} as="p" title={title} text={text} /></li>
+          ))}
+        </RowGrid>
+      </SplitSection>
 
       <CtaBlock tel={tel} phone={phone}
         light="Not sure if we cover"
@@ -442,20 +442,18 @@ const County = ({ c, tel, phone }: { c: CountyArea; tel: string; phone: string }
 
       <WhyAndFaq place={`${c.name} County`} faqKey={c.slug} faqs={countyFaqs(c)} />
 
-      {/* NEARBY COUNTIES */}
-      <section className={SECTION}>
-        <div className="container mx-auto px-6 md:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-            <SectionHead badge="Nearby" light="Neighboring counties" bold="we serve" className="mb-0" />
-            <Link to="/areas-we-serve" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary self-start md:self-auto">
-              All 21 counties <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-          <ul className={cardGrid}>
-            {neighbors.map(n => <li key={n.slug}><CountyCard c={n} /></li>)}
-          </ul>
-        </div>
-      </section>
+      {/* NEARBY COUNTIES — homepage layout flipped: cards left, heading right, "All 21 counties" under the cards */}
+      <SplitSection
+        flip
+        badge="Nearby"
+        light="Neighboring counties"
+        bold="we serve"
+        after={<PillLink to="/areas-we-serve">All 21 counties</PillLink>}
+      >
+        <RowGrid>
+          {neighbors.map(n => <li key={n.slug}><CountyCard c={n} /></li>)}
+        </RowGrid>
+      </SplitSection>
 
       <CtaBlock tel={tel} phone={phone}
         light="Arrange home care in"

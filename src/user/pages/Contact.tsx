@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Phone, Mail, MapPin, Clock, Send, ArrowRight, MessageCircle, ShieldCheck, ChevronDown } from "lucide-react";
 import {
   Badge, TwoTone, SectionHead, Crumbs, CtaPanel,
-  CARD, ICON_CIRCLE, DIVIDE, LINE, TEXT_INK, TEXT_MUTED, HERO_BG, PHOTO_SHADOW,
+  CARD, ICON_CIRCLE, DIVIDE, TEXT_INK, TEXT_MUTED, HERO_BG, HERO_PANEL,
 } from "@/components/site/ui";
 import { useAdmin } from "@/contexts/AdminContext";
 import { useToast } from "@/hooks/use-toast";
@@ -138,7 +138,7 @@ const Contact = () => {
 
               {/* RIGHT — Quick Contact: white card, details split by thin lines, icons in mist circles */}
               <div className="w-full">
-                <div className={`rounded-3xl p-6 sm:p-8 ${CARD} ${PHOTO_SHADOW}`}>
+                <div className={`${HERO_PANEL} p-6 sm:p-8`}>
                   <h2 className={`font-bold text-xl ${TEXT_INK} mb-3`}>Quick Contact</h2>
 
                   <ul className={`divide-y ${DIVIDE}`}>
@@ -199,7 +199,7 @@ const Contact = () => {
             <div className="grid lg:grid-cols-[1.25fr_1fr] gap-5 items-stretch">
 
               {/* ── Contact Form: one white card, soft inputs, normal-size pill button ── */}
-              <div className={`rounded-3xl ${CARD} p-6 md:p-9 h-full`}>
+              <div className={`${HERO_PANEL} p-6 md:p-9 h-full`}>
                 <TwoTone light="How can we" bold="help you?" size="small" className="mb-2" />
                 <p className={`${TEXT_MUTED} text-[15px] mb-7`}>
                   Fill out the form and a care specialist will contact you shortly.
@@ -268,7 +268,7 @@ const Contact = () => {
               </div>
 
               {/* ── Map card: the four facts on top, the map filling the rest ── */}
-              <div className={`rounded-3xl ${CARD} p-2 flex flex-col`}>
+              <div className={`${HERO_PANEL} p-2 flex flex-col`}>
                 <ul className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 px-3 pt-3 pb-4 gap-y-3">
                   {[
                     { val: "24h", label: "Response Time" },

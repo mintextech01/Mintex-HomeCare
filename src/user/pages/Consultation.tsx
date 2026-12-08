@@ -19,7 +19,7 @@ import {
   PhoneCall, ClipboardList, UserCheck, HeartPulse, CalendarCheck, Home, MapPin, Stethoscope,
 } from "lucide-react";
 import {
-  Badge, TwoTone, SectionHead, Crumbs,
+  Badge, TwoTone, SectionHead, Crumbs, SplitSection, RowGrid, RowCard, PillLink, HERO_PANEL,
   CARD, CARD_HOVER, ICON_CIRCLE, LINE, TEXT_INK, TEXT_MUTED, HERO_BG, PHOTO_SHADOW,
 } from "@/components/site/ui";
 
@@ -179,7 +179,7 @@ const FreeConsultation = ({ tel, phone }: { tel: string; phone: string }) => {
             {/* The form */}
             <div className="row-start-2 lg:col-start-2 lg:row-start-1 lg:row-span-2">
               {/* One white card: soft inputs, pill submit, "Prefer to talk now?" row at the bottom */}
-              <div className={`rounded-3xl ${CARD} ${PHOTO_SHADOW} overflow-hidden`}>
+              <div className={`${HERO_PANEL} overflow-hidden`}>
                 <div className="px-6 md:px-9 pt-6 md:pt-8">
                   <p className="text-sm font-semibold text-primary mb-1">Takes about 1 minute</p>
                   <TwoTone light="Tell us how we can" bold="help" size="small" />
@@ -261,29 +261,17 @@ const FreeConsultation = ({ tel, phone }: { tel: string; phone: string }) => {
       </section>
 
       {/* What we can help with */}
-      <section className="py-12 md:py-16">
-        <div className="container mx-auto px-6 md:px-10">
-          <SectionHead badge="We can help with" light="Care for" bold="every stage" />
-          {/* Service directory as small white cards with mist icon circles */}
-          <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
-            {SERVICE_INDEX.map(s => {
-              const SIcon = s.icon;
-              return (
-                <li key={s.slug}>
-                  <Link to={`/services/${s.slug}`}
-                    className={`group h-full flex items-center gap-3 rounded-2xl ${CARD} ${CARD_HOVER} p-4
-                                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`}>
-                    <span className={`${ICON_CIRCLE} h-11 w-11`}>
-                      <SIcon className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
-                    </span>
-                    <span className={`text-sm font-semibold ${TEXT_INK} leading-snug group-hover:text-primary transition-colors`}>{s.name}</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
+      {/* Homepage layout: heading on the left, service row cards on the right */}
+      <SplitSection badge="We can help with" light="Care for" bold="every stage"
+        after={<PillLink to="/services">View All Services</PillLink>}>
+        <RowGrid>
+          {SERVICE_INDEX.map(s => (
+            <li key={s.slug}>
+              <RowCard to={`/services/${s.slug}`} icon={s.icon} title={s.name} as="p" />
+            </li>
+          ))}
+        </RowGrid>
+      </SplitSection>
     </>
   );
 };

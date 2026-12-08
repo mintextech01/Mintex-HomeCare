@@ -13,6 +13,7 @@ import { useMemo } from "react";
 import { ApplicationForm } from "@/components/careers/ApplicationForm";
 import {
   Badge, TwoTone, SectionHead, PillLink, SoftPill, Crumbs,
+  SplitSection, ROW_CARD, HERO_PANEL,
   CARD, ICON_CIRCLE, DIVIDE, LINE, TEXT_INK, TEXT_MUTED, HERO_BG, PHOTO_SHADOW,
 } from "@/components/site/ui";
 
@@ -110,10 +111,12 @@ const Careers = () => {
         ══════════════════════════════════════ */}
         <section className="py-12 md:py-16">
           <div className="container mx-auto px-6 md:px-10">
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            {/* Like the homepage About section: framed photo left, text in the hero's white rounded
+                panel on the right, overlapping the photo on desktop */}
+            <div className="grid lg:grid-cols-[6fr_5fr] gap-10 lg:gap-0 items-center">
 
               {/* Left: image */}
-              <div>
+              <div className="order-2 lg:order-1">
                 {/* Photo with small corners; the culture quote now sits under the photo with a blue
                     rule instead of floating on a white box over it. */}
                 <div className={`rounded-[32px] p-2 ${CARD} ${PHOTO_SHADOW}`}>
@@ -131,8 +134,9 @@ const Careers = () => {
                 </div>
               </div>
 
-              {/* Right: text */}
-              <div>
+              {/* Right: text in the white panel */}
+              <div className={`order-1 lg:order-2 relative z-10 lg:-ml-28 xl:-ml-36 ${HERO_PANEL}
+                               p-6 sm:p-8 lg:py-10 lg:px-10 xl:py-12 xl:px-14`}>
                 {/* Label hidden per audit: <div className="el-eyebrow mb-3">Our culture</div> */}
                 <SectionHead badge="Our culture" light="Working at" bold="MintexCare" className="mb-6" />
                 <p className={`${TEXT_MUTED} leading-relaxed mb-4`}>
@@ -140,17 +144,18 @@ const Careers = () => {
                   of healthcare professionals, we see looking for dynamic and creative individuals who are
                   willing to dedicate themselves to providing innovative care and services for our clients.
                 </p>
-                <p className={`${TEXT_MUTED} leading-relaxed mb-8`}>
+                <p className={`${TEXT_MUTED} leading-relaxed`}>
                   Besides getting the opportunity to unlock your true potential, at MintexCare you can also
                   network with some of the most talented people in the industry, build meaningful connections,
                   and enjoy many other benefits by working with us.
                 </p>
 
-                <ul className={`mb-8 rounded-3xl ${CARD} divide-y ${DIVIDE}`}>
+                {/* Hero-style tick list under a hairline */}
+                <ul className={`mt-6 pt-5 mb-8 border-t ${LINE} flex flex-col gap-3`}>
                   {["Compassionate team culture", "Professional development support", "Making real impact daily"].map((item) => (
-                    <li key={item} className="flex items-center gap-3 px-5 py-3.5">
+                    <li key={item} className={`flex items-center gap-2.5 text-[15px] font-medium ${TEXT_INK}`}>
                       <Check className="h-4 w-4 text-primary flex-shrink-0" strokeWidth={2.5} aria-hidden="true" />
-                      <span className={`text-[15px] font-semibold ${TEXT_INK}`}>{item}</span>
+                      {item}
                     </li>
                   ))}
                 </ul>
@@ -169,31 +174,23 @@ const Careers = () => {
         {/* ══════════════════════════════════════
             RECRUITMENT PROCESS
         ══════════════════════════════════════ */}
-        <section className="py-12 md:py-16">
-          <div className="container mx-auto px-6 md:px-10">
-
-            <SectionHead badge="Hiring steps" light="How hiring" bold="works" />
-
-            {/* Steps in white cards: blue number circle + the step's icon */}
-            <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-              {processSteps.map((step, i) => {
-                const SIcon = step.icon;
-                return (
-                  <li key={step.label} className={`rounded-2xl ${CARD} p-5 md:p-6`}>
-                    <div className="flex items-center justify-between gap-4 mb-5">
-                      <span className="grid place-items-center h-11 w-11 rounded-full bg-primary text-white font-bold">
-                        <span className="sr-only">Step </span>{i + 1}
-                      </span>
-                      <span className={`${ICON_CIRCLE} h-10 w-10`}><SIcon className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" /></span>
-                    </div>
-                    <h3 className={`font-bold ${TEXT_INK} text-base md:text-[17px] leading-snug`}>{step.label}</h3>
-                  </li>
-                );
-              })}
-            </ol>
-
-          </div>
-        </section>
+        {/* Homepage layout flipped: numbered homepage cards left, heading right */}
+        <SplitSection flip badge="Hiring steps" light="How hiring" bold="works">
+          <ol className="grid sm:grid-cols-2 gap-3 md:gap-4">
+            {processSteps.map((step, i) => {
+              const SIcon = step.icon;
+              return (
+                <li key={step.label} className={`flex h-full items-center gap-4 rounded-2xl p-4 ${ROW_CARD}`}>
+                  <span className="grid place-items-center h-14 w-14 shrink-0 rounded-full bg-primary text-white font-bold text-lg">
+                    <span className="sr-only">Step </span>{i + 1}
+                  </span>
+                  <h3 className={`flex-1 font-bold ${TEXT_INK} text-base leading-snug`}>{step.label}</h3>
+                  <SIcon className="w-5 h-5 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                </li>
+              );
+            })}
+          </ol>
+        </SplitSection>
 
         {/* ══════════════════════════════════════
             APPLY FORM

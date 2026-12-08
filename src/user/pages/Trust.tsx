@@ -15,7 +15,8 @@ import {
 } from "lucide-react";
 import {
   Badge, TwoTone, SectionHead, PillLink, CallPill, Crumbs, CtaPanel,
-  CARD, CARD_HOVER, ICON_CIRCLE, DIVIDE, LINE, TEXT_INK, TEXT_MUTED, HERO_BG, PHOTO_SHADOW,
+  SplitSection, RowGrid, RowCard, ROW_CARD, HERO_PANEL,
+  CARD, ICON_CIRCLE, DIVIDE, LINE, TEXT_INK, TEXT_MUTED, HERO_BG,
 } from "@/components/site/ui";
 
 // /about/why-mintexcare and /reviews share this chunk.
@@ -156,8 +157,9 @@ const WhyMintexCare = ({ tel, phone }: { tel: string; phone: string }) => {
 
             {/* Licence card — white card with the hero shadow */}
             <div className="max-w-[480px] w-full mx-auto lg:mx-0 lg:justify-self-end">
-              <div className={`rounded-3xl p-6 sm:p-8 ${CARD} ${PHOTO_SHADOW}`}>
-                <div className="flex items-center gap-4 mb-5">
+              {/* Homepage hero panel: white rounded panel, tick list under a hairline */}
+              <div className={`${HERO_PANEL} p-6 sm:p-8 xl:p-10`}>
+                <div className="flex items-center gap-4">
                   <span className={`${ICON_CIRCLE} h-14 w-14`}>
                     <ShieldCheck className="w-7 h-7" strokeWidth={1.75} aria-hidden="true" />
                   </span>
@@ -166,9 +168,9 @@ const WhyMintexCare = ({ tel, phone }: { tel: string; phone: string }) => {
                     <p className={`text-xl sm:text-2xl font-bold ${TEXT_INK} leading-snug`}>Licensed by the State<br />of New Jersey</p>
                   </div>
                 </div>
-                <ul className={`border-t ${LINE} divide-y ${DIVIDE}`}>
+                <ul className={`mt-6 pt-5 border-t ${LINE} flex flex-col gap-3`}>
                   {["Bonded & insured", "RN-supervised care plans", "7-step caregiver screening", "Office: Mon–Fri, 9–5"].map(t => (
-                    <li key={t} className={`flex items-center gap-3 py-3 text-[15px] ${TEXT_INK}`}>
+                    <li key={t} className={`flex items-center gap-2.5 text-[15px] font-medium ${TEXT_INK}`}>
                       <Check className="w-4 h-4 shrink-0 text-primary" strokeWidth={2.5} aria-hidden="true" />
                       {t}
                     </li>
@@ -182,57 +184,50 @@ const WhyMintexCare = ({ tel, phone }: { tel: string; phone: string }) => {
 
       <StatsStrip />
 
-      {/* PILLARS — six white cards with mist icon circles */}
-      <section className="py-12 md:py-16">
-        <div className="container mx-auto px-6 md:px-10">
-          <SectionHead light="Our standards" bold="of care" />
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-            {PILLARS.map(({ icon: I, title, text }) => (
-              <li key={title} className={`rounded-2xl ${CARD} ${CARD_HOVER} p-5 md:p-6`}>
-                <span className={`${ICON_CIRCLE} h-11 w-11 mb-4`}>
-                  <I className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
-                </span>
-                <h3 className={`text-base md:text-[17px] font-bold ${TEXT_INK} mb-1.5`}>{title}</h3>
-                <p className={`text-sm ${TEXT_MUTED} leading-relaxed`}>{text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* PILLARS — homepage layout: heading left, six homepage cards right */}
+      <SplitSection light="Our standards" bold="of care">
+        <RowGrid>
+          {PILLARS.map(({ icon, title, text }) => (
+            <li key={title}><RowCard icon={icon} title={title} text={text} /></li>
+          ))}
+        </RowGrid>
+      </SplitSection>
 
-      {/* SCREENING — numbered white cards */}
-      <section className="py-12 md:py-16">
-        <div className="container mx-auto px-6 md:px-10">
-          <SectionHead
-            badge="Caregiver screening"
-            light="Our 7-step"
-            bold="screening"
-            intro="Before any caregiver meets your family, they complete every one of these steps."
-          />
-          <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-            {SCREENING.map(({ icon: I, title, text }, i) => (
-              <li key={title} className={`rounded-2xl ${CARD} ${CARD_HOVER} p-5 md:p-6`}>
-                <div className="flex items-center justify-between gap-3 mb-4">
-                  <span className="grid place-items-center h-11 w-11 rounded-full bg-primary text-white font-bold text-base">
-                    <span className="sr-only">Step </span>{i + 1}
-                  </span>
-                  <I className="w-5 h-5 text-primary" strokeWidth={1.75} aria-hidden="true" />
-                </div>
-                <p className={`font-bold ${TEXT_INK} mb-1`}>{title}</p>
-                <p className={`text-sm ${TEXT_MUTED} leading-relaxed`}>{text}</p>
-              </li>
-            ))}
-            {/* The outcome — highlighted with a blue border */}
-            <li className={`rounded-2xl ${CARD} border-primary/40 dark:border-primary/40 p-5 md:p-6 flex flex-col justify-center`}>
-              <span className={`${ICON_CIRCLE} h-11 w-11 mb-4`}>
-                <Check className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />
+      {/* SCREENING — homepage layout flipped: numbered homepage cards left, heading right */}
+      <SplitSection
+        flip
+        badge="Caregiver screening"
+        light="Our 7-step"
+        bold="screening"
+        intro="Before any caregiver meets your family, they complete every one of these steps."
+      >
+        <ol className="grid sm:grid-cols-2 gap-3 md:gap-4">
+          {SCREENING.map(({ icon: I, title, text }, i) => (
+            <li key={title} className={`flex h-full items-center gap-4 rounded-2xl p-4 ${ROW_CARD}`}>
+              <span className="grid place-items-center h-14 w-14 shrink-0 rounded-full bg-primary text-white font-bold text-lg">
+                <span className="sr-only">Step </span>{i + 1}
               </span>
-              <p className={`font-bold text-lg ${TEXT_INK} leading-snug`}>Then matched to your loved one</p>
-              <p className={`text-sm ${TEXT_MUTED} mt-1`}>Based on needs, skills and personality.</p>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <p className={`font-bold text-base ${TEXT_INK} leading-snug`}>{title}</p>
+                  <I className="w-4 h-4 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                </div>
+                <p className={`text-[13px] ${TEXT_MUTED} leading-relaxed`}>{text}</p>
+              </div>
             </li>
-          </ol>
-        </div>
-      </section>
+          ))}
+          {/* The outcome — highlighted with a blue border */}
+          <li className={`flex h-full items-center gap-4 rounded-2xl p-4 ${ROW_CARD} !border-primary/40`}>
+            <span className={`${ICON_CIRCLE} h-14 w-14`}>
+              <Check className="w-6 h-6" strokeWidth={2.5} aria-hidden="true" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className={`font-bold text-base ${TEXT_INK} leading-snug mb-1`}>Then matched to your loved one</p>
+              <p className={`text-[13px] ${TEXT_MUTED} leading-relaxed`}>Based on needs, skills and personality.</p>
+            </div>
+          </li>
+        </ol>
+      </SplitSection>
 
       {/* NURSE OVERSIGHT + CHECKLIST */}
       <section className="py-12 md:py-16">
@@ -266,7 +261,7 @@ const WhyMintexCare = ({ tel, phone }: { tel: string; phone: string }) => {
             </div>
 
             {/* Agency checklist — white card */}
-            <div className={`rounded-3xl ${CARD} overflow-hidden`}>
+            <div className={`${HERO_PANEL} overflow-hidden`}>
               <div className={`px-6 md:px-7 pt-6 md:pt-7 pb-5 border-b ${LINE}`}>
                 <p className={`text-sm ${TEXT_MUTED} font-semibold mb-1`}>Choosing an agency?</p>
                 <h3 className={`text-xl font-bold ${TEXT_INK} leading-snug`}>What to look for, and what you get with MintexCare</h3>
@@ -430,17 +425,15 @@ const Reviews = ({ tel, phone }: { tel: string; phone: string }) => {
           )}
 
           {/* Link to the trust page — white card row */}
-          <Link to="/about/why-mintexcare"
-            className={`group mt-10 flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl ${CARD} ${CARD_HOVER} p-5 md:p-6`}>
-            <span className={`${ICON_CIRCLE} h-11 w-11`}>
-              <ShieldCheck className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
-            </span>
-            <span className="flex-1">
-              <span className={`block font-bold ${TEXT_INK} group-hover:text-primary transition-colors`}>Why families trust MintexCare</span>
-              <span className={`block text-sm ${TEXT_MUTED}`}>State licensing, nurse supervision and our 7-step caregiver screening.</span>
-            </span>
-            <ArrowRight className="h-5 w-5 text-primary" />
-          </Link>
+          <div className="mt-10">
+            <RowCard
+              to="/about/why-mintexcare"
+              icon={ShieldCheck}
+              as="p"
+              title="Why families trust MintexCare"
+              text="State licensing, nurse supervision and our 7-step caregiver screening."
+            />
+          </div>
         </div>
       </section>
 

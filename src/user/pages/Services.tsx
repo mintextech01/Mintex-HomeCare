@@ -51,49 +51,61 @@ const PillLink = ({ to, children }: { to: string; children: ReactNode }) => (
   </Link>
 );
 
-/* ── One service: compact white card (icon in a mist circle, name, one line, Learn more) ── */
+/* ── One service: the homepage card (icon left in a mist circle, name + arrow, one line; whole card is the link) ── */
 const ServiceItem = ({ s }: { s: ServiceIndexEntry }) => {
   const Icon = s.icon;
   return (
     <li>
       <Link
         to={`/services/${s.slug}`}
-        className={`group h-full flex flex-col rounded-2xl ${CARD} ${SOFT_SHADOW} p-5 md:p-6
-                    transition-colors hover:border-primary/50
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`}
+        aria-label={`${s.name}: learn more`}
+        className="group flex h-full items-center gap-4 rounded-2xl bg-[#FFFFFF] dark:bg-[#1B1F25] border border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)]
+                   p-4 shadow-[0_16px_40px_-24px_rgba(15,42,79,0.18)]
+                   transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_20px_44px_-22px_rgba(15,42,79,0.28)]
+                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
-        <span className={`${ICON_CIRCLE} h-11 w-11 mb-4`}>
-          <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+        <span className={`${ICON_CIRCLE} h-14 w-14`}>
+          <Icon className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
         </span>
-        <h3 className="font-bold text-[#22272E] dark:text-white text-base md:text-[17px] leading-snug mb-1.5 transition-colors group-hover:text-primary">{s.name}</h3>
-        <p className="text-sm text-[#5B6470] dark:text-[#B4BFCD] leading-relaxed flex-1">{s.short}</p>
-        <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary mt-4">
-          Learn more
-          <ArrowRight className="h-4 w-4 " />
-        </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center justify-between gap-2 mb-1">
+            <h3 className="font-bold text-base text-[#22272E] dark:text-white leading-snug transition-colors group-hover:text-primary">{s.name}</h3>
+            <ArrowRight className="h-4 w-4 text-primary shrink-0 transition-transform group-hover:translate-x-0.5" />
+          </div>
+          <p className="text-[13px] text-[#5B6470] dark:text-[#B4BFCD] leading-relaxed">{s.short}</p>
+        </div>
       </Link>
     </li>
   );
 };
 
-const ServiceList = ({ group }: { group: ServiceGroup }) => (
-  <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-    {SERVICE_INDEX.filter(s => s.group === group).map(s => <ServiceItem key={s.slug} s={s} />)}
-  </ul>
-);
-
-/* ── Section heading: pill badge, two-tone title (light navy + bold blue), intro beside it on wide screens ── */
-const ListHeading = ({ label, light, bold, intro }: { label: string; light: ReactNode; bold: ReactNode; intro: string }) => (
-  <div className="max-w-2xl mb-8 md:mb-10">
-    <Badge>{label}</Badge>
-    <h2
-      className="font-light text-[#0F2A4F] dark:text-white leading-[1.12] tracking-[-0.01em] mb-3"
-      style={{ fontSize: "clamp(1.9rem, 3vw, 2.6rem)" }}
-    >
-      {light}{" "}<span className="font-bold text-primary">{bold}</span>
-    </h2>
-    <p className="text-[#5B6470] dark:text-[#B4BFCD] text-base md:text-[17px] leading-relaxed">{intro}</p>
-  </div>
+/**
+ * One group of services in the homepage section layout: heading block on one side (sticky on
+ * desktop), two columns of compact cards on the other. `flip` puts the cards on the left.
+ */
+const GroupSection = ({ id, group, label, light, bold, intro, flip = false }: {
+  id: string; group: ServiceGroup; label: string; light: ReactNode; bold: ReactNode; intro: string; flip?: boolean;
+}) => (
+  <section id={id} className="scroll-mt-28 py-12 md:py-16">
+    <div className="container mx-auto px-6 md:px-10">
+      <div className={`grid gap-10 lg:gap-14 items-start ${flip ? "lg:grid-cols-[2fr_1fr]" : "lg:grid-cols-[1fr_2fr]"}`}>
+        <div className={`lg:sticky lg:top-36 ${flip ? "lg:order-2 lg:ml-auto lg:max-w-sm" : ""}`}>
+          <Badge>{label}</Badge>
+          <h2
+            className="font-light text-[#0F2A4F] dark:text-white leading-[1.12] tracking-[-0.01em] mb-4"
+            style={{ fontSize: "clamp(2rem, 3.4vw, 3rem)" }}
+          >
+            {light}<br />
+            <span className="font-bold text-primary">{bold}</span>
+          </h2>
+          <p className="text-[15px] text-[#5B6470] dark:text-[#B4BFCD] leading-relaxed max-w-sm">{intro}</p>
+        </div>
+        <ul className={`grid sm:grid-cols-2 gap-3 md:gap-4 ${flip ? "lg:order-1" : ""}`}>
+          {SERVICE_INDEX.filter(s => s.group === group).map(s => <ServiceItem key={s.slug} s={s} />)}
+        </ul>
+      </div>
+    </div>
+  </section>
 );
 
 /* ════════════════════════════════════════════
@@ -211,47 +223,39 @@ const Services = () => {
         {/* ══════════════════════════════════════
             IN-HOME CARE SERVICES
         ══════════════════════════════════════ */}
-        <section id="in-home-care" className="scroll-mt-28 py-10 md:py-14">
-          <div className="container mx-auto px-6 md:px-10">
-            <ListHeading
-              label={SERVICE_GROUP_LABEL["in-home"]}
-              light="Home care"
-              bold="services"
-              intro="Everyday support at home, from a few hours a week to around-the-clock care"
-            />
-            <ServiceList group="in-home" />
-          </div>
-        </section>
+        <GroupSection
+          id="in-home-care"
+          group="in-home"
+          label={SERVICE_GROUP_LABEL["in-home"]}
+          light="Home care"
+          bold="services"
+          intro="Everyday support at home, from a few hours a week to around-the-clock care"
+        />
 
         {/* ══════════════════════════════════════
-            SPECIALIZED & CLINICAL SERVICES
+            SPECIALIZED & CLINICAL SERVICES (cards left, heading right — alternates like the homepage)
         ══════════════════════════════════════ */}
-        <section id="specialized-care" className="scroll-mt-28 py-10 md:py-14">
-          <div className="container mx-auto px-6 md:px-10">
-            <ListHeading
-              label={SERVICE_GROUP_LABEL.clinical}
-              light={<>Specialized &amp; clinical</>}
-              bold="services"
-              intro="Nursing and recovery care at home from licensed RNs and LPNs, following your physician's orders"
-            />
-            <ServiceList group="clinical" />
-          </div>
-        </section>
+        <GroupSection
+          id="specialized-care"
+          group="clinical"
+          label={SERVICE_GROUP_LABEL.clinical}
+          light={<>Specialized &amp; clinical</>}
+          bold="services"
+          intro="Nursing and recovery care at home from licensed RNs and LPNs, following your physician's orders"
+          flip
+        />
 
         {/* ══════════════════════════════════════
             NURSING CARE AT HOME — the same six services as the homepage "Nursing care at home" cards
         ══════════════════════════════════════ */}
-        <section id="nursing-care" className="scroll-mt-28 py-10 md:py-14">
-          <div className="container mx-auto px-6 md:px-10">
-            <ListHeading
-              label={SERVICE_GROUP_LABEL.nursing}
-              light="Nursing care"
-              bold="at home"
-              intro="Therapy support, IV therapy, wound care and medication management at home, following your physician's orders"
-            />
-            <ServiceList group="nursing" />
-          </div>
-        </section>
+        <GroupSection
+          id="nursing-care"
+          group="nursing"
+          label={SERVICE_GROUP_LABEL.nursing}
+          light="Nursing care"
+          bold="at home"
+          intro="Therapy support, IV therapy, wound care and medication management at home, following your physician's orders"
+        />
 
         {/* ══════════════════════════════════════
             TRUST STRIP — three points in one white panel

@@ -32,15 +32,12 @@ const ServicesSection = () => {
               What we offer
             </div>
             <h2
-              className="font-light text-[#0F2A4F] dark:text-white leading-[1.12] tracking-[-0.01em] mb-5"
+              className="font-light text-[#0F2A4F] dark:text-white leading-[1.12] tracking-[-0.01em]"
               style={{ fontSize: "clamp(2rem, 3.4vw, 3rem)" }}
             >
               Our home care<br />
               <span className="font-bold text-primary">services</span>
             </h2>
-            <p className="text-[15px] text-[#5B6470] dark:text-[#B4BFCD] leading-relaxed max-w-sm">
-              Comprehensive care solutions designed to improve your general health and well-being
-            </p>
           </div>
 
           {/* White cards (left on desktop), two columns from tablet up; "View All Services" below them */}
