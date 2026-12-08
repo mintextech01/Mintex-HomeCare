@@ -42,10 +42,9 @@ const ROUTES = [
     ["post-surgery-care", "Post-Surgery"],
     ["skilled-nursing", "Skilled Nursing"],
     ["therapy-support", "Rehab & Therapy"],
-    ["wound-care-iv-therapy", "Wound Care & IV"],
     ["medication-management", "Medication Management"],
     ["dementia-care", "Alzheimer's & Dementia Care"],
-    // Sub-pages opened from the homepage "Specialized Care" cards
+    // Nursing Care at Home (the homepage "Nursing care at home" cards)
     ["physical-therapy", "Physical Therapy Support"],
     ["occupational-therapy", "Occupational Therapy Support"],
     ["speech-therapy", "Speech Therapy Support"],
@@ -57,9 +56,10 @@ const ROUTES = [
   { path: "/facility-staffing/request-staff", file: "facility-staffing/request-staff.html", title: "Request Facility Staff" },
   // Areas We Serve hub + county pages (keep in sync with src/data/areas.ts and firebase.json).
   { path: "/areas-we-serve", file: "areas-we-serve.html", title: "Areas We Serve" },
-  ...["Middlesex", "Monmouth", "Somerset", "Union", "Mercer", "Essex", "Bergen", "Hudson", "Passaic", "Morris", "Ocean", "Burlington"]
+  ...["Middlesex", "Monmouth", "Somerset", "Union", "Mercer", "Essex", "Bergen", "Hudson", "Passaic", "Morris", "Ocean", "Burlington",
+    "Hunterdon", "Warren", "Sussex", "Camden", "Gloucester", "Atlantic", "Salem", "Cumberland", "Cape May"]
     .map(name => {
-      const slug = `${name.toLowerCase()}-county`;
+      const slug = `${name.toLowerCase().replace(/ /g, "-")}-county`;
       return { path: `/areas-we-serve/${slug}`, file: `areas-we-serve/${slug}.html`, title: `Home Care in ${name} County` };
     }),
   // Town pages (Phase 2; keep in sync with TOWNS in src/data/areas.ts and firebase.json).

@@ -13,65 +13,89 @@ const SERVICE_META = [
 ];
 
 /**
- * Audit Phase 1: services as photo-and-text rows split by hairlines (two columns on desktop)
- * instead of a 3×2 grid of identical rounded cards. No scroll fades, no arrow circles.
- * Label, heading, intro, all six services and their link texts are unchanged.
+ * Reads as a continuation of the home hero: six compact white cards on the left, and on the
+ * right a white rounded panel in the same style as the hero's right-hand panel (pill badge,
+ * two-tone heading, intro, hairline divider, pill button). Text is unchanged.
  */
 const ServicesSection = () => {
   const { siteImages } = useAdmin();
   const services = SERVICE_META.map(s => ({ ...s, image: siteImages[s.imgKey] }));
   return (
-    <section id="services" className="py-14 md:py-20 bg-surface">
+    <section id="services" className="py-14 md:py-20">
       <div className="container mx-auto px-6 md:px-10">
+        <div className="hero-mx grid lg:grid-cols-[2fr_1fr] gap-10 lg:gap-14 items-start">
 
-        {/* Heading — left, with "View all" on the right */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
-          <div className="max-w-2xl">
-            <div className="el-eyebrow mb-3">What we offer</div>
-            <h2 className="text-3xl md:text-[2.625rem] font-serif font-bold text-foreground mb-3 leading-tight">
-              Our home care services
+          {/* Heading (right on desktop, first on mobile; stays in view while the cards scroll past) */}
+          <div className="lg:order-2 lg:sticky lg:top-36 lg:ml-auto lg:max-w-sm">
+            <div className="inline-flex items-center whitespace-nowrap rounded-full border border-primary/25 bg-[#EEF3FA] dark:bg-[rgba(255,255,255,0.08)]
+                            px-4 py-1.5 mb-5 text-xs font-semibold text-primary">
+              What we offer
+            </div>
+            <h2
+              className="font-light text-[#0F2A4F] dark:text-white leading-[1.12] tracking-[-0.01em] mb-5"
+              style={{ fontSize: "clamp(2rem, 3.4vw, 3rem)" }}
+            >
+              Our home care<br />
+              <span className="font-bold text-primary">services</span>
             </h2>
-            <p className="text-muted-foreground text-base font-sans">
+            <p className="text-[15px] text-[#5B6470] dark:text-[#B4BFCD] leading-relaxed max-w-sm">
               Comprehensive care solutions designed to improve your general health and well-being
             </p>
           </div>
-          <Link to="/services" className="el-btn-primary group shrink-0 self-start md:self-auto">
-            View All Services <ArrowRight className="h-4 w-4 transition-transform" />
-          </Link>
+
+          {/* White cards (left on desktop), two columns from tablet up; "View All Services" below them */}
+          <div className="lg:order-1">
+          <ul className="grid sm:grid-cols-2 gap-3 md:gap-4">
+            {services.map(service => (
+              <li key={service.label}>
+                <Link
+                  to={service.link}
+                  aria-label={`${service.title}: ${service.btnLabel}`}
+                  className="group flex h-full items-center gap-4 rounded-2xl bg-[#FFFFFF] dark:bg-[#1B1F25] border border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)]
+                             p-4 shadow-[0_16px_40px_-24px_rgba(15,42,79,0.18)]
+                             transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_20px_44px_-22px_rgba(15,42,79,0.28)]
+                             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  {service.image && (
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      className="h-20 w-20 object-cover shrink-0 rounded-xl"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <h3 className="font-bold text-base text-[#22272E] dark:text-white leading-snug transition-colors group-hover:text-primary">
+                        {service.title}
+                      </h3>
+                      <ArrowRight className="h-4 w-4 text-primary shrink-0 transition-transform group-hover:translate-x-0.5" />
+                    </div>
+                    <p className="text-[13px] text-[#5B6470] dark:text-[#B4BFCD] leading-relaxed">
+                      {service.description}
+                    </p>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 flex justify-end lg:justify-start">
+            <Link
+              to="/services"
+              className="group inline-flex items-center justify-center gap-3 min-h-12 rounded-full bg-primary pl-5 sm:pl-6 pr-2 py-2
+                         whitespace-nowrap text-[14px] sm:text-[15px] font-semibold text-white shadow-lg transition-colors hover:bg-[#173F75]
+                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            >
+              View All Services
+              <span className="grid place-items-center h-9 w-9 rounded-full bg-[#FFFFFF] text-primary">
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+          </div>
+          </div>
+
         </div>
-
-        <ul className="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-14 border-t border-border">
-          {services.map(service => (
-            <li key={service.label} className="border-b border-border">
-              <Link
-                to={service.link}
-                className="group flex gap-5 md:gap-7 py-6 md:py-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
-              >
-                <div className="relative shrink-0 w-28 h-28 sm:w-44 sm:h-32 md:w-52 md:h-36 rounded-md overflow-hidden bg-muted">
-                  <img
-                    src={service.image}
-                    alt={service.title}
-                    className="absolute inset-0 w-full h-full object-cover"
-                    loading="lazy"
-                  />
-                </div>
-
-                <div className="flex flex-col min-w-0 flex-1">
-                  <h3 className="text-foreground font-bold text-xl leading-snug mb-1.5 group-hover:text-primary transition-colors">
-                    {service.title}
-                  </h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed font-sans mb-2 flex-1">
-                    {service.description}
-                  </p>
-                  <span className="inline-flex items-center gap-1.5 text-base font-bold font-sans text-primary">
-                    {service.btnLabel}
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

@@ -1,4 +1,3 @@
-import StatsRow from "@/components/StatsRow";
 import PhotoFacts from "@/components/PhotoFacts";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -7,12 +6,21 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import AccessibilityButton from "@/components/AccessibilityButton";
 import { useAdmin } from "@/contexts/AdminContext";
 import { usePageImages } from "@/hooks/usePageImages";
-import { Link } from "react-router-dom";
 import { useEffect } from "react";
 import {
   Target, Eye, Heart, Check, Users, MapPin, Award,
-  ArrowRight, ShieldCheck, Clock, Star,
+  ShieldCheck, Clock, Star,
 } from "lucide-react";
+import {
+  Badge, TwoTone, SectionHead, PillLink, SoftPill, Crumbs, CtaPanel,
+  CARD, ICON_CIRCLE, LINE, TEXT_INK, TEXT_MUTED, HERO_BG, PHOTO_SHADOW,
+} from "@/components/site/ui";
+
+/**
+ * About Us, in the homepage design language (shared pieces from components/site/ui):
+ * badge + two-tone headings, framed photos, white cards with thin borders, mist-blue CTA panel.
+ * No grey bands, no hover motion. Wording unchanged.
+ */
 
 const stats = [
   { value: "500+", label: "Families served",     icon: Users       },
@@ -30,7 +38,8 @@ const values = [
 ];
 
 const About = () => {
-  const { teamMembers, siteImages, requestTeamMembers } = useAdmin();
+  const { teamMembers, siteImages, requestTeamMembers, contactInfo } = useAdmin();
+  const tel = contactInfo.phone.replace(/[^\d+]/g, "");
   usePageImages("/about", ["aboutPageHero"]);
   useEffect(() => { requestTeamMembers(); }, [requestTeamMembers]);
 
@@ -40,50 +49,38 @@ const About = () => {
       <main className="theme-el overflow-x-hidden">
 
         {/* ══════════════════════════════════════
-            HERO
+            HERO — breadcrumb, badge, two-tone title, pill buttons; framed photo on the right
         ══════════════════════════════════════ */}
-        <section className="pt-32 lg:pt-40 pb-12 md:pb-14">
+        <section className={`pt-32 md:pt-40 pb-10 md:pb-14 ${HERO_BG}`}>
           <div className="container mx-auto px-6 md:px-10">
-            <div className="grid lg:grid-cols-[1.1fr_0.9fr] 2xl:grid-cols-[minmax(0,680px)_minmax(0,1fr)] gap-12 xl:gap-16 items-center">
+            <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 xl:gap-16 items-center">
 
               {/* LEFT: Text */}
               <div>
-                <p className="text-sm text-muted-foreground mb-8 flex items-center gap-2">
-                  <Link to="/" className="transition-colors">Home</Link>
-                  <span className="text-foreground/30">/</span>
-                  <span className="text-foreground font-semibold">About Us</span>
-                </p>
+                <Crumbs items={[{ label: "Home", to: "/" }, { label: "About Us" }]} />
 
-                <div className="el-eyebrow mb-3">Who we are</div>
+                <Badge>Who we are</Badge>
 
-                <h1 className="font-bold text-foreground leading-[1.07] mb-6"
-                  style={{ fontSize: "clamp(2.4rem, 5vw, 3.5rem)" }}>
-                  Caring for NJ families{" "}<br />
-                  since 2014
-                </h1>
+                <TwoTone as="h1" size="hero" breakLine light="Caring for NJ families" bold="since 2014" className="mb-5" />
 
-                <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-8 max-w-[520px]">
+                <p className={`${TEXT_MUTED} text-base md:text-[17px] leading-relaxed mb-8 max-w-[520px]`}>
                   MintexCare is a trusted home healthcare agency based in Edison, New Jersey,
                   dedicated to providing compassionate, high-quality care to individuals
                   in the comfort of their own homes.
                 </p>
 
-                <div className="flex flex-wrap gap-3 mb-10">
-                  <Link to="/contact" className="el-btn-primary group">
-                    Get in Touch <ArrowRight className="h-4 w-4 transition-transform" />
-                  </Link>
-                  <Link to="/services" className="el-btn-soft">
-                    Our Services
-                  </Link>
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-8">
+                  <PillLink to="/contact">Get in Touch</PillLink>
+                  <SoftPill to="/services">Our Services</SoftPill>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                   {[
                     { icon: ShieldCheck, label: "NJ State Licensed" },
                     { icon: Award,       label: "Bonded & Insured"  },
-                    { icon: MapPin,      label: "Serving 12 NJ Counties" },
+                    { icon: MapPin,      label: "Serving All 21 NJ Counties" },
                   ].map(({ icon: Icon, label }) => (
-                    <div key={label} className="flex items-center gap-2 text-sm font-semibold text-foreground/80">
+                    <div key={label} className={`flex items-center gap-2 text-sm font-semibold ${TEXT_INK} opacity-85`}>
                       <Icon className="w-4 h-4 text-primary" />
                       <span>{label}</span>
                     </div>
@@ -91,10 +88,11 @@ const About = () => {
                 </div>
               </div>
 
-              {/* RIGHT: Image with the promise line under it */}
+              {/* RIGHT: original size (fills the column, 560px tall) in the homepage About photo frame
+                  (white rim, rounded corners, soft shadow) + the promise line */}
               <div className="relative">
-                <div>
-                  <div className="relative rounded-lg overflow-hidden aspect-[4/5] max-h-[560px] lg:aspect-auto lg:h-[560px]">
+                <div className={`rounded-[32px] p-2 ${CARD} ${PHOTO_SHADOW}`}>
+                  <div className="relative rounded-[26px] overflow-hidden aspect-[4/5] max-h-[560px] lg:aspect-auto lg:h-[544px]">
                     <img
                       src={siteImages.aboutPageHero}
                       alt="MintexCare caregiver with patient"
@@ -103,10 +101,9 @@ const About = () => {
                     />
                   </div>
                 </div>
-
                 <div className="mt-6">
-                  <p className="text-sm font-semibold text-muted-foreground mb-1">Our promise</p>
-                  <p className="text-lg font-bold text-foreground leading-snug">Dignified, personalized care in the comfort of home.</p>
+                  <p className={`text-sm font-semibold ${TEXT_MUTED} mb-1`}>Our promise</p>
+                  <p className={`text-lg font-bold ${TEXT_INK} leading-snug`}>Dignified, personalized care in the comfort of home.</p>
                 </div>
               </div>
 
@@ -115,44 +112,53 @@ const About = () => {
         </section>
 
         {/* ══════════════════════════════════════
-            STATS
+            STATS — four numbers in one white panel
         ══════════════════════════════════════ */}
-        <section className="pb-12 md:pb-14">
+        <section className="pb-12 md:pb-16">
           <div className="container mx-auto px-6 md:px-10">
-            <StatsRow stats={stats} />
+            <ul className={`grid grid-cols-2 lg:grid-cols-4 rounded-3xl ${CARD} overflow-hidden`}>
+              {stats.map(({ value, label }, i) => (
+                <li key={label}
+                  className={[
+                    "px-5 py-6 md:px-7 md:py-7",
+                    i % 2 === 1 ? `border-l ${LINE}` : "",
+                    i >= 2 ? `border-t lg:border-t-0 ${LINE}` : "",
+                    i === 2 ? "lg:border-l" : "",
+                  ].join(" ")}>
+                  <span className="block text-2xl md:text-[28px] font-bold text-primary leading-none">{value}</span>
+                  <span className={`block text-sm ${TEXT_MUTED} leading-snug mt-2`}>{label}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
         {/* ══════════════════════════════════════
-            OUR STORY
+            OUR STORY — framed photo left, text right
         ══════════════════════════════════════ */}
-        <section className="py-14 md:py-20 bg-surface">
+        <section className="py-12 md:py-16">
           <div className="container mx-auto px-6 md:px-10">
-            <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
 
-              {/* Image */}
+              {/* Original size (fills the column) in the homepage About photo frame */}
               <div className="relative">
-                <div className="relative rounded-lg overflow-hidden">
-                  <img
-                    src={siteImages.aboutPageStory}
-                    alt="MintexCare team providing home care"
-                    className="w-full h-[420px] md:h-[520px] object-cover"
-                    loading="lazy"
-                  />
+                <div className={`rounded-[32px] p-2 ${CARD} ${PHOTO_SHADOW}`}>
+                  <div className="relative rounded-[26px] overflow-hidden">
+                    <img
+                      src={siteImages.aboutPageStory}
+                      alt="MintexCare team providing home care"
+                      className="w-full h-[404px] md:h-[504px] object-cover"
+                      loading="lazy"
+                    />
+                  </div>
                 </div>
-
                 <PhotoFacts plain facts={[{ icon: ShieldCheck, title: "NJ State Licensed", text: "Bonded & insured" }]} />
               </div>
 
-              {/* Text */}
               <div>
-                {/* Label hidden per audit: <div className="el-eyebrow mb-3">Our story</div> */}
+                <SectionHead badge="Our story" light="Who" bold="we are" className="mb-6" />
 
-                <h2 className="text-3xl md:text-4xl font-bold text-foreground leading-tight mb-7">
-                  Who we are
-                </h2>
-
-                <div className="space-y-4 text-muted-foreground leading-relaxed text-sm md:text-base mb-8">
+                <div className={`space-y-4 ${TEXT_MUTED} leading-relaxed text-[15px] md:text-base mb-8`}>
                   <p>
                     MintexCare was founded with a simple yet powerful vision: to provide compassionate,
                     high-quality home care services that allow individuals to age with dignity in
@@ -169,10 +175,9 @@ const About = () => {
                   </p>
                 </div>
 
-                {/* Plain line with a rule above (was a white pill) */}
-                <div className="flex items-center gap-3 pt-5 border-t border-border">
+                <div className={`flex items-center gap-3 pt-5 border-t ${LINE}`}>
                   <Heart className="h-5 w-5 text-primary" aria-hidden="true" />
-                  <span className="text-base font-bold text-foreground">
+                  <span className={`text-base font-bold ${TEXT_INK}`}>
                     Trusted by NJ Families Since 2014
                   </span>
                 </div>
@@ -183,50 +188,44 @@ const About = () => {
         </section>
 
         {/* ══════════════════════════════════════
-            MISSION · VISION · VALUES
+            MISSION · VISION · VALUES — three white cards
         ══════════════════════════════════════ */}
-        <section className="py-14 md:py-20">
+        <section className="py-12 md:py-16">
           <div className="container mx-auto px-6 md:px-10">
+            <SectionHead
+              light="Mission, vision"
+              bold="& values"
+              intro="The principles that guide every interaction and decision at MintexCare."
+            />
 
-            <div className="grid lg:grid-cols-2 gap-3 lg:gap-14 items-end mb-8 md:mb-10">
-              {/* Label hidden per audit: <div className="el-eyebrow mb-3">What drives us</div> */}
-              <h2 className="text-3xl md:text-[2.625rem] font-bold text-foreground leading-tight">
-                Mission, vision & values
-              </h2>
-              <p className="text-muted-foreground text-lg leading-relaxed lg:pb-1">
-                The principles that guide every interaction and decision at MintexCare.
-              </p>
-            </div>
-
-            {/* Mission | Vision | Values as open columns between hairlines (were 3 cards); icons kept, plain blue. */}
-            <div className="grid md:grid-cols-3 border-y border-border">
-              <div className="flex flex-col py-8 md:pr-8">
-                <Target className="h-8 w-8 text-primary mb-5" strokeWidth={1.75} aria-hidden="true" />
-                <h3 className="font-bold text-foreground text-xl leading-snug mb-3">Mission</h3>
-                <p className="text-muted-foreground leading-relaxed">
+            <div className="grid md:grid-cols-3 gap-4 md:gap-5">
+              <div className={`rounded-2xl ${CARD} p-6 md:p-7`}>
+                <span className={`${ICON_CIRCLE} h-11 w-11 mb-5`}><Target className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" /></span>
+                <h3 className={`font-bold ${TEXT_INK} text-xl leading-snug mb-3`}>Mission</h3>
+                <p className={`${TEXT_MUTED} leading-relaxed`}>
                   To deliver exceptional, client-centered home care services that promote independence,
                   dignity, and peace of mind for our clients and their families.
                 </p>
               </div>
 
-              <div className="flex flex-col py-8 md:px-8 border-t md:border-t-0 md:border-l border-border">
-                <Eye className="h-8 w-8 text-primary mb-5" strokeWidth={1.75} aria-hidden="true" />
-                <h3 className="font-bold text-foreground text-xl leading-snug mb-3">Vision</h3>
-                <p className="text-muted-foreground leading-relaxed">
+              <div className={`rounded-2xl ${CARD} p-6 md:p-7`}>
+                <span className={`${ICON_CIRCLE} h-11 w-11 mb-5`}><Eye className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" /></span>
+                <h3 className={`font-bold ${TEXT_INK} text-xl leading-snug mb-3`}>Vision</h3>
+                <p className={`${TEXT_MUTED} leading-relaxed`}>
                   To be the most trusted home care provider in New Jersey, known for compassion,
                   reliability, and excellence in care — transforming lives one family at a time.
                 </p>
               </div>
 
-              <div className="flex flex-col py-8 md:pl-8 border-t md:border-t-0 md:border-l border-border">
-                <Heart className="h-8 w-8 text-primary mb-5" strokeWidth={1.75} aria-hidden="true" />
-                <h3 className="font-bold text-foreground text-xl leading-snug mb-4">Values</h3>
+              <div className={`rounded-2xl ${CARD} p-6 md:p-7`}>
+                <span className={`${ICON_CIRCLE} h-11 w-11 mb-5`}><Heart className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" /></span>
+                <h3 className={`font-bold ${TEXT_INK} text-xl leading-snug mb-4`}>Values</h3>
                 <ul className="space-y-3">
                   {values.map(({ label, desc }) => (
                     <li key={label} className="flex items-start gap-3">
-                      <Check className="h-5 w-5 text-primary shrink-0 mt-0.5" strokeWidth={2.5} />
-                      <p className="text-muted-foreground leading-snug">
-                        <span className="font-bold text-foreground">{label}</span> — {desc}
+                      <Check className="h-4 w-4 text-primary shrink-0 mt-1" strokeWidth={2.5} />
+                      <p className={`${TEXT_MUTED} leading-snug`}>
+                        <span className={`font-bold ${TEXT_INK}`}>{label}</span> — {desc}
                       </p>
                     </li>
                   ))}
@@ -237,92 +236,85 @@ const About = () => {
         </section>
 
         {/* ══════════════════════════════════════
-            MEET OUR TEAM
+            MEET OUR TEAM — like the homepage Nursing section: heading on the left (stays in view),
+            team cards filling the right, so the full width is used with no empty sides
         ══════════════════════════════════════ */}
         {teamMembers.length > 0 && (
-          <section className="py-14 md:py-20 bg-surface">
+          <section className="py-12 md:py-16">
             <div className="container mx-auto px-6 md:px-10">
 
-              {/* Original layout restored (owner's request): centred heading, white cards. Only change: cards a bit smaller. */}
-              <div className="text-center mb-10">
-                <div className="el-eyebrow mb-3">The people</div>
-                <h2 className="text-3xl md:text-[2.625rem] font-bold text-foreground leading-tight mb-3">
-                  Meet our team
-                </h2>
-                <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
-                  Dedicated professionals who bring expertise and heart to every interaction.
-                </p>
+              <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2.6fr)] gap-10 lg:gap-14 items-start">
+              <div className="lg:sticky lg:top-36">
+                <SectionHead
+                  badge="The people"
+                  light="Meet our"
+                  bold="team"
+                  intro="Dedicated professionals who bring expertise and heart to every interaction."
+                  className="mb-0"
+                />
               </div>
 
-              {/* items-start: opening one long bio grows only that card, not the whole row */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-start gap-6 max-w-4xl mx-auto">
+              {/* Photo in the homepage frame (white rim, rounded corners); name, role, short bio under it.
+                  items-start: opening one long bio grows only that card, not the whole row. */}
+              <div className="grid sm:grid-cols-2 xl:grid-cols-3 items-start gap-5 md:gap-6">
                 {teamMembers.map(m => (
-                  <div key={m.id} className="w-full max-w-[300px] sm:max-w-none mx-auto">
-                    <div className="flex flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-sm">
-                      <div className="relative aspect-[4/5] w-full bg-muted">
-                        {m.photoUrl ? (
-                          <img
-                            src={m.photoUrl}
-                            alt={m.role ? `${m.name}, ${m.role} at MintexCare` : m.name}
-                            className="absolute inset-0 w-full h-full object-cover object-top"
-                            loading="lazy"
-                          />
-                        ) : (
-                          <span className="flex h-full w-full items-center justify-center text-3xl font-semibold text-muted-foreground">
-                            {m.name.split(/\s+/).map(p => p[0]).slice(0, 2).join("").toUpperCase()}
-                          </span>
-                        )}
-                      </div>
-                      <div className="flex flex-1 flex-col p-5">
-                        <h3 className="text-lg font-bold text-foreground leading-snug">{m.name}</h3>
-                        <p className="text-sm font-semibold text-primary">{m.role}</p>
-                        {m.bio && (
-                          <details className="group mt-3">
-                            <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                              <span className="line-clamp-4 text-[15px] leading-relaxed text-muted-foreground group-open:line-clamp-none">
-                                {m.bio}
-                              </span>
-                              <span className="mt-1.5 block text-[13.5px] font-semibold text-primary group-open:hidden">Read more</span>
-                              <span className="mt-1.5 hidden text-[13.5px] font-semibold text-primary group-open:block">Read less</span>
-                            </summary>
-                          </details>
-                        )}
-                      </div>
+                  <div key={m.id} className={`w-full rounded-[28px] p-2 ${CARD}`}>
+                    <div className="relative aspect-[4/4.4] w-full overflow-hidden rounded-[22px] bg-[#EEF3FA] dark:bg-[#232A33]">
+                      {m.photoUrl ? (
+                        <img
+                          src={m.photoUrl}
+                          alt={m.role ? `${m.name}, ${m.role} at MintexCare` : m.name}
+                          className="absolute inset-0 w-full h-full object-cover object-top"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <span className="flex h-full w-full items-center justify-center text-4xl font-bold text-primary/50">
+                          {m.name.split(/\s+/).map(p => p[0]).slice(0, 2).join("").toUpperCase()}
+                        </span>
+                      )}
+                    </div>
+                    <div className="px-4 pt-5 pb-4 text-center">
+                      <h3 className={`text-lg font-bold ${TEXT_INK} leading-snug`}>{m.name}</h3>
+                      {m.role && (
+                        <p className="inline-block mt-2 rounded-full bg-[#EEF3FA] dark:bg-[rgba(255,255,255,0.08)] px-3 py-1 text-xs font-semibold text-primary">
+                          {m.role}
+                        </p>
+                      )}
+                      {m.bio && (
+                        <details className="group mt-4 text-left">
+                          <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                            <span className={`line-clamp-3 text-[14.5px] leading-relaxed ${TEXT_MUTED} group-open:line-clamp-none`}>
+                              {m.bio}
+                            </span>
+                            <span className="mt-2 block text-[13.5px] font-semibold text-primary group-open:hidden">Read more</span>
+                            <span className="mt-2 hidden text-[13.5px] font-semibold text-primary group-open:block">Read less</span>
+                          </summary>
+                        </details>
+                      )}
                     </div>
                   </div>
                 ))}
+              </div>
               </div>
             </div>
           </section>
         )}
 
         {/* ══════════════════════════════════════
-            CTA BANNER
+            CTA — mist-blue panel (shared)
         ══════════════════════════════════════ */}
-        {/* Full-width mist-blue band (was a rounded box) */}
-        <section className="py-12 md:py-16 bg-accent">
+        <section className="pt-4 pb-16 md:pb-24">
           <div className="container mx-auto px-6 md:px-10">
-            <div>
-              <div>
-                <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-                  <div>
-                    <div className="el-eyebrow mb-3">
-                      <Award className="w-3.5 h-3.5 text-primary" />
-                      Licensed & insured
-                    </div>
-                    <h2 className="text-2xl md:text-3xl font-bold text-accent-foreground leading-snug mb-3">
-                      Talk to our care team
-                    </h2>
-                    <p className="text-accent-foreground/75 text-base max-w-xl leading-relaxed">
-                      Our care coordinators are ready to build a personalized plan for your loved one — at no obligation.
-                    </p>
-                  </div>
-                  <Link to="/contact" className="el-btn-primary group shrink-0 whitespace-nowrap">
-                    Get in Touch <ArrowRight className="h-4 w-4 transition-transform" />
-                  </Link>
-                </div>
-              </div>
-            </div>
+            <CtaPanel
+              light="Talk to our"
+              bold="care team"
+              text="Our care coordinators are ready to build a personalized plan for your loved one — at no obligation."
+              ctaTo="/contact"
+              ctaLabel="Get in Touch"
+              tel={tel}
+              phone={contactInfo.phone}
+              note="Licensed & insured"
+            />
           </div>
         </section>
 

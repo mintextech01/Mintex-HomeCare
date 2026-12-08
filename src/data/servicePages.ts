@@ -231,7 +231,7 @@ export const SERVICE_PAGES: Record<string, ServicePageContent> = {
       { q: "How long does post-surgery care last?", a: "As long as it's needed, often a few days to several weeks. We adjust hours as your loved one gets stronger." },
       { q: "Do you coordinate with the hospital or doctor?", a: "We follow the discharge instructions and can coordinate with the care team. Bring the discharge papers to your consultation so we can build the plan around them." },
     ],
-    related: ["skilled-nursing", "therapy-support", "wound-care-iv-therapy"],
+    related: ["skilled-nursing", "therapy-support", "wound-care"],
   },
 
   "skilled-nursing": {
@@ -267,7 +267,7 @@ export const SERVICE_PAGES: Record<string, ServicePageContent> = {
       { q: "Can a nurse stay for a full shift?", a: "Yes. Depending on needs, we can provide short skilled visits or longer private-duty nursing shifts." },
       { q: "How do I pay for skilled nursing?", a: "Payment options depend on the type of care and your coverage. Talk to us about your situation and we'll explain what applies." },
     ],
-    related: ["wound-care-iv-therapy", "medication-management", "post-surgery-care"],
+    related: ["wound-care", "iv-therapy", "medication-management"],
   },
 
   "therapy-support": {
@@ -302,47 +302,11 @@ export const SERVICE_PAGES: Record<string, ServicePageContent> = {
       { q: "Can therapy support be combined with other care?", a: "Yes. It is often combined with personal care, post-surgery care or skilled nursing in one care plan." },
       { q: "How do we know it's working?", a: "We track progress such as walking distance, independence with daily tasks and confidence, and share updates with you and the care team." },
     ],
-    related: ["post-surgery-care", "skilled-nursing", "personal-care"],
+    related: ["physical-therapy", "occupational-therapy", "speech-therapy"],
   },
 
-  "wound-care-iv-therapy": {
-    heading: ["Wound care", "& IV therapy at home"],
-    intro:
-      "Healing wounds and IV treatments no longer have to mean long stays in a hospital or clinic. Our licensed nurses provide wound care and IV infusion at home, following your physician's orders and watching closely for any signs of complications.",
-    imageKey: "svcWoundCareIv",
-    highlights: [
-      { title: "Licensed nurses", text: "Every treatment by an RN or LPN." },
-      { title: "Doctor's orders", text: "Care follows your physician's treatment plan." },
-      { title: "Fewer trips", text: "Treatment at home instead of the clinic." },
-    ],
-    included: [
-      "Surgical wound care and dressing changes",
-      "Pressure injury (bedsore) care and prevention",
-      "Diabetic and other chronic wound care",
-      "Monitoring for signs of infection",
-      "IV antibiotics and IV hydration, as ordered",
-      "IV line and PICC line care and flushing",
-      "Injections, as ordered",
-      "Teaching patients and families how to protect healing wounds",
-    ],
-    rightFor: [
-      "A surgical wound that needs regular dressing changes",
-      "Pressure sores or slow-healing diabetic wounds",
-      "IV antibiotics or hydration prescribed after discharge",
-      "Frequent trips to a clinic that are hard to manage",
-      "Someone with limited mobility who is at risk of skin breakdown",
-    ],
-    faqs: [
-      { q: "Do I need a doctor's order for wound care or IV therapy?", a: "Yes. Wound treatments and IV therapy are provided under a physician's order. We can help coordinate with your doctor or the discharge team." },
-      { q: "Who provides the care?", a: "Wound care and IV therapy are provided by our licensed nurses (RNs and LPNs), not by aides." },
-      { q: "What happens if there's a problem with the wound or IV line?", a: "Nurses watch for warning signs such as redness, swelling, fever or line problems, and contact your physician when needed. In an emergency, call 911." },
-      { q: "Can caregivers help between nurse visits?", a: "Yes. Caregivers can help with personal care and mobility and report any concerns to the nurse, while the nurse handles all wound and IV treatment." },
-    ],
-    related: ["skilled-nursing", "post-surgery-care", "medication-management"],
-  },
-
-  // ── Sub-pages opened from the homepage "Specialized Care" cards ──────────────
-  // Same conservative wording as therapy-support / wound-care-iv-therapy above.
+  // ── Nursing Care at Home: the six services on the homepage "Nursing care at home" cards ──
+  // Same conservative wording as therapy-support above.
 
   "physical-therapy": {
     heading: ["Physical therapy", "support at home"],
@@ -474,7 +438,7 @@ export const SERVICE_PAGES: Record<string, ServicePageContent> = {
       { q: "What happens if there's a problem with the IV line?", a: "Nurses watch for warning signs such as redness, swelling, fever or line problems, and contact your physician when needed. In an emergency, call 911." },
       { q: "Can caregivers help between nurse visits?", a: "Yes. Caregivers can help with personal care and mobility and report any concerns to the nurse, while the nurse handles all IV treatment." },
     ],
-    related: ["wound-care-iv-therapy", "skilled-nursing", "post-surgery-care"],
+    related: ["wound-care", "skilled-nursing", "post-surgery-care"],
   },
 
   "wound-care": {
@@ -507,7 +471,7 @@ export const SERVICE_PAGES: Record<string, ServicePageContent> = {
       { q: "What happens if the wound gets worse?", a: "Nurses watch for warning signs such as redness, swelling, drainage or fever, and contact your physician when needed. In an emergency, call 911." },
       { q: "Can caregivers help between nurse visits?", a: "Yes. Caregivers can help with personal care, repositioning and mobility and report any concerns to the nurse, while the nurse handles all wound treatment." },
     ],
-    related: ["wound-care-iv-therapy", "skilled-nursing", "post-surgery-care"],
+    related: ["iv-therapy", "skilled-nursing", "post-surgery-care"],
   },
 
   "dementia-care": {

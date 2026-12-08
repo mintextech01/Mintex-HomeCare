@@ -7,7 +7,7 @@ import { motion } from "@/lib/motion";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useAdmin } from "@/contexts/AdminContext";
-import { SERVICE_INDEX, SERVICE_GROUP_LABEL, type ServiceGroup } from "@/data/serviceIndex";
+import { SERVICE_INDEX, SERVICE_GROUP_LABEL, SERVICE_GROUPS } from "@/data/serviceIndex";
 import { COUNTIES, AREA_REGION_LABEL, type AreaRegion } from "@/data/areas";
 
 // Main navigation from the sitemap.
@@ -54,8 +54,8 @@ const isActive = (pathname: string, href: string) =>
 /* ── Mega-menu panels (always in the HTML so the links are crawlable; hidden when closed) ── */
 
 const ServicesPanel = ({ tel, phone }: { tel: string; phone: string }) => (
-  <div className="grid grid-cols-[1fr_1fr_280px] gap-8">
-    {(["in-home", "clinical"] as ServiceGroup[]).map(group => (
+  <div className="grid grid-cols-[1fr_1fr_1fr_260px] gap-6">
+    {SERVICE_GROUPS.map(group => (
       <div key={group}>
         <p className="text-sm font-bold text-primary mb-3 px-3">{SERVICE_GROUP_LABEL[group]}</p>
         <ul className="space-y-0.5">
@@ -85,7 +85,7 @@ const ServicesPanel = ({ tel, phone }: { tel: string; phone: string }) => (
         </a>
       </div>
     </div>
-    <div className="col-span-3 flex items-center justify-between border-t border-border pt-4 -mb-1 text-sm">
+    <div className="col-span-4 flex items-center justify-between border-t border-border pt-4 -mb-1 text-sm">
       <Link to="/services" className="group inline-flex items-center gap-2 font-semibold text-primary transition-all">
         View all care services <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
       </Link>
@@ -113,7 +113,7 @@ const AreasPanel = () => (
       </div>
     ))}
     <div className={PROMO_CARD}>
-      <p className={PROMO_KICKER}>12 NJ counties</p>
+      <p className={PROMO_KICKER}>All 21 NJ counties</p>
       <p className="relative text-lg font-bold leading-snug mb-4">Is my town covered?</p>
       <Link to="/areas-we-serve" className={`${PROMO_BTN} mt-auto`}>
         <Search className="h-4 w-4" /> Find your town
@@ -276,7 +276,7 @@ const Header = () => {
         >
           <div className="container mx-auto px-4 h-9 flex items-center justify-between text-xs font-medium text-foreground/75">
             <Link to="/areas-we-serve" className="flex items-center gap-1.5 transition-colors hover:text-primary">
-              <MapPin className="h-3.5 w-3.5 text-primary" /> Serving 12 NJ counties
+              <MapPin className="h-3.5 w-3.5 text-primary" /> Serving all 21 NJ counties
             </Link>
             <div className="flex items-center gap-5">
               <span className="flex items-center gap-1.5">
@@ -471,7 +471,7 @@ const Header = () => {
               return (
                 <DrawerSection key={item.label} label={item.label} isDark={isDark}
                   open={drawerSection === "services"} onToggle={() => setDrawerSection(s => (s === "services" ? null : "services"))}>
-                  {(["in-home", "clinical"] as ServiceGroup[]).map(group => (
+                  {SERVICE_GROUPS.map(group => (
                     <div key={group} className="mb-2">
                       <p className="text-sm font-bold text-primary px-3 py-1.5">{SERVICE_GROUP_LABEL[group]}</p>
                       {SERVICE_INDEX.filter(s => s.group === group).map(s => (

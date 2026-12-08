@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation, Navigate } from "react-router-dom";
 import { AnimatePresence } from "@/lib/motion";
 import { lazy, Suspense, useEffect, type ComponentType } from "react";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -104,6 +104,8 @@ const AnimatedRoutes = () => {
           {SERVICE_PATHS.map(p => (
             <Route key={p} path={p} element={<PageTransition><ServiceDetail /></PageTransition>} />
           ))}
+          {/* Old combined page, now split into Wound Care and IV Therapy */}
+          <Route path="/services/wound-care-iv-therapy" element={<Navigate to="/services/wound-care" replace />} />
           {STAFFING_PATHS.map(p => (
             <Route key={p} path={p} element={<PageTransition><FacilityStaffing /></PageTransition>} />
           ))}

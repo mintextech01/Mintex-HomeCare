@@ -21,8 +21,8 @@ import { trackLead } from "@/lib/leads";
 const MAX_RESUME_BYTES = 700 * 1024;
 export const GENERAL_APPLICATION = "General application (any open role)";
 
-const labelCls = "block text-sm font-semibold text-foreground/70 font-sans mb-1.5";
-const inputCls = "font-sans h-12 rounded-xl border-border bg-background";
+const labelCls = "block text-sm font-semibold text-[#22272E]/75 dark:text-white/75 font-sans mb-1.5";
+const inputCls = "font-sans h-12 rounded-xl border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)] bg-[#F6F9FD] dark:bg-[rgba(255,255,255,0.04)]";
 
 export const ApplicationForm = ({ initialPosition = "", idPrefix = "app" }: { initialPosition?: string; idPrefix?: string }) => {
   const { toast } = useToast();
@@ -138,7 +138,7 @@ export const ApplicationForm = ({ initialPosition = "", idPrefix = "app" }: { in
         <div>
           <label htmlFor={id("position")} className={labelCls}>Position <span className="text-primary">*</span></label>
           <Select value={form.position} onValueChange={v => setForm({ ...form, position: v })}>
-            <SelectTrigger id={id("position")} className="font-sans h-12 rounded-xl border-border bg-background">
+            <SelectTrigger id={id("position")} className={inputCls}>
               <SelectValue placeholder="Select a position" />
             </SelectTrigger>
             <SelectContent>
@@ -153,9 +153,9 @@ export const ApplicationForm = ({ initialPosition = "", idPrefix = "app" }: { in
           Resume <span className="normal-case tracking-normal font-normal text-muted-foreground">(optional, speeds up your application)</span>
         </label>
         <label htmlFor={id("resume")}
-          className="flex items-center gap-3 rounded-xl border border-dashed border-foreground/25 bg-background px-4 py-3.5 cursor-pointer transition-colors hover:border-primary hover:bg-accent/40">
-          <span className="w-9 h-9 rounded-lg bg-accent flex items-center justify-center shrink-0">
-            <Paperclip className="h-4 w-4 text-accent-foreground" />
+          className="flex items-center gap-3 rounded-xl border border-dashed border-[#C9D3E0] dark:border-[rgba(255,255,255,0.16)] bg-[#F6F9FD] dark:bg-[rgba(255,255,255,0.04)] px-4 py-3.5 cursor-pointer transition-colors hover:border-primary">
+          <span className="w-9 h-9 rounded-full bg-[#EEF3FA] dark:bg-[rgba(255,255,255,0.08)] flex items-center justify-center shrink-0">
+            <Paperclip className="h-4 w-4 text-primary" />
           </span>
           <span className="text-sm min-w-0">
             <span className="block font-semibold text-foreground truncate">{resumeFileName || "Choose a file"}</span>
@@ -172,13 +172,15 @@ export const ApplicationForm = ({ initialPosition = "", idPrefix = "app" }: { in
         </label>
         <Textarea id={id("cover")} rows={5} maxLength={5000} placeholder="Tell us about your experience and why you'd be a great fit for MintexCare..."
           value={form.coverLetter} onChange={e => setForm({ ...form, coverLetter: e.target.value })}
-          className="font-sans rounded-xl border-border bg-background resize-none" />
+          className="font-sans rounded-xl border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)] bg-[#F6F9FD] dark:bg-[rgba(255,255,255,0.04)] resize-none" />
       </div>
 
       <div className="pt-1">
         <button type="submit" disabled={submitting}
-          className="el-btn-primary w-full h-14 text-base disabled:opacity-70 disabled:cursor-not-allowed">
-          {submitting ? <><Loader2 className="h-4 w-4 animate-spin" /> Submitting…</> : <>Submit Application <ArrowRight className="h-4 w-4" /></>}
+          className="group inline-flex w-full items-center justify-center gap-3 min-h-14 rounded-full bg-primary pl-6 pr-2 py-2 text-base font-semibold text-white shadow-lg transition-colors hover:bg-[#173F75] disabled:opacity-70 disabled:cursor-not-allowed">
+          {submitting
+            ? <><Loader2 className="h-4 w-4 animate-spin" /> Submitting…</>
+            : <>Submit Application <span className="grid place-items-center h-10 w-10 rounded-full bg-[#FFFFFF] text-primary shrink-0"><ArrowRight className="h-4 w-4" /></span></>}
         </button>
         <p className="text-center text-xs text-muted-foreground font-sans mt-3">
           We respond to all applications within 3–5 business days. See our{" "}

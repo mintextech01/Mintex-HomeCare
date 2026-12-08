@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Check } from "lucide-react";
 import { useAdmin } from "@/contexts/AdminContext";
+import { SectionHead, PillLink, CARD, PHOTO_SHADOW, LINE, TEXT_INK, TEXT_MUTED } from "@/components/site/ui";
 
 const benefits = ["Competitive Compensation", "Flexible Scheduling", "Ongoing Training & Support", "Growth Opportunities"];
 
@@ -13,38 +14,37 @@ const benefits = ["Competitive Compensation", "Flexible Scheduling", "Ongoing Tr
 const CareersSection = () => {
   const { siteImages } = useAdmin();
   return (
-  <section className="py-14 md:py-20">
+  <section className="py-12 md:py-16">
     <div className="container mx-auto px-6 md:px-10">
       <div className="grid md:grid-cols-[7fr_5fr] gap-10 lg:gap-16 items-center">
 
         {/* ── Text ── */}
         <div className="order-2 md:order-1">
-          {/* Label hidden per audit: <div className="el-eyebrow mb-3">Join us</div> */}
-          <h2 className="text-3xl md:text-[2.625rem] font-serif font-bold text-foreground mb-4 leading-tight">Join the MintexCare team</h2>
-          <p className="text-base text-muted-foreground leading-relaxed mb-7 font-sans max-w-[600px]">
+          <SectionHead badge="Join us" light="Join the" bold="MintexCare team" className="mb-4" />
+          <p className={`text-base ${TEXT_MUTED} leading-relaxed mb-7 max-w-[600px]`}>
             Are you a compassionate, dedicated caregiver looking for a rewarding career? MintexCare is always looking for qualified home health aides, certified nursing assistants, and licensed practical nurses to join our growing team.
           </p>
-          <ul className="grid sm:grid-cols-2 gap-x-8 border-t border-border mb-8 max-w-[600px]">
-            {benefits.map((b) => (
-              <li key={b} className="flex items-center gap-3 py-3.5 border-b border-border text-base font-semibold text-foreground font-sans">
+          <ul className={`grid sm:grid-cols-2 gap-x-8 rounded-3xl ${CARD} px-5 py-1 mb-8 max-w-[600px]`}>
+            {benefits.map((b, i) => (
+              <li key={b} className={`flex items-center gap-3 py-3.5 text-[15px] font-semibold ${TEXT_INK} ${i < benefits.length - 2 ? `border-b ${LINE}` : `border-b sm:border-b-0 ${LINE} last:border-b-0`}`}>
                 <Check className="h-4 w-4 text-primary shrink-0" strokeWidth={2.5} aria-hidden="true" />
                 {b}
               </li>
             ))}
           </ul>
-          <Link to="/careers" className="el-btn-primary group">
-            Apply Now <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </Link>
+          <PillLink to="/careers">Apply Now</PillLink>
         </div>
 
         {/* ── Photo ── */}
         <div className="order-1 md:order-2">
-          <img
-            src={siteImages.careers}
-            alt="Healthcare team members"
-            className="rounded-md w-full object-cover h-[260px] md:h-[460px]"
-            loading="lazy"
-          />
+          <div className={`rounded-[32px] p-2 ${CARD} ${PHOTO_SHADOW}`}>
+            <img
+              src={siteImages.careers}
+              alt="Healthcare team members"
+              className="rounded-[26px] w-full object-cover h-[260px] md:h-[444px]"
+              loading="lazy"
+            />
+          </div>
         </div>
 
       </div>

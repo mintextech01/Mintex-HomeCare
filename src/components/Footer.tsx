@@ -76,7 +76,7 @@ const Footer = () => {
         <div className="mt-12 pt-8 border-t border-border">
           <div className="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
             <Link to="/areas-we-serve" className="inline-flex items-center gap-2 font-serif text-base font-semibold shrink-0 transition-colors hover:text-primary">
-              <MapPin className="h-4 w-4 text-primary" /> Serving 12 NJ Counties
+              <MapPin className="h-4 w-4 text-primary" /> Serving All 21 NJ Counties
             </Link>
             <ul className="flex flex-wrap gap-2">
               {COUNTIES.map(c => (

@@ -1,5 +1,5 @@
 /**
- * Areas We Serve: the 12 New Jersey counties (/areas-we-serve/{slug}).
+ * Areas We Serve: all 21 New Jersey counties (/areas-we-serve/{slug}).
  * Used by the routes, SEO tags, hub page, county pages, homepage coverage list and footer.
  * Town pages (/areas-we-serve/{town}-nj) are Phase 2 in the sitemap.
  */
@@ -20,7 +20,7 @@ export interface CountyArea {
 export const AREA_REGION_LABEL: Record<AreaRegion, string> = {
   central: "Central New Jersey",
   north: "North New Jersey",
-  shore: "Jersey Shore & South Jersey",
+  shore: "South Jersey & the Shore",
 };
 
 export const COUNTIES: CountyArea[] = [
@@ -49,7 +49,7 @@ export const COUNTIES: CountyArea[] = [
     region: "central",
     intro: "Just west of our Edison office, Somerset County families turn to us for personal care, companionship and nursing at home, from Franklin and Bridgewater to Hillsborough, Basking Ridge and the Watchung Hills.",
     towns: ["Franklin Township", "Bridgewater", "Hillsborough", "Somerville", "Bound Brook", "North Plainfield", "Basking Ridge", "Bernardsville", "Montgomery", "Warren", "Branchburg", "Manville", "Watchung"],
-    neighbors: ["middlesex-county", "union-county", "morris-county", "mercer-county"],
+    neighbors: ["middlesex-county", "union-county", "morris-county", "mercer-county", "hunterdon-county"],
   },
   {
     slug: "union-county",
@@ -67,7 +67,7 @@ export const COUNTIES: CountyArea[] = [
     region: "central",
     intro: "Around the state capital, Mercer County families rely on us for home care in Trenton, Hamilton, Ewing, Lawrence, Princeton and West Windsor, including help coming home after a hospital stay.",
     towns: ["Trenton", "Hamilton", "Ewing", "Lawrence", "Princeton", "West Windsor", "East Windsor", "Robbinsville", "Hopewell", "Pennington", "Hightstown"],
-    neighbors: ["middlesex-county", "somerset-county", "monmouth-county", "burlington-county"],
+    neighbors: ["middlesex-county", "somerset-county", "monmouth-county", "burlington-county", "hunterdon-county"],
   },
   {
     slug: "essex-county",
@@ -103,7 +103,7 @@ export const COUNTIES: CountyArea[] = [
     region: "north",
     intro: "From Paterson, Clifton and Passaic to Wayne and the lakes of West Milford, we help Passaic County families arrange personal care, companionship and skilled nursing at home.",
     towns: ["Paterson", "Clifton", "Passaic", "Wayne", "West Milford", "Little Falls", "Totowa", "Woodland Park", "Hawthorne", "Pompton Lakes", "Haledon", "Ringwood"],
-    neighbors: ["bergen-county", "essex-county", "morris-county"],
+    neighbors: ["bergen-county", "essex-county", "morris-county", "sussex-county"],
   },
   {
     slug: "morris-county",
@@ -112,7 +112,7 @@ export const COUNTIES: CountyArea[] = [
     region: "north",
     intro: "Morris County's suburban and rural towns can be spread out, which makes reliable help at home even more important. We serve families in Parsippany, Morristown, Randolph, Denville, Madison and surrounding communities.",
     towns: ["Parsippany-Troy Hills", "Morristown", "Randolph", "Denville", "Mount Olive", "Rockaway", "Madison", "Dover", "Morris Plains", "Florham Park", "Chatham", "Roxbury", "Montville"],
-    neighbors: ["somerset-county", "union-county", "essex-county", "passaic-county"],
+    neighbors: ["somerset-county", "union-county", "essex-county", "passaic-county", "sussex-county", "warren-county", "hunterdon-county"],
   },
   {
     slug: "ocean-county",
@@ -121,7 +121,7 @@ export const COUNTIES: CountyArea[] = [
     region: "shore",
     intro: "Ocean County has many active-adult and retirement communities. We help residents of Toms River, Brick, Lakewood, Manchester, Berkeley and the shore towns get the support they need to keep living independently.",
     towns: ["Toms River", "Lakewood", "Brick", "Jackson", "Manchester", "Berkeley", "Point Pleasant", "Barnegat", "Stafford", "Lacey", "Little Egg Harbor", "Seaside Heights"],
-    neighbors: ["monmouth-county", "burlington-county"],
+    neighbors: ["monmouth-county", "burlington-county", "atlantic-county"],
   },
   {
     slug: "burlington-county",
@@ -130,7 +130,88 @@ export const COUNTIES: CountyArea[] = [
     region: "shore",
     intro: "New Jersey's largest county by area stretches from the Delaware River towns to the Pine Barrens. We provide in-home care for families in Mount Laurel, Marlton, Moorestown, Willingboro, Medford and nearby communities.",
     towns: ["Mount Laurel", "Evesham (Marlton)", "Moorestown", "Willingboro", "Burlington", "Cinnaminson", "Medford", "Mount Holly", "Lumberton", "Delran", "Pemberton", "Bordentown"],
-    neighbors: ["mercer-county", "ocean-county", "monmouth-county"],
+    neighbors: ["mercer-county", "ocean-county", "monmouth-county", "camden-county", "atlantic-county"],
+  },
+  {
+    slug: "hunterdon-county",
+    name: "Hunterdon",
+    seat: "Flemington",
+    region: "central",
+    intro: "Hunterdon County's small towns and farmland can leave older adults far from family and services. We provide caregivers and nurses for families in Flemington, Clinton, Lambertville, Readington, Raritan Township and the surrounding countryside.",
+    towns: ["Flemington", "Raritan Township", "Readington", "Clinton", "Lambertville", "Tewksbury", "Lebanon", "High Bridge", "Hampton", "Frenchtown", "Bethlehem", "Union Township"],
+    neighbors: ["somerset-county", "mercer-county", "morris-county", "warren-county"],
+  },
+  {
+    slug: "warren-county",
+    name: "Warren",
+    seat: "Belvidere",
+    region: "north",
+    intro: "Along the Delaware River in northwest New Jersey, Warren County families rely on us for personal care, companionship and nursing at home in Phillipsburg, Hackettstown, Washington, Belvidere and nearby townships.",
+    towns: ["Phillipsburg", "Hackettstown", "Washington", "Belvidere", "Lopatcong", "Independence", "Blairstown", "Mansfield", "Greenwich", "Pohatcong", "Allamuchy", "Oxford"],
+    neighbors: ["sussex-county", "morris-county", "hunterdon-county"],
+  },
+  {
+    slug: "sussex-county",
+    name: "Sussex",
+    seat: "Newton",
+    region: "north",
+    intro: "In Sussex County's lake communities and rural towns, help at home can make the difference between staying put and moving away. We support families in Newton, Vernon, Sparta, Hopatcong and across the county.",
+    towns: ["Newton", "Vernon", "Sparta", "Hopatcong", "Byram", "Andover", "Franklin", "Hardyston", "Wantage", "Hamburg", "Stanhope", "Lafayette"],
+    neighbors: ["passaic-county", "morris-county", "warren-county"],
+  },
+  {
+    slug: "camden-county",
+    name: "Camden",
+    seat: "Camden",
+    region: "shore",
+    intro: "Just across the river from Philadelphia, Camden County families turn to us for in-home care in Cherry Hill, Camden, Voorhees, Haddonfield, Gloucester Township and nearby towns, including help after a hospital stay.",
+    towns: ["Cherry Hill", "Camden", "Gloucester Township", "Voorhees", "Pennsauken", "Winslow", "Haddonfield", "Collingswood", "Haddon Township", "Lindenwold", "Berlin", "Bellmawr"],
+    neighbors: ["burlington-county", "gloucester-county", "atlantic-county"],
+  },
+  {
+    slug: "gloucester-county",
+    name: "Gloucester",
+    seat: "Woodbury",
+    region: "shore",
+    intro: "From Washington Township and Deptford to Glassboro and the farm towns to the south, we help Gloucester County families arrange personal care, companionship and skilled nursing at home.",
+    towns: ["Washington Township", "Deptford", "Monroe Township", "Glassboro", "Woodbury", "West Deptford", "Mantua", "Harrison Township", "Pitman", "Logan", "Franklin Township", "Woolwich"],
+    neighbors: ["camden-county", "salem-county", "cumberland-county", "atlantic-county"],
+  },
+  {
+    slug: "atlantic-county",
+    name: "Atlantic",
+    seat: "Mays Landing",
+    region: "shore",
+    intro: "Atlantic County is home to many retirees, from the shore towns to the mainland suburbs. We provide in-home care for families in Egg Harbor Township, Galloway, Hammonton, Atlantic City, Ventnor and surrounding communities.",
+    towns: ["Egg Harbor Township", "Galloway", "Hammonton", "Atlantic City", "Pleasantville", "Absecon", "Ventnor", "Margate", "Somers Point", "Mays Landing (Hamilton)", "Northfield", "Linwood"],
+    neighbors: ["ocean-county", "burlington-county", "camden-county", "gloucester-county", "cumberland-county", "cape-may-county"],
+  },
+  {
+    slug: "salem-county",
+    name: "Salem",
+    seat: "Salem",
+    region: "shore",
+    intro: "New Jersey's least populous county is mostly farmland and small towns, where family members often live far away. We help older adults in Pennsville, Carneys Point, Penns Grove, Woodstown and Salem stay safe at home.",
+    towns: ["Pennsville", "Carneys Point", "Penns Grove", "Pilesgrove", "Woodstown", "Salem", "Pittsgrove", "Upper Pittsgrove", "Mannington", "Lower Alloways Creek", "Alloway", "Elmer"],
+    neighbors: ["gloucester-county", "cumberland-county"],
+  },
+  {
+    slug: "cumberland-county",
+    name: "Cumberland",
+    seat: "Bridgeton",
+    region: "shore",
+    intro: "Cumberland County families count on us for caregivers and nurses in Vineland, Millville, Bridgeton and the bayshore towns, whether they need a few hours of help a week or care around the clock.",
+    towns: ["Vineland", "Millville", "Bridgeton", "Upper Deerfield", "Hopewell", "Commercial Township", "Fairfield", "Maurice River", "Lawrence", "Downe", "Deerfield", "Stow Creek"],
+    neighbors: ["salem-county", "gloucester-county", "atlantic-county", "cape-may-county"],
+  },
+  {
+    slug: "cape-may-county",
+    name: "Cape May",
+    seat: "Cape May Court House",
+    region: "shore",
+    intro: "At New Jersey's southern tip, Cape May County has one of the oldest populations in the state. We provide home care for families in Lower Township, Middle Township, Ocean City, Wildwood, Cape May and the other shore towns.",
+    towns: ["Lower Township", "Middle Township", "Ocean City", "Upper Township", "Wildwood", "North Wildwood", "Cape May", "Dennis Township", "Wildwood Crest", "Sea Isle City", "Cape May Court House", "Woodbine"],
+    neighbors: ["atlantic-county", "cumberland-county"],
   },
 ];
 

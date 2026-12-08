@@ -1,32 +1,35 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { COUNTIES } from "@/data/areas";
+import { SectionHead, PillLink, CARD, LINE, TEXT_INK, TEXT_MUTED } from "@/components/site/ui";
 
 /**
  * Audit Phase 1: a directory, not a cloud of pills. Heading, intro and the two links sit on the
- * left; the 12 counties are a plain three-column index on the right (hairline under each, blue
+ * left; the 21 counties are a plain three-column index on the right (hairline under each, blue
  * arrow on hover). No pin icons, no rounded chips, no scroll fades. Label "Coverage" hidden
  * (kept in a comment). Wording unchanged. A real NJ county map is a Phase 3 item.
  */
 const ServiceAreasSection = () => (
-  <section className="py-14 md:py-20 bg-surface">
+  <section className="py-12 md:py-16">
     <div className="container mx-auto px-6 md:px-10">
-      <div className="grid lg:grid-cols-[2fr_3fr] gap-10 lg:gap-16 items-start">
+      <div className="grid lg:grid-cols-[2fr_3fr] gap-10 lg:gap-14 items-center">
 
         {/* ── Left: heading + links ── */}
         <div>
-          {/* Label hidden per audit: <div className="el-eyebrow mb-3">Coverage</div> */}
-          <h2 className="text-3xl md:text-[2.625rem] font-serif font-bold text-foreground mb-4 leading-tight">Areas we serve in New Jersey</h2>
-          <p className="text-base text-muted-foreground font-sans mb-7 max-w-md">MintexCare provides home care across 12 New Jersey counties. Choose yours to see the towns we serve:</p>
+          <SectionHead
+            badge="Coverage"
+            light="Areas we serve"
+            bold="in New Jersey"
+            intro="MintexCare provides home care across all 21 New Jersey counties. Choose yours to see the towns we serve:"
+            className="mb-7"
+          />
 
-          <Link to="/areas-we-serve" className="el-btn-primary group">
-            Find your town <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-          <p className="text-sm text-muted-foreground font-sans mt-5">
+          <PillLink to="/areas-we-serve">Find your town</PillLink>
+          <p className={`text-sm ${TEXT_MUTED} mt-5`}>
             Don't see your area?{" "}
             <Link
               to="/contact"
-              className="text-foreground font-semibold underline underline-offset-4 decoration-primary/50 hover:text-primary transition-colors"
+              className="text-primary font-semibold underline underline-offset-4 decoration-primary/50"
             >
               Contact us
             </Link>
@@ -35,17 +38,17 @@ const ServiceAreasSection = () => (
         </div>
 
         {/* ── Right: county index ── */}
-        <ul className="grid grid-cols-2 sm:grid-cols-3 gap-x-8 border-t border-border">
+        <ul className={`grid grid-cols-2 sm:grid-cols-3 gap-x-8 rounded-3xl ${CARD} px-5 md:px-7 py-2`}>
           {COUNTIES.map((c) => (
-            <li key={c.slug} className="border-b border-border">
+            <li key={c.slug} className={`border-b ${LINE}`}>
               <Link
                 to={`/areas-we-serve/${c.slug}`}
                 className="group flex items-center justify-between gap-2 min-h-12 py-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
               >
-                <span className="text-base font-semibold text-foreground font-sans group-hover:text-primary transition-colors">
+                <span className={`text-[15px] font-semibold ${TEXT_INK} group-hover:text-primary transition-colors`}>
                   {c.name} County
                 </span>
-                <ArrowRight className="h-4 w-4 text-primary shrink-0 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 transition" />
+                <ArrowRight className="h-4 w-4 text-primary shrink-0 opacity-40 group-hover:opacity-100 transition-opacity" />
               </Link>
             </li>
           ))}

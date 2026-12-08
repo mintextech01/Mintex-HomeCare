@@ -12,17 +12,18 @@ import {
   HeartHandshake, ClipboardList, FileText, Check, ChevronDown, CreditCard, Landmark, Banknote, Smartphone,
   Receipt, PiggyBank, Users, RefreshCw, Info, Sparkles,
 } from "lucide-react";
-import React from "react";
+import {
+  Badge, TwoTone, SectionHead, PillLink, CallPill, Crumbs, CtaPanel,
+  CARD, CARD_HOVER, ICON_CIRCLE, DIVIDE, LINE, TEXT_INK, TEXT_MUTED, HERO_BG,
+} from "@/components/site/ui";
 
 // /paying-for-care (hub), /paying-for-care/cost and /paying-for-care/private-pay share this chunk.
 // Only payment types MintexCare has confirmed are described (private pay). Insurance, Medicaid and
 // VA pages are intentionally not built until those payers are confirmed.
 //
-// Design audit (site-wide pass): icons kept but plain blue (no light-blue squares); decorative
-// cards turned into hairline lists/columns; steps as big numbers with their icons; dark panels
-// → mist-blue panels (same style as the approved careers Apply panel); FAQ as numbered divided
-// rows (heading left); CTA as a full-width band. Section labels below the page top are hidden.
-// Wording unchanged.
+// Homepage design language (shared kit in components/site/ui): pill badges, two-tone headings,
+// white cards with mist icon circles, numbered blue step circles, FAQ as white cards, CTA panel.
+// No grey bands, no motion. Wording unchanged.
 
 const PAYMENT_METHODS = [
   { icon: FileText,   label: "Check" },
@@ -36,42 +37,23 @@ const PAYMENT_METHODS = [
 const visiblePrices = (p: Pricing) => (p.showPrices ? p.items.filter(i => i.label.trim() && i.amount.trim()) : []);
 const money = (amount: string) => `$${amount.replace(/^\$\s*/, "")}`;
 
+/** Mist header / footer strip inside a white card (table header style). */
+const STRIP = "bg-[#F6F9FD] dark:bg-[rgba(255,255,255,0.05)]";
+
 /* ════════════════════════════════════════════
    SHARED PIECES
    ════════════════════════════════════════════ */
 
-const Breadcrumb = ({ trail }: { trail: { label: string; to?: string }[] }) => (
-  <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground mb-8 flex flex-wrap items-center gap-2">
-    {trail.map((c, i) => (
-      <React.Fragment key={c.label}>
-        {i > 0 && <span className="text-foreground/30">/</span>}
-        {c.to
-          ? <Link to={c.to} className="transition-colors hover:text-primary">{c.label}</Link>
-          : <span className="text-foreground font-semibold" aria-current="page">{c.label}</span>}
-      </React.Fragment>
-    ))}
-  </nav>
-);
-
-const Pill = ({ icon: Icon, children }: { icon: typeof DollarSign; children: ReactNode }) => (
-  <div className="el-eyebrow mb-3">
-    <Icon className="w-3.5 h-3.5 text-primary" />
-    {children}
-  </div>
-);
-
-const Hero = ({ trail, pill, pillIcon, title, highlight, intro, children }: {
+const Hero = ({ trail, pill, pillIcon: PillIcon, title, highlight, intro, children }: {
   trail: { label: string; to?: string }[]; pill: string; pillIcon: typeof DollarSign; title: string; highlight: string; intro: string; children?: ReactNode;
 }) => (
-  <section className="pt-32 md:pt-40 pb-12 md:pb-14">
+  <section className={`pt-32 md:pt-40 pb-10 md:pb-14 ${HERO_BG}`}>
     <div className="container mx-auto px-6 md:px-10">
       <div className="max-w-3xl">
-        <Breadcrumb trail={trail} />
-        <Pill icon={pillIcon}>{pill}</Pill>
-        <h1 className="font-bold text-foreground leading-[1.07] mb-6" style={{ fontSize: "clamp(2.3rem, 5vw, 3.6rem)" }}>
-          {title}{" "}<br />{highlight}
-        </h1>
-        <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-8 max-w-[620px]">{intro}</p>
+        <Crumbs items={trail} />
+        <Badge><PillIcon className="w-3.5 h-3.5 mr-1.5" aria-hidden="true" />{pill}</Badge>
+        <TwoTone as="h1" size="hero" breakLine light={title} bold={highlight} className="mb-5" />
+        <p className={`${TEXT_MUTED} text-base md:text-[17px] leading-relaxed mb-8 max-w-[620px]`}>{intro}</p>
         {children}
       </div>
     </div>
@@ -79,43 +61,32 @@ const Hero = ({ trail, pill, pillIcon, title, highlight, intro, children }: {
 );
 
 const HeroButtons = ({ tel, phone, primary = "Get a Free Quote" }: { tel: string; phone: string; primary?: string }) => (
-  <div className="flex flex-wrap gap-3">
-    <Link to="/free-consultation" className="el-btn-primary group">
-      {primary} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-    </Link>
-    <a href={`tel:+1${tel}`} className="el-btn-soft">
-      <Phone className="h-4 w-4" /> Call {phone}
-    </a>
+  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+    <PillLink to="/free-consultation">{primary}</PillLink>
+    <CallPill tel={tel}>Call {phone}</CallPill>
   </div>
 );
 
-/** Left-aligned section heading with optional intro beside it on wide screens. */
-const SectionHeading = ({ title, intro }: { title: ReactNode; intro?: ReactNode }) => (
-  <div className={`grid ${intro ? "lg:grid-cols-2" : ""} gap-3 lg:gap-14 items-end mb-8 md:mb-10`}>
-    <h2 className="text-3xl md:text-4xl font-bold text-foreground leading-tight">{title}</h2>
-    {intro && <p className="text-muted-foreground text-lg leading-relaxed lg:pb-1">{intro}</p>}
-  </div>
-);
-
-/** Numbered divided rows, same style as the other FAQs on the site. */
+/** FAQ questions as white cards with a mist chevron circle (same as the service pages). */
 const FaqList = ({ faqs }: { faqs: { q: string; a: string }[] }) => {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <div className="border-t border-border">
+    <div className="space-y-3">
       {faqs.map((f, i) => {
         const isOpen = open === i;
         return (
-          <div key={f.q} className="border-b border-border">
+          <div key={f.q} className={`rounded-2xl ${CARD} ${isOpen ? "border-primary/40" : ""} transition-colors`}>
             <button type="button" onClick={() => setOpen(isOpen ? null : i)} aria-expanded={isOpen} aria-controls={`pfaq-${i}`}
-              className="w-full flex items-center gap-4 md:gap-5 text-left py-5 md:py-6 group">
-              <span aria-hidden="true" className="w-7 shrink-0 text-sm font-bold tabular-nums text-primary/60">{String(i + 1).padStart(2, "0")}</span>
-              <span className={`flex-1 text-[17px] font-semibold leading-snug transition-colors ${isOpen ? "text-primary" : "text-foreground group-hover:text-primary"}`}>{f.q}</span>
-              <ChevronDown className={`h-5 w-5 shrink-0 text-primary transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
+              className="w-full flex items-center gap-4 text-left px-5 py-4 md:px-6 md:py-5 group">
+              <span className={`flex-1 text-base md:text-[17px] font-semibold leading-snug transition-colors ${isOpen ? "text-primary" : `${TEXT_INK} group-hover:text-primary`}`}>{f.q}</span>
+              <span className={`${ICON_CIRCLE} h-8 w-8`}>
+                <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
+              </span>
             </button>
             {/* Answer stays in the HTML when closed so search engines can read it. */}
             <div id={`pfaq-${i}`} className="grid transition-all duration-300 ease-out" style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}>
               <div className="overflow-hidden">
-                <p className="text-muted-foreground leading-relaxed pb-6 pl-11 md:pl-12 pr-9">{f.a}</p>
+                <p className={`${TEXT_MUTED} leading-relaxed px-5 md:px-6 pb-5 pr-14`}>{f.a}</p>
               </div>
             </div>
           </div>
@@ -125,15 +96,13 @@ const FaqList = ({ faqs }: { faqs: { q: string; a: string }[] }) => {
   );
 };
 
-/** Heading left (sticks while reading), numbered questions right — the approved FAQ layout. */
-const FaqSection = ({ title, faqs }: { title: string; faqs: { q: string; a: string }[] }) => (
-  <section className="py-14 md:py-20 bg-surface">
+/** Heading left (sticks while reading), questions as white cards right. */
+const FaqSection = ({ light, bold, faqs }: { light: ReactNode; bold: ReactNode; faqs: { q: string; a: string }[] }) => (
+  <section className="py-12 md:py-16">
     <div className="container mx-auto px-6 md:px-10">
       <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] gap-8 lg:gap-16 items-start">
-        <div className="lg:sticky lg:top-32 lg:pt-4">
-          {/* Label hidden per audit: <div className="el-eyebrow mb-3">FAQ</div> */}
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground leading-tight">{title}</h2>
-          <span aria-hidden="true" className="block h-1 w-14 bg-primary rounded-full mt-5" />
+        <div className="lg:sticky lg:top-32">
+          <SectionHead badge="FAQ" light={light} bold={bold} className="mb-0" />
         </div>
         <FaqList faqs={faqs} />
       </div>
@@ -141,74 +110,101 @@ const FaqSection = ({ title, faqs }: { title: string; faqs: { q: string; a: stri
   </section>
 );
 
-/** Full-width mist-blue band (was a rounded box): text left, buttons right. */
-const CtaBlock = ({ tel, phone, title, text }: { tel: string; phone: string; title: string; text: string }) => (
-  <section className="py-12 md:py-16 bg-accent">
+/** Closing call-to-action: the shared mist-blue panel. */
+const CtaBlock = ({ tel, phone, light, bold, text }: { tel: string; phone: string; light: ReactNode; bold: ReactNode; text: string }) => (
+  <section className="pt-4 pb-16 md:pb-24">
     <div className="container mx-auto px-6 md:px-10">
-      <div className="grid lg:grid-cols-[1fr_auto] gap-8 lg:gap-14 items-center">
-        <div className="max-w-2xl">
-          <div className="el-eyebrow mb-3">
-            <Receipt className="w-3.5 h-3.5 text-primary" />
-            Free, no-obligation quote
-          </div>
-          <h2 className="text-2xl md:text-4xl font-bold text-accent-foreground leading-snug mb-3">{title}</h2>
-          <p className="text-accent-foreground/75 text-base leading-relaxed">{text}</p>
-        </div>
-        <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row sm:flex-wrap items-stretch gap-3 [&>*]:whitespace-nowrap">
-          <Link to="/free-consultation" className="el-btn-primary">
-            Get a Free Quote <ArrowRight className="h-4 w-4" />
-          </Link>
-          <a href={`tel:+1${tel}`} className="el-btn bg-background text-foreground hover:text-primary">
-            <Phone className="h-4 w-4" /> Call {phone}
-          </a>
-          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="el-btn bg-background text-foreground hover:text-primary">
-            <MessageCircle className="h-4 w-4" /> WhatsApp
-          </a>
-        </div>
-      </div>
+      <CtaPanel
+        light={light}
+        bold={bold}
+        text={text}
+        ctaTo="/free-consultation"
+        ctaLabel="Get a Free Quote"
+        tel={tel}
+        phone={phone}
+        note="Free, no-obligation quote"
+        extra={<a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 font-semibold text-primary underline-offset-4 hover:underline">
+          <MessageCircle className="h-4 w-4" /> WhatsApp</a>}
+      />
     </div>
   </section>
 );
 
-/** Bordered row linking to a related page, plain blue icon (was a dark card with an icon square). */
+/** White card linking to a related page, icon in a mist circle. */
 const LinkBanner = ({ to, icon: I, title, text }: { to: string; icon: typeof DollarSign; title: string; text: string }) => (
-  <Link to={to} className="group flex flex-col sm:flex-row sm:items-center gap-4 rounded-xl border border-border bg-background p-6 md:px-8 hover:border-primary transition-colors">
-    <I className="w-8 h-8 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
-    <span className="flex-1">
-      <span className="block font-bold text-foreground group-hover:text-primary transition-colors">{title}</span>
-      <span className="block text-sm text-muted-foreground">{text}</span>
+  <Link to={to} className={`group flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl ${CARD} ${CARD_HOVER} p-5 md:p-6
+                            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`}>
+    <span className={`${ICON_CIRCLE} h-11 w-11`}>
+      <I className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
     </span>
-    <ArrowRight className="h-5 w-5 text-primary transition-transform group-hover:translate-x-0.5" />
+    <span className="flex-1">
+      <span className={`block font-bold ${TEXT_INK} group-hover:text-primary transition-colors`}>{title}</span>
+      <span className={`block text-sm ${TEXT_MUTED}`}>{text}</span>
+    </span>
+    <ArrowRight className="h-5 w-5 text-primary" />
   </Link>
 );
 
-/** Steps as big blue numbers with each step's icon kept, split by hairlines. */
-const NumberedSteps = ({ steps, cols }: { steps: { icon: typeof DollarSign; title: string; text: string }[]; cols: string }) => (
-  <ol className={`grid ${cols} gap-x-8 border-t border-border`}>
-    {steps.map(({ icon: I, title, text }, i) => (
-      <li key={title} className="py-6 border-b border-border">
-        <div className="flex items-center gap-3 mb-3">
-          <span className="font-serif font-bold text-primary text-4xl leading-none">
-            <span className="sr-only">Step </span>{i + 1}
-          </span>
-          <I className="w-6 h-6 text-primary/70" strokeWidth={1.75} aria-hidden="true" />
-        </div>
-        <p className="font-bold text-foreground mb-1">{title}</p>
-        <p className="text-sm text-muted-foreground leading-relaxed">{text}</p>
-      </li>
-    ))}
-  </ol>
-);
+type Step = { icon: typeof DollarSign; title: string; text: string };
 
-/** Mist-blue panel with a ticked list (was a dark charcoal card). */
+/** Numbered blue circles. "cards": a row of white cards; "line": a vertical list joined by a line. */
+const NumberedSteps = ({ steps, layout = "line", cols = "" }: { steps: Step[]; layout?: "cards" | "line"; cols?: string }) => {
+  if (layout === "cards") {
+    return (
+      <ol className={`grid ${cols} gap-4 md:gap-5`}>
+        {steps.map(({ icon: I, title, text }, i) => (
+          <li key={title} className={`rounded-2xl ${CARD} p-5 md:p-6`}>
+            <div className="flex items-center justify-between mb-4">
+              <span className="grid place-items-center h-11 w-11 rounded-full bg-primary text-white font-bold text-base">
+                <span className="sr-only">Step </span>{i + 1}
+              </span>
+              <I className="w-5 h-5 text-primary" strokeWidth={1.75} aria-hidden="true" />
+            </div>
+            <p className={`font-bold ${TEXT_INK} mb-1`}>{title}</p>
+            <p className={`text-sm ${TEXT_MUTED} leading-relaxed`}>{text}</p>
+          </li>
+        ))}
+      </ol>
+    );
+  }
+  return (
+    <ol>
+      {steps.map(({ icon: I, title, text }, i) => {
+        const last = i === steps.length - 1;
+        return (
+          <li key={title} className={`flex gap-5 ${last ? "" : "pb-7"}`}>
+            <div className="flex flex-col items-center shrink-0">
+              <span className="grid place-items-center h-11 w-11 rounded-full bg-primary text-white font-bold text-base">
+                <span className="sr-only">Step </span>{i + 1}
+              </span>
+              {!last && <span aria-hidden="true" className="flex-1 w-px mt-2 bg-primary/25" />}
+            </div>
+            <div className="pt-2">
+              <p className={`flex items-center gap-2 font-bold ${TEXT_INK} text-lg mb-1`}>
+                <I className="w-4 h-4 text-primary shrink-0" strokeWidth={2} aria-hidden="true" />
+                {title}
+              </p>
+              <p className={`text-sm ${TEXT_MUTED} leading-relaxed`}>{text}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+};
+
+/** White card with an icon circle, title and a ticked list. */
 const TickPanel = ({ icon: I, title, items, children }: { icon: typeof DollarSign; title: string; items: string[]; children?: ReactNode }) => (
-  <div className="rounded-2xl p-8 bg-accent text-foreground">
-    <I className="w-9 h-9 text-primary mb-5" strokeWidth={1.5} aria-hidden="true" />
-    <h3 className="text-xl font-bold mb-5">{title}</h3>
-    <ul className={`border-t border-primary/15 ${children ? "mb-8" : ""}`}>
+  <div className={`rounded-3xl p-6 md:p-7 ${CARD}`}>
+    <span className={`${ICON_CIRCLE} h-12 w-12 mb-5`}>
+      <I className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />
+    </span>
+    <h3 className={`text-xl font-bold ${TEXT_INK} mb-4 leading-snug`}>{title}</h3>
+    <ul className={`divide-y ${DIVIDE} ${children ? "mb-7" : ""}`}>
       {items.map(t => (
-        <li key={t} className="flex items-start gap-3 py-3 border-b border-primary/15 text-base text-foreground">
-          <Check className="w-4 h-4 text-primary shrink-0 mt-1" strokeWidth={2.5} aria-hidden="true" />
+        <li key={t} className={`flex items-start gap-3 py-3 text-[15px] ${TEXT_INK}`}>
+          <Check className="w-4 h-4 text-primary shrink-0 mt-[3px]" strokeWidth={2.5} aria-hidden="true" />
           {t}
         </li>
       ))}
@@ -243,51 +239,54 @@ const Hub = ({ tel, phone }: { tel: string; phone: string }) => (
       <HeroButtons tel={tel} phone={phone} />
     </Hero>
 
-    <section className="py-14 md:py-20 bg-surface">
-      <div className="container mx-auto px-6 md:px-10 max-w-5xl">
-        {/* The two guides as open columns between hairlines, icons kept plain (were 2 large cards) */}
-        <ul className="grid md:grid-cols-2 border-y border-border">
+    <section className="pb-12 md:pb-16">
+      <div className="container mx-auto px-6 md:px-10">
+        {/* The two guides as white cards with mist icon circles */}
+        <ul className="grid md:grid-cols-2 gap-4 md:gap-5">
           {[
             { to: "/paying-for-care/cost", icon: Calculator, title: "Cost of Home Care in NJ", text: "What affects the price, example care plans, and how to get a clear quote." },
             { to: "/paying-for-care/private-pay", icon: Wallet, title: "Private Pay", text: "How paying directly works, the payment methods we accept, and what to expect." },
-          ].map(({ to, icon: I, title, text }, i) => (
-            <li key={to} className={i === 0 ? "md:pr-10" : "border-t md:border-t-0 md:border-l border-border md:pl-10"}>
-              <Link to={to} className="group h-full flex flex-col py-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">
-                <I className="w-9 h-9 text-primary mb-5" strokeWidth={1.5} aria-hidden="true" />
-                <h2 className="text-2xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">{title}</h2>
-                <p className="text-muted-foreground leading-relaxed flex-1">{text}</p>
-                <span className="inline-flex items-center gap-1.5 text-base font-bold text-primary mt-4">
-                  Read more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          ].map(({ to, icon: I, title, text }) => (
+            <li key={to}>
+              <Link to={to} className={`group h-full flex flex-col rounded-2xl ${CARD} ${CARD_HOVER} p-6 md:p-7
+                                        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`}>
+                <span className={`${ICON_CIRCLE} h-11 w-11 mb-4`}>
+                  <I className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
+                </span>
+                <h2 className={`text-xl md:text-2xl font-bold ${TEXT_INK} mb-1.5 group-hover:text-primary transition-colors`}>{title}</h2>
+                <p className={`${TEXT_MUTED} leading-relaxed flex-1`}>{text}</p>
+                <span className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary mt-4">
+                  Read more <ArrowRight className="h-4 w-4" />
                 </span>
               </Link>
             </li>
           ))}
         </ul>
 
-        {/* Insurance note: bordered row with a plain icon (was a dark card) */}
-        <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 rounded-xl border border-border bg-background p-6 md:px-8">
-          <Info className="w-8 h-8 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
+        {/* Insurance note: white card, icon in a mist circle */}
+        <div className={`mt-4 md:mt-5 flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl ${CARD} p-5 md:p-6`}>
+          <span className={`${ICON_CIRCLE} h-11 w-11`}>
+            <Info className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
+          </span>
           <div className="flex-1">
-            <p className="font-bold text-foreground">Have insurance or other benefits?</p>
-            <p className="text-sm text-muted-foreground">Tell us about any coverage during your free consultation and we'll talk through your situation honestly.</p>
+            <p className={`font-bold ${TEXT_INK}`}>Have insurance or other benefits?</p>
+            <p className={`text-sm ${TEXT_MUTED}`}>Tell us about any coverage during your free consultation and we'll talk through your situation honestly.</p>
           </div>
-          <a href={`tel:+1${tel}`} className="el-btn-primary h-11 whitespace-nowrap">
-            <Phone className="h-4 w-4" /> {phone}
-          </a>
+          <CallPill tel={tel} className="self-start sm:self-auto">{phone}</CallPill>
         </div>
       </div>
     </section>
 
-    <section className="py-14 md:py-20">
+    <section className="py-12 md:py-16">
       <div className="container mx-auto px-6 md:px-10">
         {/* Label hidden per audit (it repeated the heading): How pricing works */}
-        <SectionHeading title="How pricing works" />
-        <NumberedSteps steps={QUOTE_STEPS} cols="sm:grid-cols-2 lg:grid-cols-4" />
+        <SectionHead light="How pricing" bold="works" />
+        <NumberedSteps steps={QUOTE_STEPS} layout="cards" cols="sm:grid-cols-2 lg:grid-cols-4" />
       </div>
     </section>
 
-    <FaqSection title="Questions about paying for care" faqs={HUB_FAQS} />
-    <CtaBlock tel={tel} phone={phone} title="Get a clear, free quote" text="Tell us what your loved one needs. We'll explain the options and put the price in writing before care starts." />
+    <FaqSection light="Questions about" bold="paying for care" faqs={HUB_FAQS} />
+    <CtaBlock tel={tel} phone={phone} light="Get a clear," bold="free quote" text="Tell us what your loved one needs. We'll explain the options and put the price in writing before care starts." />
   </>
 );
 
@@ -332,35 +331,37 @@ const Cost = ({ tel, phone }: { tel: string; phone: string }) => {
         <HeroButtons tel={tel} phone={phone} />
       </Hero>
 
-      {/* PRICES — one joined card: mist-blue header (was dark), price lines split by hairlines */}
-      <section className="py-12 md:py-16 bg-surface">
+      {/* PRICES — one white card: mist header row, price lines split by hairlines */}
+      <section className="pb-12 md:pb-16">
         <div className="container mx-auto px-6 md:px-10 max-w-5xl">
-          <div className="bg-background rounded-2xl border border-border overflow-hidden">
-            <div className="px-6 md:px-9 py-7 bg-accent text-foreground">
+          <div className={`rounded-3xl ${CARD} overflow-hidden`}>
+            <div className={`px-6 md:px-8 py-6 border-b ${LINE} ${STRIP}`}>
               <div className="flex items-center gap-4">
-                <DollarSign className="w-9 h-9 text-primary shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                <span className={`${ICON_CIRCLE} h-11 w-11`}>
+                  <DollarSign className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
+                </span>
                 <div>
-                  <h2 className="text-xl md:text-2xl font-bold">{showTable ? "Our rates" : "Get your price"}</h2>
-                  <p className="text-muted-foreground text-sm">{showTable ? "Starting rates. Your exact rate is confirmed in writing after your free assessment." : "Prices depend on your care plan. Call or request a free quote and we'll give you clear pricing."}</p>
+                  <h2 className={`text-xl md:text-2xl font-bold ${TEXT_INK}`}>{showTable ? "Our rates" : "Get your price"}</h2>
+                  <p className={`${TEXT_MUTED} text-sm`}>{showTable ? "Starting rates. Your exact rate is confirmed in writing after your free assessment." : "Prices depend on your care plan. Call or request a free quote and we'll give you clear pricing."}</p>
                 </div>
               </div>
             </div>
-            <ul className="divide-y divide-border">
+            <ul className={`divide-y ${DIVIDE}`}>
               {lines.map(item => {
                 const shown = showTable && item.amount.trim();
                 return (
-                  <li key={item.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-6 md:px-9 py-5">
+                  <li key={item.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-6 md:px-8 py-5">
                     <div>
-                      <p className="font-bold text-foreground">{item.label}</p>
-                      {item.note && <p className="text-sm text-muted-foreground">{item.note}</p>}
+                      <p className={`font-bold ${TEXT_INK}`}>{item.label}</p>
+                      {item.note && <p className={`text-sm ${TEXT_MUTED}`}>{item.note}</p>}
                     </div>
                     {shown ? (
                       <p className="text-2xl font-extrabold text-primary whitespace-nowrap">
-                        {money(item.amount)} <span className="text-sm font-semibold text-muted-foreground">{item.unit}</span>
+                        {money(item.amount)} <span className={`text-sm font-semibold ${TEXT_MUTED}`}>{item.unit}</span>
                       </p>
                     ) : (
-                      <Link to="/free-consultation" className="group inline-flex items-center gap-1.5 text-sm font-bold text-primary whitespace-nowrap">
-                        Call for a free quote <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                      <Link to="/free-consultation" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary whitespace-nowrap underline-offset-4 hover:underline">
+                        Call for a free quote <ArrowRight className="h-4 w-4" />
                       </Link>
                     )}
                   </li>
@@ -368,7 +369,7 @@ const Cost = ({ tel, phone }: { tel: string; phone: string }) => {
               })}
             </ul>
             {(showTable && (pricing.minimumHours || pricing.note)) && (
-              <div className="px-6 md:px-9 py-5 border-t border-border bg-surface text-sm text-muted-foreground space-y-1">
+              <div className={`px-6 md:px-8 py-5 border-t ${LINE} ${STRIP} text-sm ${TEXT_MUTED} space-y-1`}>
                 {pricing.minimumHours && <p className="flex items-center gap-2"><Clock className="h-4 w-4 text-primary" /> Minimum: {pricing.minimumHours}</p>}
                 {pricing.note && <p className="flex items-start gap-2"><Info className="h-4 w-4 text-primary shrink-0 mt-0.5" /> {pricing.note}</p>}
               </div>
@@ -377,37 +378,37 @@ const Cost = ({ tel, phone }: { tel: string; phone: string }) => {
         </div>
       </section>
 
-      {/* FACTORS — list with hairlines, plain icons (were cards with icon boxes) */}
-      <section className="py-14 md:py-20">
+      {/* FACTORS — white cards with mist icon circles */}
+      <section className="py-12 md:py-16">
         <div className="container mx-auto px-6 md:px-10">
           {/* Label hidden per audit: What affects the cost */}
-          <SectionHeading title="What affects the cost of care" />
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 border-t border-border">
+          <SectionHead light="What affects" bold="the cost of care" />
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
             {COST_FACTORS.map(({ icon: I, title, text }) => (
-              <li key={title} className="flex gap-4 py-6 border-b border-border">
-                <I className="w-6 h-6 text-primary shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
-                <div>
-                  <p className="font-bold text-foreground mb-1">{title}</p>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{text}</p>
-                </div>
+              <li key={title} className={`rounded-2xl ${CARD} p-5 md:p-6`}>
+                <span className={`${ICON_CIRCLE} h-11 w-11 mb-4`}>
+                  <I className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
+                </span>
+                <p className={`font-bold ${TEXT_INK} mb-1`}>{title}</p>
+                <p className={`text-sm ${TEXT_MUTED} leading-relaxed`}>{text}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* EXAMPLE PLANS — open columns between hairlines (were 4 white cards) */}
-      <section className="py-14 md:py-20 bg-surface">
+      {/* EXAMPLE PLANS — white cards */}
+      <section className="py-12 md:py-16">
         <div className="container mx-auto px-6 md:px-10">
           {/* Label hidden per audit: Typical care plans */}
-          <SectionHeading title="Examples of how families use care" />
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 border-t border-border">
+          <SectionHead light="Examples of how" bold="families use care" />
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
             {EXAMPLE_PLANS.map((p, i) => (
-              <li key={p.title} className="flex flex-col py-6 border-b border-border">
-                <span className="text-xs font-bold uppercase tracking-wider text-primary mb-3">Plan {i + 1}</span>
-                <p className="font-bold text-foreground mb-2 leading-snug">{p.title}</p>
-                <p className="text-sm text-muted-foreground leading-relaxed flex-1">{p.text}</p>
-                <p className="text-xs text-foreground font-semibold mt-4 flex items-start gap-1.5"><Users className="h-3.5 w-3.5 mt-0.5 shrink-0 text-primary" /> {p.for}</p>
+              <li key={p.title} className={`flex flex-col rounded-2xl ${CARD} p-5 md:p-6`}>
+                <span className="text-xs font-semibold text-primary mb-2">Plan {i + 1}</span>
+                <p className={`font-bold ${TEXT_INK} mb-1.5 leading-snug`}>{p.title}</p>
+                <p className={`text-sm ${TEXT_MUTED} leading-relaxed flex-1`}>{p.text}</p>
+                <p className={`text-xs ${TEXT_INK} font-semibold mt-4 pt-4 border-t ${LINE} flex items-start gap-1.5`}><Users className="h-3.5 w-3.5 mt-0.5 shrink-0 text-primary" /> {p.for}</p>
               </li>
             ))}
           </ul>
@@ -415,13 +416,13 @@ const Cost = ({ tel, phone }: { tel: string; phone: string }) => {
       </section>
 
       {/* QUOTE STEPS + TIPS */}
-      <section className="py-14 md:py-20">
+      <section className="py-12 md:py-16">
         <div className="container mx-auto px-6 md:px-10">
           <div className="grid lg:grid-cols-[1.3fr_1fr] gap-10 xl:gap-14 items-start">
             <div>
               {/* Label hidden per audit: <Pill icon={Receipt}>Your quote</Pill> */}
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground leading-tight mb-8">How you get a clear price</h2>
-              <NumberedSteps steps={QUOTE_STEPS} cols="sm:grid-cols-2" />
+              <SectionHead light="How you get" bold="a clear price" />
+              <NumberedSteps steps={QUOTE_STEPS} />
             </div>
             <TickPanel icon={PiggyBank} title="Tips for planning your budget" items={[
               "Start with the hours that matter most, such as mornings or bedtime",
@@ -434,8 +435,8 @@ const Cost = ({ tel, phone }: { tel: string; phone: string }) => {
         </div>
       </section>
 
-      <FaqSection title="Questions about cost" faqs={COST_FAQS} />
-      <CtaBlock tel={tel} phone={phone} title="Find out what care will cost" text="A free consultation and assessment give you a clear, written price, with no obligation." />
+      <FaqSection light="Questions about" bold="cost" faqs={COST_FAQS} />
+      <CtaBlock tel={tel} phone={phone} light="Find out what" bold="care will cost" text="A free consultation and assessment give you a clear, written price, with no obligation." />
     </>
   );
 };
@@ -472,42 +473,47 @@ const PrivatePay = ({ tel, phone }: { tel: string; phone: string }) => (
       <HeroButtons tel={tel} phone={phone} />
     </Hero>
 
-    {/* Benefits — open columns between hairlines, icons kept plain (were 3 cards) */}
-    <section className="pb-12 md:pb-14">
+    {/* Benefits — three points in one white panel, icons in mist circles */}
+    <section className="pb-12 md:pb-16">
       <div className="container mx-auto px-6 md:px-10">
-        <ul className="grid md:grid-cols-3 border-y border-border">
-          {PRIVATE_BENEFITS.map(({ icon: I, title, text }, i) => (
-            <li key={title} className={`py-7 md:px-8 ${i === 0 ? "md:pl-0" : "border-t md:border-t-0 md:border-l border-border"} ${i === PRIVATE_BENEFITS.length - 1 ? "md:pr-0" : ""}`}>
-              <I className="w-7 h-7 text-primary mb-4" strokeWidth={1.75} aria-hidden="true" />
-              <p className="font-bold text-foreground text-lg mb-1">{title}</p>
-              <p className="text-sm text-muted-foreground leading-relaxed">{text}</p>
+        <ul className={`grid md:grid-cols-3 rounded-3xl ${CARD} divide-y md:divide-y-0 md:divide-x ${DIVIDE}`}>
+          {PRIVATE_BENEFITS.map(({ icon: I, title, text }) => (
+            <li key={title} className="flex items-start gap-4 p-6 md:p-7">
+              <span className={`${ICON_CIRCLE} h-11 w-11`}>
+                <I className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
+              </span>
+              <div>
+                <p className={`font-bold ${TEXT_INK} text-base md:text-lg leading-snug`}>{title}</p>
+                <p className={`text-sm ${TEXT_MUTED} mt-1.5 leading-relaxed`}>{text}</p>
+              </div>
             </li>
           ))}
         </ul>
       </div>
     </section>
 
-    <section className="pt-4 pb-14 md:pb-16">
+    <section className="py-12 md:py-16">
       <div className="container mx-auto px-6 md:px-10">
-        <div className="grid lg:grid-cols-2 gap-10 xl:gap-16 items-start">
+        <div className="grid lg:grid-cols-2 gap-12 xl:gap-16 items-start">
           <div>
             {/* Label hidden per audit: <Pill icon={CreditCard}>Payment methods</Pill> */}
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground leading-tight mb-3">Ways you can pay</h2>
-            <p className="text-muted-foreground leading-relaxed mb-7">Pay the way that's easiest for your family.</p>
-            {/* List with hairlines, plain blue icons (were boxed cards with icon squares) */}
-            <ul className="grid sm:grid-cols-2 gap-x-8 border-t border-border">
+            <SectionHead light="Ways you" bold="can pay" intro="Pay the way that's easiest for your family." className="mb-7" />
+            {/* Payment methods as small white cards with mist icon circles */}
+            <ul className="grid sm:grid-cols-2 gap-3">
               {PAYMENT_METHODS.map(({ icon: I, label }) => (
-                <li key={label} className="flex items-center gap-3 py-4 border-b border-border">
-                  <I className="w-5 h-5 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                  <span className="font-semibold text-foreground">{label}</span>
+                <li key={label} className={`flex items-center gap-3 rounded-2xl ${CARD} px-4 py-3`}>
+                  <span className={`${ICON_CIRCLE} h-9 w-9`}>
+                    <I className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                  </span>
+                  <span className={`font-semibold ${TEXT_INK}`}>{label}</span>
                 </li>
               ))}
             </ul>
           </div>
           <div>
             {/* Label hidden per audit: <div className="el-eyebrow mb-3">How it works</div> */}
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-8 leading-tight">How payment works</h2>
-            <NumberedSteps steps={PAY_STEPS} cols="sm:grid-cols-2" />
+            <SectionHead light="How payment" bold="works" className="mb-8" />
+            <NumberedSteps steps={PAY_STEPS} />
           </div>
         </div>
 
@@ -517,8 +523,8 @@ const PrivatePay = ({ tel, phone }: { tel: string; phone: string }) => (
       </div>
     </section>
 
-    <FaqSection title="Questions about private pay" faqs={PRIVATE_FAQS} />
-    <CtaBlock tel={tel} phone={phone} title="Ready to talk about care?" text="Get a free consultation and a clear, written quote before anything starts." />
+    <FaqSection light="Questions about" bold="private pay" faqs={PRIVATE_FAQS} />
+    <CtaBlock tel={tel} phone={phone} light="Ready to talk" bold="about care?" text="Get a free consultation and a clear, written quote before anything starts." />
   </>
 );
 

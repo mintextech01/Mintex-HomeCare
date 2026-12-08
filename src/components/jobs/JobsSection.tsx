@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "@/lib/motion";
-import AnimatedSection from "@/components/AnimatedSection";
+import { SectionHead, PillLink, TEXT_MUTED } from "@/components/site/ui";
 import { JobCard } from "./JobCard";
 import { FeaturedJobCard } from "./FeaturedJobCard";
 import { JobFilters } from "./JobFilters";
@@ -60,25 +60,20 @@ export function JobsSection({
         {/* Header */}
         {/* Design audit: heading left with the subtitle beside it; label hidden (kept here):
             <div className="el-eyebrow mb-3">Career opportunities</div> */}
-        <div className="grid lg:grid-cols-2 gap-3 lg:gap-14 items-end mb-8 md:mb-10">
-          <h2 className="heading-h2 text-balance">
-            {title}
-          </h2>
-          <p className="body-text text-muted-foreground lg:pb-1">{subtitle}</p>
-        </div>
+        <SectionHead badge="Career opportunities" light={title.split(" ").slice(0, -2).join(" ")} bold={title.split(" ").slice(-2).join(" ")} intro={subtitle} />
 
         {/* Filters */}
-        <AnimatedSection delay={0.1} className="mb-8">
+        <div className="mb-8">
           <JobFilters
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
             selectedFilter={selectedFilter}
             onFilterChange={setSelectedFilter}
           />
-        </AnimatedSection>
+        </div>
 
         {/* Jobs Grid */}
-        <AnimatedSection delay={0.15}>
+        <div>
           {filteredJobs.length === 0 ? (
             // Empty State
             <motion.div className="text-center py-16 px-4">
@@ -133,7 +128,7 @@ export function JobsSection({
                         job={job}
                         onDetailsClick={handleJobSelect}
                         onApplyClick={handleApply}
-                        delay={idx * 0.05}
+                       
                       />
                     ))}
                   </div>
@@ -141,20 +136,15 @@ export function JobsSection({
               )}
             </div>
           )}
-        </AnimatedSection>
+        </div>
 
         {/* CTA Section */}
-        <AnimatedSection delay={0.2} className="text-center mt-12">
-          <p className="text-muted-foreground mb-5">
+        <div className="text-center mt-12">
+          <p className={`${TEXT_MUTED} mb-5`}>
             Don't see a position that fits? We're always looking for talented healthcare professionals.
           </p>
-          <Link
-            to={applyUrl()}
-            className="el-btn-primary"
-          >
-            Send a General Application
-          </Link>
-        </AnimatedSection>
+          <PillLink to={applyUrl()}>Send a General Application</PillLink>
+        </div>
       </div>
     </section>
   );

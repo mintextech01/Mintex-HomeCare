@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { SectionHead, CARD, TEXT_INK, TEXT_MUTED } from "@/components/site/ui";
 
 const steps = [
   {
@@ -26,46 +27,32 @@ const steps = [
  * Label "Our process" hidden (kept in a comment). Wording unchanged.
  */
 const HowItWorksSection = () => (
-  <section className="py-14 md:py-20 bg-surface">
+  <section className="py-12 md:py-16">
     <div className="container mx-auto px-6 md:px-10">
 
       {/* ── Header ── */}
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10 md:mb-14">
-        {/* Label hidden per audit: <div className="el-eyebrow mb-3">Our process</div> */}
-        <h2 className="text-3xl md:text-[2.625rem] font-serif font-bold text-foreground leading-tight">
-          How to get started
-        </h2>
-        <Link to="/how-it-works" className="el-link group self-start md:self-auto">
-          See How Home Care Works <ArrowRight className="h-4 w-4 flex-shrink-0 transition-transform group-hover:translate-x-0.5" />
+        <SectionHead badge="Our process" light="How to get" bold="started" className="mb-0" />
+        <Link to="/how-it-works" className="group inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary self-start md:self-auto">
+          See How Home Care Works <ArrowRight className="h-4 w-4 flex-shrink-0" />
         </Link>
       </div>
 
       {/* ── Steps: numbers on a line (row on desktop, column with a side line on phones) ── */}
-      <ol className="grid lg:grid-cols-4 gap-0 lg:gap-8">
-        {steps.map((step, i) => {
-          const last = i === steps.length - 1;
-          return (
-            <li key={step.title} className="relative flex lg:block gap-5 pb-8 lg:pb-0">
-              {/* number + connecting line */}
-              <div className="flex flex-col lg:flex-row items-center lg:gap-4 lg:mb-5 shrink-0">
-                <span className="font-serif font-bold text-primary leading-none text-5xl md:text-6xl w-10 text-center lg:w-auto lg:text-left">
-                  <span className="sr-only">Step </span>{i + 1}
-                </span>
-                {!last && (
-                  <span aria-hidden="true" className="flex-1 w-0.5 lg:w-auto lg:h-0.5 mt-3 lg:mt-0 bg-primary/25 rounded-full" />
-                )}
-              </div>
-              <div className="min-w-0 pt-1 lg:pt-0">
-                <h3 className="font-serif font-bold text-foreground text-xl mb-2 leading-snug">
-                  {step.title}
-                </h3>
-                <p className="text-sm text-muted-foreground font-sans leading-relaxed max-w-[300px]">
-                  {step.desc}
-                </p>
-              </div>
-            </li>
-          );
-        })}
+      <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+        {steps.map((step, i) => (
+          <li key={step.title} className={`rounded-2xl ${CARD} p-5 md:p-6`}>
+            <span className="grid place-items-center h-11 w-11 rounded-full bg-primary text-white font-bold mb-5">
+              <span className="sr-only">Step </span>{i + 1}
+            </span>
+            <h3 className={`font-bold ${TEXT_INK} text-lg mb-2 leading-snug`}>
+              {step.title}
+            </h3>
+            <p className={`text-sm ${TEXT_MUTED} leading-relaxed`}>
+              {step.desc}
+            </p>
+          </li>
+        ))}
       </ol>
     </div>
   </section>

@@ -1,7 +1,6 @@
 import { WHATSAPP_URL } from "@/config/contact";
-import StatsRow from "@/components/StatsRow";
 import { Link, useLocation } from "react-router-dom";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -10,18 +9,19 @@ import AccessibilityButton from "@/components/AccessibilityButton";
 import { useAdmin } from "@/contexts/AdminContext";
 import { storyLabel, initials, displayName, byline } from "@/lib/testimonials";
 import {
-  ArrowRight, Phone, MessageCircle, ShieldCheck, HeartPulse, UserCheck, ClipboardList, Clock, Award,
+  ArrowRight, MessageCircle, ShieldCheck, HeartPulse, UserCheck, ClipboardList, Clock, Award,
   FileSearch, Users, BadgeCheck, FlaskConical, Stethoscope, GraduationCap, MessagesSquare, Check, ChevronLeft,
   ChevronRight, Quote, Heart, Star, Brain, ChevronDown,
 } from "lucide-react";
-import React from "react";
+import {
+  Badge, TwoTone, SectionHead, PillLink, CallPill, Crumbs, CtaPanel,
+  CARD, CARD_HOVER, ICON_CIRCLE, DIVIDE, LINE, TEXT_INK, TEXT_MUTED, HERO_BG, PHOTO_SHADOW,
+} from "@/components/site/ui";
 
 // /about/why-mintexcare and /reviews share this chunk.
 //
-// Design audit (site-wide pass): no scroll fades; icons kept but plain blue (no light-blue
-// squares); decorative cards turned into hairline lists/columns; panels kept only where they
-// hold real content (licence card, agency checklist); FAQ as divided rows; CTA as a
-// full-width band. Section labels below the page top are hidden (kept in comments).
+// Homepage design language (shared kit in components/site/ui): pill badges, two-tone headings,
+// white cards, mist icon circles, pill buttons, mist CTA panel. No grey bands, no motion.
 // Wording unchanged.
 
 // Figures confirmed by MintexCare (also used on the About page and homepage).
@@ -36,67 +36,50 @@ const STATS = [
    SHARED PIECES
    ════════════════════════════════════════════ */
 
-const Breadcrumb = ({ trail }: { trail: { label: string; to?: string }[] }) => (
-  <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground mb-8 flex flex-wrap items-center gap-2">
-    {trail.map((c, i) => (
-      <React.Fragment key={c.label}>
-        {i > 0 && <span className="text-foreground/30">/</span>}
-        {c.to
-          ? <Link to={c.to} className="transition-colors hover:text-primary">{c.label}</Link>
-          : <span className="text-foreground font-semibold" aria-current="page">{c.label}</span>}
-      </React.Fragment>
-    ))}
-  </nav>
-);
-
-const Pill = ({ icon: Icon, children }: { icon: typeof ShieldCheck; children: ReactNode }) => (
-  <div className="el-eyebrow mb-3">
-    <Icon className="w-3.5 h-3.5 text-primary" />
-    {children}
-  </div>
-);
-
-/** Left-aligned section heading with optional intro beside it on wide screens. */
-const SectionHeading = ({ title, intro }: { title: ReactNode; intro?: ReactNode }) => (
-  <div className={`grid ${intro ? "lg:grid-cols-2" : ""} gap-3 lg:gap-14 items-end mb-8 md:mb-10`}>
-    <h2 className="text-3xl md:text-[2.625rem] font-bold text-foreground leading-tight">{title}</h2>
-    {intro && <p className="text-muted-foreground text-lg leading-relaxed lg:pb-1">{intro}</p>}
-  </div>
-);
-
+/** Four key numbers in one white panel with dividers (same as the About page). */
 const StatsStrip = () => (
-  <section className="pb-12 md:pb-14">
+  <section className="pb-12 md:pb-16">
     <div className="container mx-auto px-6 md:px-10">
-      <StatsRow stats={STATS} />
+      <ul className={`grid grid-cols-2 lg:grid-cols-4 rounded-3xl ${CARD} overflow-hidden`}>
+        {STATS.map(({ icon: I, value, label }, i) => (
+          <li key={label}
+            className={[
+              "flex items-center gap-4 px-5 py-6 md:px-7 md:py-7",
+              i % 2 === 1 ? `border-l ${LINE}` : "",
+              i >= 2 ? `border-t lg:border-t-0 ${LINE}` : "",
+              i === 2 ? "lg:border-l" : "",
+            ].join(" ")}>
+            <span className={`${ICON_CIRCLE} h-11 w-11 hidden sm:grid`}>
+              <I className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
+            </span>
+            <span>
+              <span className="block text-2xl md:text-[28px] font-bold text-primary leading-none">{value}</span>
+              <span className={`block text-sm ${TEXT_MUTED} leading-snug mt-2`}>{label}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 );
 
-/** Full-width mist-blue band (was a rounded box): text left, buttons right. */
-const CtaBlock = ({ tel, phone, title, text }: { tel: string; phone: string; title: string; text: string }) => (
-  <section className="py-12 md:py-16 bg-accent">
+/** Closing call-to-action: the shared mist panel. */
+const CtaBlock = ({ tel, phone, light, bold, text }: { tel: string; phone: string; light: string; bold: string; text: string }) => (
+  <section className="pt-4 pb-16 md:pb-24">
     <div className="container mx-auto px-6 md:px-10">
-      <div className="grid lg:grid-cols-[1fr_auto] gap-8 lg:gap-14 items-center">
-        <div className="max-w-2xl">
-          <div className="el-eyebrow mb-3">
-            <ShieldCheck className="w-3.5 h-3.5 text-primary" />
-            Licensed by the state of New Jersey
-          </div>
-          <h2 className="text-2xl md:text-4xl font-bold text-accent-foreground leading-snug mb-3">{title}</h2>
-          <p className="text-accent-foreground/75 text-base leading-relaxed">{text}</p>
-        </div>
-        <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row sm:flex-wrap items-stretch gap-3">
-          <Link to="/free-consultation" className="el-btn-primary whitespace-nowrap">
-            Free Consultation <ArrowRight className="h-4 w-4" />
-          </Link>
-          <a href={`tel:+1${tel}`} className="el-btn bg-background text-foreground hover:text-primary whitespace-nowrap">
-            <Phone className="h-4 w-4" /> Call {phone}
-          </a>
-          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="el-btn bg-background text-foreground hover:text-primary whitespace-nowrap">
-            <MessageCircle className="h-4 w-4" /> WhatsApp
-          </a>
-        </div>
-      </div>
+      <CtaPanel
+        light={light}
+        bold={bold}
+        text={text}
+        ctaTo="/free-consultation"
+        ctaLabel="Free Consultation"
+        tel={tel}
+        phone={phone}
+        note="Licensed by the state of New Jersey"
+        extra={<a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 font-semibold text-primary underline-offset-4 hover:underline">
+          <MessageCircle className="h-4 w-4" /> WhatsApp</a>}
+      />
     </div>
   </section>
 );
@@ -143,43 +126,50 @@ const WHY_FAQS = [
   { q: "What happens if we're not happy with a caregiver?", a: "Tell us. We'll listen, address the concern and, if needed, match a different caregiver." },
 ];
 
+const NURSE_STEPS = [
+  { title: "Assess", text: "An in-home assessment of health, safety and daily routines." },
+  { title: "Plan", text: "A written, personalized care plan the caregiver follows." },
+  { title: "Supervise", text: "Regular oversight of caregivers and check-ins with your family." },
+  { title: "Update", text: "Changes to the plan whenever your loved one's needs change." },
+];
+
 const WhyMintexCare = ({ tel, phone }: { tel: string; phone: string }) => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   return (
     <>
-      <section className="pt-32 md:pt-40 pb-12 md:pb-14">
+      <section className={`pt-32 md:pt-40 pb-10 md:pb-14 ${HERO_BG}`}>
         <div className="container mx-auto px-6 md:px-10">
-          <div className="grid lg:grid-cols-[1.1fr_1fr] 2xl:grid-cols-[minmax(0,680px)_minmax(0,1fr)] gap-12 xl:gap-16 items-center">
+          <div className="grid lg:grid-cols-[1.1fr_1fr] gap-10 xl:gap-12 items-center">
             <div>
-              <Breadcrumb trail={[{ label: "Home", to: "/" }, { label: "About", to: "/about" }, { label: "Why MintexCare" }]} />
-              <Pill icon={ShieldCheck}>Why MintexCare</Pill>
-              <h1 className="font-bold text-foreground leading-[1.07] mb-6" style={{ fontSize: "clamp(2.3rem, 5vw, 3.6rem)" }}>
-                Care you can{" "}<br />trust at home
-              </h1>
-              <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-8 max-w-[580px]">
+              <Crumbs items={[{ label: "Home", to: "/" }, { label: "About", to: "/about" }, { label: "Why MintexCare" }]} />
+              <Badge className="mb-5 gap-1.5"><ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />Why MintexCare</Badge>
+              <TwoTone as="h1" size="hero" breakLine light="Care you can" bold="trust at home" className="mb-5" />
+              <p className={`${TEXT_MUTED} text-base md:text-[17px] leading-relaxed mb-8 max-w-[580px]`}>
                 Letting someone into your home to care for a person you love takes trust. Here's how MintexCare earns it:
                 state licensing, nurse supervision, thorough caregiver screening and care around the clock.
               </p>
-              <div className="flex flex-wrap gap-3">
-                <Link to="/free-consultation" className="el-btn-primary group">
-                  Free Consultation <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </Link>
-                <a href={`tel:+1${tel}`} className="el-btn-soft">
-                  <Phone className="h-4 w-4" /> Call {phone}
-                </a>
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                <PillLink to="/free-consultation">Free Consultation</PillLink>
+                <CallPill tel={tel}>Call {phone}</CallPill>
               </div>
             </div>
 
-            {/* Licence card — kept (it's the page's main fact); smaller corners, plain ticks */}
-            <div className="relative max-w-[480px] 2xl:max-w-none w-full mx-auto lg:mx-0 lg:justify-self-end">
-              <div className="rounded-2xl p-8 sm:p-10 bg-foreground text-background text-center">
-                <ShieldCheck className="w-14 h-14 mx-auto mb-5 text-background" strokeWidth={1.4} aria-hidden="true" />
-                <p className="text-sm text-background/60 font-semibold mb-2">MintexCare is</p>
-                <p className="text-2xl font-bold leading-snug mb-7">Licensed by the State<br />of New Jersey</p>
-                <ul className="text-left max-w-[280px] mx-auto border-t border-background/15">
+            {/* Licence card — white card with the hero shadow */}
+            <div className="max-w-[480px] w-full mx-auto lg:mx-0 lg:justify-self-end">
+              <div className={`rounded-3xl p-6 sm:p-8 ${CARD} ${PHOTO_SHADOW}`}>
+                <div className="flex items-center gap-4 mb-5">
+                  <span className={`${ICON_CIRCLE} h-14 w-14`}>
+                    <ShieldCheck className="w-7 h-7" strokeWidth={1.75} aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className={`text-sm ${TEXT_MUTED} font-semibold mb-0.5`}>MintexCare is</p>
+                    <p className={`text-xl sm:text-2xl font-bold ${TEXT_INK} leading-snug`}>Licensed by the State<br />of New Jersey</p>
+                  </div>
+                </div>
+                <ul className={`border-t ${LINE} divide-y ${DIVIDE}`}>
                   {["Bonded & insured", "RN-supervised care plans", "7-step caregiver screening", "Office: Mon–Fri, 9–5"].map(t => (
-                    <li key={t} className="flex items-center gap-3 py-2.5 border-b border-background/15 text-base text-background/90">
-                      <Check className="w-4 h-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+                    <li key={t} className={`flex items-center gap-3 py-3 text-[15px] ${TEXT_INK}`}>
+                      <Check className="w-4 h-4 shrink-0 text-primary" strokeWidth={2.5} aria-hidden="true" />
                       {t}
                     </li>
                   ))}
@@ -192,102 +182,108 @@ const WhyMintexCare = ({ tel, phone }: { tel: string; phone: string }) => {
 
       <StatsStrip />
 
-      {/* PILLARS — 6 open cells split by hairlines, plain blue icons (were white cards with icon squares) */}
-      <section className="py-14 md:py-20 bg-surface">
+      {/* PILLARS — six white cards with mist icon circles */}
+      <section className="py-12 md:py-16">
         <div className="container mx-auto px-6 md:px-10">
-          {/* Label hidden per audit: Our standards */}
-          <SectionHeading title="Our standards of care" />
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 border-t border-border">
+          <SectionHead light="Our standards" bold="of care" />
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
             {PILLARS.map(({ icon: I, title, text }) => (
-              <li key={title} className="py-7 border-b border-border">
-                <I className="w-7 h-7 text-primary mb-4" strokeWidth={1.75} aria-hidden="true" />
-                <h3 className="text-lg font-bold text-foreground mb-2">{title}</h3>
-                <p className="text-muted-foreground leading-relaxed text-sm">{text}</p>
+              <li key={title} className={`rounded-2xl ${CARD} ${CARD_HOVER} p-5 md:p-6`}>
+                <span className={`${ICON_CIRCLE} h-11 w-11 mb-4`}>
+                  <I className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
+                </span>
+                <h3 className={`text-base md:text-[17px] font-bold ${TEXT_INK} mb-1.5`}>{title}</h3>
+                <p className={`text-sm ${TEXT_MUTED} leading-relaxed`}>{text}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* SCREENING — numbered list with icons (were cards with icon squares + "Step N" pills) */}
-      <section className="py-14 md:py-20">
+      {/* SCREENING — numbered white cards */}
+      <section className="py-12 md:py-16">
         <div className="container mx-auto px-6 md:px-10">
-          {/* Label hidden per audit: Caregiver screening */}
-          <SectionHeading
-            title="Our 7-step screening"
+          <SectionHead
+            badge="Caregiver screening"
+            light="Our 7-step"
+            bold="screening"
             intro="Before any caregiver meets your family, they complete every one of these steps."
           />
-          <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 border-t border-border">
+          <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
             {SCREENING.map(({ icon: I, title, text }, i) => (
-              <li key={title} className="py-6 border-b border-border">
+              <li key={title} className={`rounded-2xl ${CARD} ${CARD_HOVER} p-5 md:p-6`}>
                 <div className="flex items-center justify-between gap-3 mb-4">
-                  <span className="font-serif font-bold text-primary text-3xl leading-none">
+                  <span className="grid place-items-center h-11 w-11 rounded-full bg-primary text-white font-bold text-base">
                     <span className="sr-only">Step </span>{i + 1}
                   </span>
-                  <I className="w-6 h-6 text-primary/70" strokeWidth={1.75} aria-hidden="true" />
+                  <I className="w-5 h-5 text-primary" strokeWidth={1.75} aria-hidden="true" />
                 </div>
-                <p className="font-bold text-foreground mb-1">{title}</p>
-                <p className="text-sm text-muted-foreground leading-relaxed">{text}</p>
+                <p className={`font-bold ${TEXT_INK} mb-1`}>{title}</p>
+                <p className={`text-sm ${TEXT_MUTED} leading-relaxed`}>{text}</p>
               </li>
             ))}
-            {/* The outcome — the one highlighted cell */}
-            <li className="py-6 border-b border-border">
-              <div className="h-full rounded-lg bg-accent p-5 flex flex-col justify-center">
-                <Check className="w-7 h-7 text-primary mb-3" strokeWidth={2.5} aria-hidden="true" />
-                <p className="font-bold text-lg text-foreground leading-snug">Then matched to your loved one</p>
-                <p className="text-sm text-muted-foreground mt-1">Based on needs, skills and personality.</p>
-              </div>
+            {/* The outcome — highlighted with a blue border */}
+            <li className={`rounded-2xl ${CARD} border-primary/40 dark:border-primary/40 p-5 md:p-6 flex flex-col justify-center`}>
+              <span className={`${ICON_CIRCLE} h-11 w-11 mb-4`}>
+                <Check className="w-5 h-5" strokeWidth={2.5} aria-hidden="true" />
+              </span>
+              <p className={`font-bold text-lg ${TEXT_INK} leading-snug`}>Then matched to your loved one</p>
+              <p className={`text-sm ${TEXT_MUTED} mt-1`}>Based on needs, skills and personality.</p>
             </li>
           </ol>
         </div>
       </section>
 
       {/* NURSE OVERSIGHT + CHECKLIST */}
-      <section className="py-14 md:py-20 bg-surface">
+      <section className="py-12 md:py-16">
         <div className="container mx-auto px-6 md:px-10">
           <div className="grid lg:grid-cols-2 gap-10 xl:gap-16 items-start">
             <div>
-              <div className="el-eyebrow mb-3">
-                <HeartPulse className="w-3.5 h-3.5 text-primary" />
-                Nurse oversight
-              </div>
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground leading-tight mb-5">Nurse-supervised care</h2>
-              <p className="text-muted-foreground leading-relaxed mb-7">Our RNs don't just sign off on paperwork. They stay involved in your loved one's care from the first visit.</p>
-              <ol className="border-t border-border">
-                {[
-                  { title: "Assess", text: "An in-home assessment of health, safety and daily routines." },
-                  { title: "Plan", text: "A written, personalized care plan the caregiver follows." },
-                  { title: "Supervise", text: "Regular oversight of caregivers and check-ins with your family." },
-                  { title: "Update", text: "Changes to the plan whenever your loved one's needs change." },
-                ].map(({ title, text }, i) => (
-                  <li key={title} className="flex gap-5 py-4 border-b border-border">
-                    <span className="w-7 shrink-0 font-serif font-bold text-primary text-2xl leading-none pt-0.5">{i + 1}</span>
-                    <div>
-                      <p className="font-bold text-foreground">{title}</p>
-                      <p className="text-sm text-muted-foreground leading-relaxed">{text}</p>
-                    </div>
-                  </li>
-                ))}
+              <SectionHead
+                badge={<span className="inline-flex items-center gap-1.5"><HeartPulse className="w-3.5 h-3.5" aria-hidden="true" />Nurse oversight</span>}
+                light="Nurse-supervised"
+                bold="care"
+                intro="Our RNs don't just sign off on paperwork. They stay involved in your loved one's care from the first visit."
+                className="mb-8"
+              />
+              <ol>
+                {NURSE_STEPS.map(({ title, text }, i) => {
+                  const last = i === NURSE_STEPS.length - 1;
+                  return (
+                    <li key={title} className={`flex gap-5 ${last ? "" : "pb-6"}`}>
+                      <div className="flex flex-col items-center shrink-0">
+                        <span className="grid place-items-center h-11 w-11 rounded-full bg-primary text-white font-bold text-base">{i + 1}</span>
+                        {!last && <span aria-hidden="true" className="flex-1 w-px mt-2 bg-primary/25" />}
+                      </div>
+                      <div className="pt-2">
+                        <p className={`font-bold ${TEXT_INK} text-lg mb-1`}>{title}</p>
+                        <p className={`text-sm ${TEXT_MUTED} leading-relaxed`}>{text}</p>
+                      </div>
+                    </li>
+                  );
+                })}
               </ol>
             </div>
 
-            {/* Agency checklist — kept as a panel (real content); white with a hairline, no dark header box */}
-            <div className="bg-background rounded-xl border border-border">
-              <div className="px-7 pt-7 pb-5 border-b border-border">
-                <p className="text-sm text-muted-foreground font-semibold mb-1">Choosing an agency?</p>
-                <h3 className="text-xl font-bold text-foreground">What to look for, and what you get with MintexCare</h3>
+            {/* Agency checklist — white card */}
+            <div className={`rounded-3xl ${CARD} overflow-hidden`}>
+              <div className={`px-6 md:px-7 pt-6 md:pt-7 pb-5 border-b ${LINE}`}>
+                <p className={`text-sm ${TEXT_MUTED} font-semibold mb-1`}>Choosing an agency?</p>
+                <h3 className={`text-xl font-bold ${TEXT_INK} leading-snug`}>What to look for, and what you get with MintexCare</h3>
               </div>
-              <ul className="divide-y divide-border px-7">
+              <ul className={`divide-y ${DIVIDE} px-6 md:px-7`}>
                 {CHECKLIST.map(item => (
                   <li key={item} className="flex items-center justify-between gap-4 py-3.5">
-                    <span className="text-foreground text-sm">{item}</span>
-                    <Check className="w-4 h-4 text-primary shrink-0" strokeWidth={2.5} aria-label="Yes" />
+                    <span className={`${TEXT_INK} text-sm`}>{item}</span>
+                    <span className={`${ICON_CIRCLE} h-6 w-6`}>
+                      <Check className="w-3.5 h-3.5" strokeWidth={2.5} aria-label="Yes" />
+                    </span>
                   </li>
                 ))}
               </ul>
-              <div className="px-7 py-4 border-t border-border">
-                <Link to="/resources/guides#agency-questions" className="el-link group text-sm">
-                  Printable: questions to ask any agency <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              <div className={`px-6 md:px-7 py-4 border-t ${LINE}`}>
+                <Link to="/resources/guides#agency-questions" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline">
+                  Printable: questions to ask any agency <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             </div>
@@ -295,31 +291,29 @@ const WhyMintexCare = ({ tel, phone }: { tel: string; phone: string }) => {
         </div>
       </section>
 
-      {/* FAQ — heading left, divided rows right */}
-      <section className="py-14 md:py-20">
+      {/* FAQ — heading left, questions as white cards right */}
+      <section className="py-12 md:py-16">
         <div className="container mx-auto px-6 md:px-10">
-          {/* Heading left (sticks while you read the questions), numbered divided rows right */}
           <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] gap-8 lg:gap-16 items-start">
-            <div className="lg:sticky lg:top-32 lg:pt-4">
-              {/* Label hidden per audit: FAQ */}
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground leading-tight">Trust & safety questions</h2>
-              <span aria-hidden="true" className="block h-1 w-14 bg-primary rounded-full mt-5" />
+            <div className="lg:sticky lg:top-32">
+              <SectionHead badge="FAQ" light="Trust & safety" bold="questions" className="mb-0" />
             </div>
-            <div className="border-t border-border">
+            <div className="space-y-3">
               {WHY_FAQS.map((f, i) => {
                 const open = openFaq === i;
                 return (
-                  <div key={f.q} className="border-b border-border">
+                  <div key={f.q} className={`rounded-2xl ${CARD} ${open ? "border-primary/40" : ""} transition-colors`}>
                     <button type="button" onClick={() => setOpenFaq(open ? null : i)} aria-expanded={open} aria-controls={`wfaq-${i}`}
-                      className="w-full flex items-center gap-4 md:gap-5 text-left py-5 md:py-6 group">
-                      <span aria-hidden="true" className="w-7 shrink-0 text-sm font-bold tabular-nums text-primary/60">{String(i + 1).padStart(2, "0")}</span>
-                      <span className={`flex-1 text-[17px] font-semibold leading-snug transition-colors ${open ? "text-primary" : "text-foreground group-hover:text-primary"}`}>{f.q}</span>
-                      <ChevronDown className={`h-5 w-5 shrink-0 text-primary transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+                      className="w-full flex items-center gap-4 text-left px-5 py-4 md:px-6 md:py-5 group">
+                      <span className={`flex-1 text-base md:text-[17px] font-semibold leading-snug transition-colors ${open ? "text-primary" : `${TEXT_INK} group-hover:text-primary`}`}>{f.q}</span>
+                      <span className={`${ICON_CIRCLE} h-8 w-8`}>
+                        <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+                      </span>
                     </button>
                     {/* Answer stays in the HTML when closed so search engines can read it. */}
                     <div id={`wfaq-${i}`} className="grid transition-all duration-300 ease-out" style={{ gridTemplateRows: open ? "1fr" : "0fr" }}>
                       <div className="overflow-hidden">
-                        <p className="text-muted-foreground leading-relaxed pb-6 pl-11 md:pl-12 pr-9">{f.a}</p>
+                        <p className={`${TEXT_MUTED} leading-relaxed px-5 md:px-6 pb-5 pr-14`}>{f.a}</p>
                       </div>
                     </div>
                   </div>
@@ -330,14 +324,16 @@ const WhyMintexCare = ({ tel, phone }: { tel: string; phone: string }) => {
         </div>
       </section>
 
-      <CtaBlock tel={tel} phone={phone} title="Meet the team that will care for your family" text="Book a free consultation. We'll answer every question about our licensing, nurses and caregivers." />
+      <CtaBlock tel={tel} phone={phone} light="Meet the team that will" bold="care for your family" text="Book a free consultation. We'll answer every question about our licensing, nurses and caregivers." />
     </>
   );
 };
 
 /* ════════════════════════════════════════════
-   /reviews — testimonials, paged (same open-column style as the home page)
+   /reviews — testimonials, paged
    ════════════════════════════════════════════ */
+
+const PAGER_BTN = `grid place-items-center h-12 w-12 rounded-full ${CARD} ${TEXT_INK} transition-colors hover:border-primary/50 hover:text-primary`;
 
 const Reviews = ({ tel, phone }: { tel: string; phone: string }) => {
   const { testimonials } = useAdmin();
@@ -360,15 +356,13 @@ const Reviews = ({ tel, phone }: { tel: string; phone: string }) => {
 
   return (
     <>
-      <section className="pt-32 md:pt-40 pb-10 md:pb-12">
+      <section className={`pt-32 md:pt-40 pb-10 md:pb-14 ${HERO_BG}`}>
         <div className="container mx-auto px-6 md:px-10">
           <div className="max-w-3xl">
-            <Breadcrumb trail={[{ label: "Home", to: "/" }, { label: "About", to: "/about" }, { label: "Reviews" }]} />
-            <Pill icon={Heart}>Testimonials</Pill>
-            <h1 className="font-bold text-foreground leading-[1.07] mb-6" style={{ fontSize: "clamp(2.3rem, 5vw, 3.6rem)" }}>
-              What families{" "}<br />say about us
-            </h1>
-            <p className="text-muted-foreground text-base md:text-lg leading-relaxed max-w-[600px]">
+            <Crumbs items={[{ label: "Home", to: "/" }, { label: "About", to: "/about" }, { label: "Reviews" }]} />
+            <Badge className="mb-5 gap-1.5"><Heart className="w-3.5 h-3.5" aria-hidden="true" />Testimonials</Badge>
+            <TwoTone as="h1" size="hero" breakLine light="What families" bold="say about us" className="mb-5" />
+            <p className={`${TEXT_MUTED} text-base md:text-[17px] leading-relaxed max-w-[600px]`}>
               Real words from the families and clients we've had the privilege of caring for across New Jersey.
             </p>
           </div>
@@ -377,20 +371,17 @@ const Reviews = ({ tel, phone }: { tel: string; phone: string }) => {
 
       <StatsStrip />
 
-      <section className="py-14 md:py-20 bg-surface">
+      <section className="py-12 md:py-16">
         <div className="container mx-auto px-6 md:px-10">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8 md:mb-10">
-            {/* Label hidden per audit: Testimonials */}
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground leading-tight">Family reviews</h2>
+            <SectionHead light="Family" bold="reviews" className="mb-0" />
             {count > 0 && pages > 1 && (
               <div className="flex items-center gap-3 self-start md:self-auto">
-                <button type="button" onClick={() => go(page - 1)} aria-label="Previous testimonials"
-                  className="h-12 w-12 rounded-full border border-border bg-background flex items-center justify-center text-foreground transition-colors hover:border-primary hover:text-primary">
+                <button type="button" onClick={() => go(page - 1)} aria-label="Previous testimonials" className={PAGER_BTN}>
                   <ChevronLeft className="h-5 w-5" />
                 </button>
-                <span className="text-sm font-semibold text-muted-foreground tabular-nums">{page + 1} / {pages}</span>
-                <button type="button" onClick={() => go(page + 1)} aria-label="Next testimonials"
-                  className="h-12 w-12 rounded-full border border-border bg-background flex items-center justify-center text-foreground transition-colors hover:border-primary hover:text-primary">
+                <span className={`text-sm font-semibold ${TEXT_MUTED} tabular-nums`}>{page + 1} / {pages}</span>
+                <button type="button" onClick={() => go(page + 1)} aria-label="Next testimonials" className={PAGER_BTN}>
                   <ChevronRight className="h-5 w-5" />
                 </button>
               </div>
@@ -398,27 +389,22 @@ const Reviews = ({ tel, phone }: { tel: string; phone: string }) => {
           </div>
 
           {count === 0 ? (
-            <div className="max-w-2xl border-t border-border pt-8">
-              <Quote className="w-8 h-8 text-primary mb-4" strokeWidth={1.75} aria-hidden="true" />
-              <p className="text-xl font-bold text-foreground mb-2">Family stories are on their way</p>
-              <p className="text-muted-foreground leading-relaxed mb-6">We're gathering testimonials from the families we care for. In the meantime, we're happy to talk about our care, our nurses and our caregivers.</p>
-              <a href={`tel:+1${tel}`} className="el-btn-primary">
-                <Phone className="h-4 w-4" /> Call {phone}
-              </a>
+            <div className={`max-w-2xl rounded-2xl ${CARD} p-6 md:p-8`}>
+              <span className={`${ICON_CIRCLE} h-11 w-11 mb-4`}>
+                <Quote className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
+              </span>
+              <p className={`text-xl font-bold ${TEXT_INK} mb-2`}>Family stories are on their way</p>
+              <p className={`${TEXT_MUTED} leading-relaxed mb-6`}>We're gathering testimonials from the families we care for. In the meantime, we're happy to talk about our care, our nurses and our caregivers.</p>
+              <CallPill tel={tel}>Call {phone}</CallPill>
             </div>
           ) : (
-            <ul className={`grid border-t border-border ${perView === 3 ? "lg:grid-cols-3" : perView === 2 ? "sm:grid-cols-2" : ""}`}>
-              {visible.map((t, i) => (
-                <li
-                  key={t.id}
-                  className={[
-                    "flex flex-col py-8 sm:px-8",
-                    i === 0 ? "sm:pl-0" : "border-t sm:border-t-0 sm:border-l border-border",
-                    i === visible.length - 1 ? "sm:pr-0" : "",
-                  ].join(" ")}
-                >
+            <ul className={`grid gap-4 md:gap-5 ${perView === 3 ? "lg:grid-cols-3" : perView === 2 ? "sm:grid-cols-2" : ""}`}>
+              {visible.map(t => (
+                <li key={t.id} className={`flex flex-col rounded-2xl ${CARD} p-6 md:p-7`}>
                   <div className="flex items-start justify-between gap-3 mb-5">
-                    <span aria-hidden="true" className="font-serif font-bold text-primary/90 leading-none text-[4rem] h-8 -mt-1 select-none">&ldquo;</span>
+                    <span className={`${ICON_CIRCLE} h-11 w-11`}>
+                      <Quote className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
+                    </span>
                     <div className="flex flex-col items-end gap-1.5 pt-1">
                       <div className="flex gap-0.5" aria-label={`${t.rating} out of 5 stars`}>
                         {Array.from({ length: 5 }).map((_, s) => (
@@ -428,14 +414,14 @@ const Reviews = ({ tel, phone }: { tel: string; phone: string }) => {
                       <span className="text-xs font-bold uppercase tracking-wider text-primary">{storyLabel(t)}</span>
                     </div>
                   </div>
-                  <p className="text-foreground text-[1.0625rem] leading-relaxed flex-1 mb-7">"{t.text}"</p>
-                  <div className="flex items-center gap-3 pt-5 border-t border-border/70">
-                    <span className="w-11 h-11 rounded-full flex items-center justify-center shrink-0 bg-accent text-primary font-bold">
+                  <p className={`${TEXT_INK} text-[1.0625rem] leading-relaxed flex-1 mb-6`}>"{t.text}"</p>
+                  <div className={`flex items-center gap-3 pt-5 border-t ${LINE}`}>
+                    <span className={`${ICON_CIRCLE} w-11 h-11 font-bold`}>
                       {initials(t.name)}
                     </span>
                     <div className="min-w-0">
-                      <p className="font-bold text-foreground leading-tight truncate">{displayName(t)}</p>
-                      {byline(t) && <p className="text-sm text-muted-foreground">{byline(t)}</p>}
+                      <p className={`font-bold ${TEXT_INK} leading-tight truncate`}>{displayName(t)}</p>
+                      {byline(t) && <p className={`text-sm ${TEXT_MUTED}`}>{byline(t)}</p>}
                     </div>
                   </div>
                 </li>
@@ -443,20 +429,22 @@ const Reviews = ({ tel, phone }: { tel: string; phone: string }) => {
             </ul>
           )}
 
-          {/* Link to the trust page — a bordered row with a plain icon (was a dark card) */}
+          {/* Link to the trust page — white card row */}
           <Link to="/about/why-mintexcare"
-            className="group mt-12 flex flex-col sm:flex-row sm:items-center gap-4 rounded-xl border border-border bg-background p-6 md:px-8 hover:border-primary transition-colors">
-            <ShieldCheck className="w-8 h-8 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
-            <span className="flex-1">
-              <span className="block font-bold text-foreground group-hover:text-primary transition-colors">Why families trust MintexCare</span>
-              <span className="block text-sm text-muted-foreground">State licensing, nurse supervision and our 7-step caregiver screening.</span>
+            className={`group mt-10 flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl ${CARD} ${CARD_HOVER} p-5 md:p-6`}>
+            <span className={`${ICON_CIRCLE} h-11 w-11`}>
+              <ShieldCheck className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
             </span>
-            <ArrowRight className="h-5 w-5 text-primary transition-transform group-hover:translate-x-0.5" />
+            <span className="flex-1">
+              <span className={`block font-bold ${TEXT_INK} group-hover:text-primary transition-colors`}>Why families trust MintexCare</span>
+              <span className={`block text-sm ${TEXT_MUTED}`}>State licensing, nurse supervision and our 7-step caregiver screening.</span>
+            </span>
+            <ArrowRight className="h-5 w-5 text-primary" />
           </Link>
         </div>
       </section>
 
-      <CtaBlock tel={tel} phone={phone} title="Experience the MintexCare difference" text="Talk to a care coordinator today and arrange a free in-home assessment, with no obligation." />
+      <CtaBlock tel={tel} phone={phone} light="Experience the" bold="MintexCare difference" text="Talk to a care coordinator today and arrange a free in-home assessment, with no obligation." />
     </>
   );
 };

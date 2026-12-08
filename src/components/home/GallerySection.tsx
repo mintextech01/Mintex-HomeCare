@@ -1,4 +1,5 @@
 import { useAdmin } from "@/contexts/AdminContext";
+import { SectionHead, TEXT_MUTED } from "@/components/site/ui";
 
 /**
  * Audit Phase 1: a photo strip instead of framed cards — the first photo is large (2×2 on
@@ -12,14 +13,9 @@ const GallerySection = () => {
   if (gallery.length === 0) return null;
 
   return (
-    <section className="py-14 md:py-20">
+    <section className="py-12 md:py-16">
       <div className="container mx-auto px-6 md:px-10">
-        <div className="mb-8 md:mb-10">
-          {/* Label hidden per audit: <div className="el-eyebrow mb-3">Our gallery</div> */}
-          <h2 className="text-3xl md:text-[2.625rem] font-serif font-bold text-foreground leading-tight">
-            Our caregivers at work
-          </h2>
-        </div>
+        <SectionHead badge="Our gallery" light="Our caregivers" bold="at work" />
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-5 md:gap-x-4 md:gap-y-6">
           {gallery.map((img, i) => {
@@ -30,7 +26,7 @@ const GallerySection = () => {
                 className={`flex flex-col ${lead ? "col-span-2 lg:row-span-2" : ""}`}
               >
                 <div
-                  className={`relative overflow-hidden rounded-md bg-muted ${
+                  className={`relative overflow-hidden rounded-2xl bg-[#EEF3FA] dark:bg-[#232A33] ${
                     lead ? "aspect-[4/3] lg:aspect-auto lg:flex-1 lg:min-h-[320px]" : "aspect-[4/3]"
                   }`}
                 >
@@ -42,7 +38,7 @@ const GallerySection = () => {
                   />
                 </div>
                 {img.caption && (
-                  <figcaption className="pt-2.5 text-sm text-muted-foreground font-sans leading-snug">
+                  <figcaption className={`pt-2.5 text-sm ${TEXT_MUTED} leading-snug`}>
                     {img.caption}
                   </figcaption>
                 )}

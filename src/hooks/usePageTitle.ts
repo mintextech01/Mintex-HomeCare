@@ -25,14 +25,14 @@ const pageMeta: Record<string, PageMeta> = {
   "/about": {
     title: "About MintexCare | Home Care Agency in Edison, NJ",
     description:
-      "Meet MintexCare, a home healthcare agency in Edison, NJ caring for families across 12 New Jersey counties, from Middlesex and Monmouth to Bergen and Ocean.",
+      "Meet MintexCare, a home healthcare agency in Edison, NJ caring for families across all 21 New Jersey counties, from Bergen and Sussex to Camden and Cape May.",
     canonical: "https://mintexcare.com/about",
     crumb: "About",
   },
   "/services": {
     title: "Home Care Services in New Jersey | MintexCare",
     description:
-      "Personal care, companion care, skilled nursing, dementia care, post-surgery, respite and live-in care at home across 12 New Jersey counties. Free consultation: (732) 268-5112.",
+      "Personal care, companion care, skilled nursing, dementia care, post-surgery, respite and live-in care at home across all 21 New Jersey counties. Free consultation: (732) 268-5112.",
     canonical: "https://mintexcare.com/services",
     crumb: "Services",
   },
@@ -224,9 +224,9 @@ const pageMeta: Record<string, PageMeta> = {
     noindex: true,
   },
   "/areas-we-serve": {
-    title: "Areas We Serve | Home Care in 12 NJ Counties | MintexCare",
+    title: "Areas We Serve | Home Care in All 21 NJ Counties | MintexCare",
     description:
-      "MintexCare provides home care and skilled nursing across 12 New Jersey counties, from Middlesex, Monmouth and Somerset to Bergen, Essex, Ocean and Burlington. Find your town.",
+      "MintexCare provides home care and skilled nursing across all 21 New Jersey counties, from Bergen, Sussex and Warren to Middlesex, Monmouth, Camden and Cape May. Find your town.",
     canonical: "https://mintexcare.com/areas-we-serve",
     crumb: "Areas We Serve",
   },

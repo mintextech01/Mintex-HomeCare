@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Star, ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { useAdmin, type Testimonial } from "@/contexts/AdminContext";
 import { storyLabel, displayName, byline } from "@/lib/testimonials";
+import { SectionHead, CARD, LINE, TEXT_INK, TEXT_MUTED } from "@/components/site/ui";
 
 /** Reviews shown side by side at once (paged in groups of this size when there are more). */
 const PER_PAGE = 3;
@@ -19,13 +20,13 @@ const Stars = ({ rating, size = "h-4 w-4" }: { rating: number; size?: string }) 
 const Author = ({ t, large = false }: { t: Testimonial; large?: boolean }) => (
   <div className="flex items-center gap-3.5">
     <div
-      className={`${large ? "h-12 w-12 text-lg" : "h-10 w-10 text-base"} rounded-full bg-accent text-primary flex items-center justify-center flex-shrink-0 font-serif font-bold`}
+      className={`${large ? "h-12 w-12 text-lg" : "h-10 w-10 text-base"} rounded-full bg-[#EEF3FA] dark:bg-[rgba(255,255,255,0.08)] text-primary flex items-center justify-center flex-shrink-0 font-bold`}
       aria-hidden="true"
     >
       {t.name.charAt(0)}
     </div>
     <div className="min-w-0">
-      <p className="font-serif font-bold text-foreground text-base leading-tight">{displayName(t)}</p>
+      <p className={`font-bold ${TEXT_INK} text-base leading-tight`}>{displayName(t)}</p>
       <p className="text-sm text-muted-foreground font-sans leading-snug mt-0.5 flex flex-wrap items-center gap-x-2">
         {byline(t) && <span>{byline(t)}</span>}
         {byline(t) && <span aria-hidden="true" className="text-border">|</span>}
@@ -63,22 +64,20 @@ const TestimonialsSection = () => {
 
         {/* ── Header: heading left, link + paging right ── */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 md:mb-12">
-          <div>
-            {/* Label hidden per audit: <div className="el-eyebrow mb-3">Testimonials</div> */}
-            <h2 className="text-3xl md:text-[2.625rem] font-serif font-bold text-foreground leading-snug mb-3">
-              What families say about us
-            </h2>
-            <p className="text-base text-muted-foreground font-sans leading-relaxed max-w-xl">
-              Real stories from the families we have had the privilege of serving every day.
-            </p>
-          </div>
+          <SectionHead
+            badge="Testimonials"
+            light="What families say"
+            bold="about us"
+            intro="Real stories from the families we have had the privilege of serving every day."
+            className="mb-0"
+          />
 
           <div className="flex items-center gap-6 self-start md:self-auto">
             {pages > 1 && (
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => go(safePage - 1)}
-                  className="h-12 w-12 rounded-full border border-border bg-background flex items-center justify-center text-foreground transition-colors duration-200 hover:border-primary hover:text-primary"
+                  className={`h-12 w-12 rounded-full ${CARD} flex items-center justify-center ${TEXT_INK} transition-colors duration-200 hover:border-primary/50 hover:text-primary`}
                   aria-label="Previous reviews"
                 >
                   <ChevronLeft className="h-5 w-5" />
@@ -88,58 +87,51 @@ const TestimonialsSection = () => {
                 </span>
                 <button
                   onClick={() => go(safePage + 1)}
-                  className="h-12 w-12 rounded-full border border-border bg-background flex items-center justify-center text-foreground transition-colors duration-200 hover:border-primary hover:text-primary"
+                  className={`h-12 w-12 rounded-full ${CARD} flex items-center justify-center ${TEXT_INK} transition-colors duration-200 hover:border-primary/50 hover:text-primary`}
                   aria-label="Next reviews"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>
               </div>
             )}
-            <Link to="/reviews" className="el-link group">
-              Read All Reviews <ArrowRight className="h-4 w-4 flex-shrink-0 transition-transform group-hover:translate-x-0.5" />
+            <Link to="/reviews" className="group inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary">
+              Read All Reviews <ArrowRight className="h-4 w-4 flex-shrink-0" />
             </Link>
           </div>
         </div>
 
         {shown.length === 0 ? (
           /* No reviews yet — same message as before, without the box */
-          <div className="border-t border-border pt-8 max-w-xl">
-            <p className="text-xl font-serif font-bold text-foreground mb-2">Family stories are on their way</p>
-            <p className="text-muted-foreground font-sans leading-relaxed">
+          <div className={`rounded-2xl ${CARD} p-6 md:p-8 max-w-xl`}>
+            <p className={`text-xl font-bold ${TEXT_INK} mb-2`}>Family stories are on their way</p>
+            <p className={`${TEXT_MUTED} leading-relaxed`}>
               We're gathering reviews from the families we care for. Until then, see why families trust MintexCare.
             </p>
-            <Link to="/about/why-mintexcare" className="el-link group mt-3">
-              Why Families Trust Us <ArrowRight className="h-4 w-4 flex-shrink-0 transition-transform group-hover:translate-x-0.5" />
+            <Link to="/about/why-mintexcare" className="group inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary mt-3">
+              Why Families Trust Us <ArrowRight className="h-4 w-4 flex-shrink-0" />
             </Link>
           </div>
         ) : (
-          <ul className="grid md:grid-cols-3 border-t border-border">
+          <ul className="grid md:grid-cols-3 gap-4 md:gap-5">
             {shown.map((t, i) => (
-              <li
-                key={`${safePage}-${i}`}
-                className={[
-                  "flex flex-col pt-9 pb-2 md:pb-0 md:px-10",
-                  i === 0 ? "md:pl-0" : "border-t md:border-t-0 md:border-l border-border pt-9",
-                  i === shown.length - 1 ? "md:pr-0" : "",
-                ].join(" ")}
-              >
-                <figure className="flex flex-col h-full pb-9 md:pb-2">
+              <li key={`${safePage}-${i}`} className={`flex flex-col rounded-2xl ${CARD} p-6 md:p-7`}>
+                <figure className="flex flex-col h-full">
                   {/* quote mark + stars on one line */}
                   <div className="flex items-start justify-between gap-4 mb-5">
-                    <span aria-hidden="true" className="font-serif font-bold text-primary/90 leading-none text-[4rem] h-8 -mt-1 select-none">
+                    <span aria-hidden="true" className="font-bold text-primary/90 leading-none text-[4rem] h-8 -mt-1 select-none">
                       &ldquo;
                     </span>
                     <div className="flex flex-col items-end gap-1.5 pt-1">
                       <Stars rating={t.rating} />
-                      <span className="text-xs font-sans font-bold uppercase tracking-wider text-primary">{storyLabel(t)}</span>
+                      <span className="text-xs font-bold uppercase tracking-wider text-primary">{storyLabel(t)}</span>
                     </div>
                   </div>
 
-                  <blockquote className="text-foreground text-[1.0625rem] md:text-lg font-sans leading-relaxed mb-8 flex-1">
+                  <blockquote className={`${TEXT_INK} text-base md:text-[17px] leading-relaxed mb-6 flex-1`}>
                     "{t.text}"
                   </blockquote>
 
-                  <figcaption className="pt-5 border-t border-border/70">
+                  <figcaption className={`pt-5 border-t ${LINE}`}>
                     <Author t={t} />
                   </figcaption>
                 </figure>

@@ -1,11 +1,13 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useAdmin } from "@/contexts/AdminContext";
 
 /**
- * Styled like the home hero / About: pill badge + two-tone Montserrat heading + pill button on the
+ * Styled like the home hero / About: pill badge + two-tone Nunito heading + pill button on the
  * left (sticky on desktop), six compact white cards on the right (picture left, text right).
- * If a photo is uploaded in Admin for an item (nursingCard1–6), it shows in full (not cropped)
+ * Each card shows the same photo as its service page (Admin → Services — 3. Nursing Care at Home,
+ * one photo per service), in full (not cropped)
  * on the left of the card; otherwise no picture. Titles, descriptions and links are unchanged.
  */
 const cards = [
@@ -47,17 +49,20 @@ const cards = [
   },
 ];
 
+/** Same order as `cards`: the service page photo keys (one photo per service, used in both places). */
 const cardKeys = [
-  "nursingCard1",
-  "nursingCard2",
-  "nursingCard3",
-  "nursingCard4",
-  "nursingCard5",
-  "nursingCard6",
+  "svcPhysicalTherapy",
+  "svcOccupationalTherapy",
+  "svcSpeechTherapy",
+  "svcIvTherapy",
+  "svcWoundCare",
+  "svcMedicationManagement",
 ] as const;
 
 const NursingSection = () => {
-  const { siteImages } = useAdmin();
+  const { siteImages, requestSiteImages } = useAdmin();
+  // These photos belong to the service pages, so the homepage loads them here itself.
+  useEffect(() => { requestSiteImages([...cardKeys]); }, [requestSiteImages]);
 
   return (
     <section className="py-14 md:py-20">
@@ -71,26 +76,16 @@ const NursingSection = () => {
               Specialized care
             </div>
             <h2
-              className="font-light text-[#0F2A4F] dark:text-white leading-[1.12] tracking-[-0.01em] mb-8"
+              className="font-light text-[#0F2A4F] dark:text-white leading-[1.12] tracking-[-0.01em]"
               style={{ fontSize: "clamp(2rem, 3.4vw, 3rem)" }}
             >
-              Nursing care<br />
+              Specialized care<br />
               <span className="font-bold text-primary">at home</span>
             </h2>
-            <Link
-              to="/services"
-              className="group inline-flex items-center justify-center gap-3 min-h-12 rounded-full bg-primary pl-5 sm:pl-6 pr-2 py-2
-                         whitespace-nowrap text-[14px] sm:text-[15px] font-semibold text-white shadow-lg transition-colors hover:bg-[#173F75]
-                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-            >
-              View All Services
-              <span className="grid place-items-center h-9 w-9 rounded-full bg-[#FFFFFF] text-primary">
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </span>
-            </Link>
           </div>
 
-          {/* White cards (same frame + soft shadow as the hero panel), two columns from tablet up */}
+          {/* White cards, two columns from tablet up; "View All Services" on the right below them */}
+          <div>
           <ul className="grid sm:grid-cols-2 gap-3 md:gap-4">
             {cards.map((card, idx) => {
               const customImg = siteImages[cardKeys[idx]];
@@ -129,6 +124,20 @@ const NursingSection = () => {
               );
             })}
           </ul>
+          <div className="mt-6 flex justify-end">
+            <Link
+              to="/services"
+              className="group inline-flex items-center justify-center gap-3 min-h-12 rounded-full bg-primary pl-5 sm:pl-6 pr-2 py-2
+                         whitespace-nowrap text-[14px] sm:text-[15px] font-semibold text-white shadow-lg transition-colors hover:bg-[#173F75]
+                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            >
+              View All Services
+              <span className="grid place-items-center h-9 w-9 rounded-full bg-[#FFFFFF] text-primary">
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+          </div>
+          </div>
 
         </div>
       </div>

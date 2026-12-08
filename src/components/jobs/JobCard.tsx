@@ -20,7 +20,7 @@ export function JobCard({ job, onDetailsClick, onApplyClick }: JobCardProps) {
     <motion.div>
       {/* Design audit: no scroll fade; 12px corners instead of 20px. */}
       <Card
-        className="h-full flex flex-col overflow-hidden rounded-xl border-0 shadow-none bg-surface transition-shadow duration-300 cursor-pointer"
+        className="h-full flex flex-col overflow-hidden rounded-2xl border border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)] shadow-none bg-[#FFFFFF] dark:bg-[#1B1F25] transition-colors hover:border-primary/50 cursor-pointer"
         onClick={() => onDetailsClick(job)}
       >
         <CardHeader className="pb-3">
@@ -73,7 +73,7 @@ export function JobCard({ job, onDetailsClick, onApplyClick }: JobCardProps) {
             <motion.div className="flex-1">
               <Button
                 size="sm"
-                className="w-full rounded-xl font-bold bg-primary text-primary-foreground hover:bg-primary/90"
+                className="w-full rounded-full font-semibold bg-primary text-primary-foreground hover:bg-[#173F75]"
                 onClick={(e) => {
                   e.stopPropagation();
                   onApplyClick(job);
@@ -85,7 +85,7 @@ export function JobCard({ job, onDetailsClick, onApplyClick }: JobCardProps) {
             <motion.div>
               <Button
                 size="sm"
-                className="rounded-full font-medium bg-background text-foreground transition-colors"
+                className="rounded-full font-medium bg-[#EEF3FA] dark:bg-[rgba(255,255,255,0.08)] text-primary transition-colors hover:bg-[#E2EAF6]"
                 onClick={(e) => {
                   e.stopPropagation();
                   onDetailsClick(job);

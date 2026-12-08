@@ -14,8 +14,9 @@ const features = [
  *   - sits straight on the page (no outer box)
  *   - photo in a white frame panel with the hero's soft shadow + a small white "Based in Edison"
  *     card overlapping its corner (like the hero's facts card)
- *   - pill badge, Montserrat heading (light navy + bold blue), points in a white card,
- *     pill CTA with a white arrow circle. Brand blues only.
+ *   - text sits in the hero's white rounded panel, overlapping the photo on desktop (like the
+ *     hero panel overlaps the hero photo): pill badge, Nunito heading (light navy + bold blue),
+ *     intro, hero-style tick list under a hairline, pill CTA. Brand blues only.
  */
 const AboutSection = () => {
   const { siteImages } = useAdmin();
@@ -24,7 +25,7 @@ const AboutSection = () => {
     <section id="about" className="pt-6 pb-14 md:pt-8 md:pb-20">
       <div className="container mx-auto px-6 md:px-10">
         <div className="hero-mx relative">
-          <div className="grid lg:grid-cols-[5fr_6fr] gap-12 xl:gap-20 items-center">
+          <div className="grid lg:grid-cols-[6fr_5fr] gap-12 lg:gap-0 items-center">
 
             {/* ── LEFT: framed photo + floating card ── */}
             <div className="relative order-2 lg:order-1 pb-8 lg:pb-0">
@@ -52,8 +53,12 @@ const AboutSection = () => {
               </div>
             </div>
 
-            {/* ── RIGHT: text ── */}
-            <div className="order-1 lg:order-2">
+            {/* ── RIGHT: text in the hero's white rounded panel, overlapping the photo on desktop ── */}
+            <div className="order-1 lg:order-2 relative z-10 lg:-ml-28 xl:-ml-36
+                            rounded-3xl lg:rounded-[32px] bg-[#FFFFFF] dark:bg-[#1B1F25]
+                            border border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)]
+                            shadow-[0_24px_60px_-24px_rgba(15,42,79,0.22)]
+                            p-6 sm:p-8 lg:py-10 lg:px-10 xl:py-12 xl:px-14">
               <div className="inline-flex items-center whitespace-nowrap rounded-full border border-primary/25 bg-[#EEF3FA] dark:bg-[rgba(255,255,255,0.08)]
                               px-4 py-1.5 mb-5 text-xs font-semibold text-primary">
                 About MintexCare
@@ -67,21 +72,18 @@ const AboutSection = () => {
                 <span className="font-bold text-primary">built on compassion</span>
               </h2>
 
-              <p className="text-[#5B6470] dark:text-[#B4BFCD] text-base md:text-[17px] leading-relaxed mb-7 max-w-[520px]">
+              <p className="text-[#5B6470] dark:text-[#B4BFCD] text-base md:text-[17px] leading-relaxed max-w-[540px]">
                 MintexCare is a New Jersey-based home healthcare agency dedicated to
                 providing high-quality, personalized care — so your loved ones can
                 thrive in the comfort of their own home.
               </p>
 
-              <ul className="mb-8 max-w-[560px] rounded-3xl bg-[#FFFFFF] dark:bg-[#1B1F25] border border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)]
-                             shadow-[0_24px_60px_-28px_rgba(15,42,79,0.18)]
-                             divide-y divide-[#E3E8EF] dark:divide-[rgba(255,255,255,0.08)]">
+              {/* Hero-style tick list under a hairline */}
+              <ul className="mt-6 pt-5 mb-8 border-t border-[#E3E8EF] dark:border-[rgba(255,255,255,0.1)] flex flex-col gap-3">
                 {features.map(f => (
-                  <li key={f} className="flex items-center gap-3 px-5 py-3.5">
-                    <span className="grid place-items-center h-7 w-7 rounded-full bg-[#EEF3FA] dark:bg-[rgba(255,255,255,0.08)] text-primary shrink-0">
-                      <Check className="w-3.5 h-3.5" strokeWidth={2.5} aria-hidden="true" />
-                    </span>
-                    <span className="text-[15px] md:text-base font-medium text-[#22272E] dark:text-[#E6ECF3] leading-snug">{f}</span>
+                  <li key={f} className="flex items-center gap-2.5 text-[15px] font-medium text-[#22272E] dark:text-[#E6ECF3] leading-snug">
+                    <Check className="h-4 w-4 shrink-0 text-primary" strokeWidth={2.5} aria-hidden="true" />
+                    {f}
                   </li>
                 ))}
               </ul>

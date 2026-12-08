@@ -6,7 +6,6 @@ import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import AccessibilityButton from "@/components/AccessibilityButton";
-import AnimatedSection from "@/components/AnimatedSection";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -19,8 +18,19 @@ import {
   ArrowRight, Phone, MessageCircle, Check, ShieldCheck, Clock, Award, Send, Loader2, Lock,
   PhoneCall, ClipboardList, UserCheck, HeartPulse, CalendarCheck, Home, MapPin, Stethoscope,
 } from "lucide-react";
+import {
+  Badge, TwoTone, SectionHead, Crumbs,
+  CARD, CARD_HOVER, ICON_CIRCLE, LINE, TEXT_INK, TEXT_MUTED, HERO_BG, PHOTO_SHADOW,
+} from "@/components/site/ui";
 
 // /free-consultation (the primary lead form) and /thank-you (shown after any lead form) share this chunk.
+// Shared kit design: white cards, soft inputs, pill buttons, mist icon circles. No motion, no grey bands.
+
+/** Blue pill button classes (same as the kit's PillLink), for <a>/<button>. */
+const PILL_BTN = `group inline-flex items-center justify-center gap-3 min-h-12 rounded-full bg-primary pl-6 pr-2 py-2
+                  text-[15px] font-semibold text-white shadow-lg transition-colors hover:bg-[#173F75]
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2`;
+const CHIP = "grid place-items-center h-9 w-9 rounded-full bg-[#FFFFFF] text-primary shrink-0";
 
 const CARE_OPTIONS = [...SERVICE_INDEX.map(s => s.name), "Not sure yet"];
 const BEST_TIMES = ["Morning (8am – 12pm)", "Afternoon (12pm – 5pm)", "Evening (5pm – 8pm)", "Any time"];
@@ -32,9 +42,9 @@ const NEXT_STEPS = [
 ];
 
 const FieldLabel = ({ htmlFor, children, required = false, hint }: { htmlFor: string; children: ReactNode; required?: boolean; hint?: string }) => (
-  <label htmlFor={htmlFor} className="flex items-baseline justify-between gap-2 text-sm font-semibold text-foreground/70 mb-1.5">
+  <label htmlFor={htmlFor} className={`flex items-baseline justify-between gap-2 text-sm font-semibold ${TEXT_INK} mb-1.5`}>
     <span>{children}{required && <span className="text-primary"> *</span>}</span>
-    {hint && <span className="normal-case tracking-normal font-normal text-muted-foreground">{hint}</span>}
+    {hint && <span className={`normal-case tracking-normal font-normal ${TEXT_MUTED}`}>{hint}</span>}
   </label>
 );
 
@@ -53,7 +63,7 @@ const FreeConsultation = ({ tel, phone }: { tel: string; phone: string }) => {
   // Service pages link here with ?service={slug} so the care type is already chosen.
   // Sub-pages (e.g. physical-therapy) preselect their main service, which is what the dropdown lists.
   const presetSvc = serviceBySlug(params.get("service") ?? "");
-  const preset = (presetSvc?.parent ? serviceBySlug(presetSvc.parent) : presetSvc)?.name ?? "";
+  const preset = presetSvc?.name ?? "";
   const [form, setForm] = useState({ ...EMPTY, careType: preset });
   const [submitting, setSubmitting] = useState(false);
 
@@ -111,80 +121,71 @@ const FreeConsultation = ({ tel, phone }: { tel: string; phone: string }) => {
     }
   };
 
-  const inputCls = "font-sans h-12 rounded-xl border-border bg-background";
+  const inputCls = "font-sans h-12 rounded-xl bg-[#F6F9FD] dark:bg-[rgba(255,255,255,0.04)] border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)]";
 
   return (
     <>
-      <section className="pt-32 md:pt-40 pb-12 md:pb-14">
+      <section className={`pt-32 md:pt-40 pb-10 md:pb-14 ${HERO_BG}`}>
         <div className="container mx-auto px-6 md:px-10">
           {/* Three blocks: intro, form, next steps. On phones the form comes straight after the intro;
               on desktop the form sits in the right column next to both. */}
           <div className="grid lg:grid-cols-[1fr_1.05fr] gap-x-12 xl:gap-x-16 gap-y-10 items-start">
 
             {/* Intro */}
-            <AnimatedSection className="lg:pt-6 lg:col-start-1 lg:row-start-1">
-              <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground mb-8 flex items-center gap-2">
-                <Link to="/" className="transition-colors">Home</Link>
-                <span className="text-foreground/30">/</span>
-                <span className="text-foreground font-semibold" aria-current="page">Free Consultation</span>
-              </nav>
-              <div className="el-eyebrow mb-3">
-                <CalendarCheck className="w-3.5 h-3.5 text-primary" />
-                Free · no obligation
-              </div>
-              <h1 className="font-bold text-foreground leading-[1.07] mb-6" style={{ fontSize: "clamp(2.3rem, 5vw, 3.5rem)" }}>
-                Request a free{" "}<br />care consultation
-              </h1>
-              <p className="text-muted-foreground text-base md:text-lg leading-relaxed max-w-[520px]">
+            <div className="lg:pt-6 lg:col-start-1 lg:row-start-1">
+              <Crumbs items={[{ label: "Home", to: "/" }, { label: "Free Consultation" }]} />
+              <Badge className="mb-5 gap-1.5"><CalendarCheck className="w-3.5 h-3.5" aria-hidden="true" />Free · no obligation</Badge>
+              <TwoTone as="h1" size="hero" breakLine light="Request a free" bold="care consultation" className="mb-5" />
+              <p className={`${TEXT_MUTED} text-base md:text-[17px] leading-relaxed max-w-[520px]`}>
                 Tell us a little about who needs care. A MintexCare care coordinator will call you to talk through
                 options, answer questions and arrange a free in-home assessment.
               </p>
-            </AnimatedSection>
+            </div>
 
             {/* Next steps + trust */}
-            <AnimatedSection delay={0.05} className="row-start-3 lg:col-start-1 lg:row-start-2">
-              {/* Numbered timeline with each step's icon kept (same style as the approved careers Apply panel;
-                  were 3 boxed cards with icon squares + number badges) */}
-              <ol className="mb-9 max-w-[520px]">
+            <div className="row-start-3 lg:col-start-1 lg:row-start-2">
+              {/* Numbered blue circles on a line (same as the service pages' "How to get started") */}
+              <ol className="mb-8 max-w-[520px]">
                 {NEXT_STEPS.map(({ icon: I, title, text }, i) => {
                   const last = i === NEXT_STEPS.length - 1;
                   return (
-                    <li key={title} className="flex gap-4">
-                      <div className="flex flex-col items-center">
-                        <span className="w-8 h-8 rounded-full bg-primary text-primary-foreground text-sm font-bold flex items-center justify-center shrink-0">{i + 1}</span>
-                        {!last && <span aria-hidden="true" className="w-px flex-1 min-h-[16px] bg-primary/30 my-1.5" />}
+                    <li key={title} className={`flex gap-5 ${last ? "" : "pb-6"}`}>
+                      <div className="flex flex-col items-center shrink-0">
+                        <span className="grid place-items-center h-11 w-11 rounded-full bg-primary text-white font-bold text-base">{i + 1}</span>
+                        {!last && <span aria-hidden="true" className="flex-1 w-px mt-2 bg-primary/25" />}
                       </div>
-                      <div className={last ? "" : "pb-6"}>
-                        <p className="flex items-center gap-2 font-bold text-foreground pt-1"><I className="w-4 h-4 text-primary" aria-hidden="true" /> {title}</p>
-                        <p className="text-sm text-muted-foreground leading-relaxed mt-1">{text}</p>
+                      <div className="pt-2">
+                        <p className={`flex items-center gap-2 font-bold ${TEXT_INK} text-lg mb-1`}><I className="w-4 h-4 text-primary" aria-hidden="true" /> {title}</p>
+                        <p className={`text-sm ${TEXT_MUTED} leading-relaxed`}>{text}</p>
                       </div>
                     </li>
                   );
                 })}
               </ol>
 
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <div className="flex flex-wrap items-center gap-2.5">
                 {[
                   { icon: ShieldCheck, label: "NJ State Licensed" },
                   { icon: Award,       label: "Bonded & Insured" },
                   { icon: Clock,       label: "Office: Mon–Fri, 9–5" },
                 ].map(({ icon: I, label }) => (
-                  <div key={label} className="flex items-center gap-2 text-sm font-semibold text-foreground/80"><I className="w-4 h-4 text-primary" /><span>{label}</span></div>
+                  <div key={label} className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold ${TEXT_INK} ${CARD}`}>
+                    <I className="w-4 h-4 text-primary" /><span>{label}</span>
+                  </div>
                 ))}
               </div>
-            </AnimatedSection>
+            </div>
 
             {/* The form */}
-            <AnimatedSection delay={0.1} className="row-start-2 lg:col-start-2 lg:row-start-1 lg:row-span-2">
-              {/* One clean white card: soft shadow, plain header with a divider (was a dark header block),
-                  mist-blue "Prefer to talk now?" strip at the bottom */}
-              <div className="el-card rounded-2xl overflow-hidden shadow-[0_10px_40px_-18px_rgba(34,39,46,0.25)]">
-                <div className="px-6 sm:px-8 pt-7 pb-5 border-b border-border">
+            <div className="row-start-2 lg:col-start-2 lg:row-start-1 lg:row-span-2">
+              {/* One white card: soft inputs, pill submit, "Prefer to talk now?" row at the bottom */}
+              <div className={`rounded-3xl ${CARD} ${PHOTO_SHADOW} overflow-hidden`}>
+                <div className="px-6 md:px-9 pt-6 md:pt-8">
                   <p className="text-sm font-semibold text-primary mb-1">Takes about 1 minute</p>
-                  <h2 className="text-xl sm:text-2xl font-bold text-foreground">Tell us how we can help</h2>
+                  <TwoTone light="Tell us how we can" bold="help" size="small" />
                 </div>
 
-                <form onSubmit={handleSubmit} noValidate className="relative px-6 sm:px-8 py-6 space-y-5">
+                <form onSubmit={handleSubmit} noValidate className="relative px-6 md:px-9 pt-6 pb-6 md:pb-8 space-y-5">
                   {spamGuard.honeypotField}
                   <div>
                     <FieldLabel htmlFor="fc-name" required>Your name</FieldLabel>
@@ -225,51 +226,57 @@ const FreeConsultation = ({ tel, phone }: { tel: string; phone: string }) => {
                     <FieldLabel htmlFor="fc-notes" hint="Optional">Anything we should know?</FieldLabel>
                     <Textarea id="fc-notes" rows={3} maxLength={3000} value={form.notes} onChange={set("notes")}
                       placeholder="e.g. Mom is coming home from the hospital on Friday and needs help with bathing."
-                      className="font-sans rounded-xl border-border bg-background resize-none" />
+                      className="font-sans rounded-xl bg-[#F6F9FD] dark:bg-[rgba(255,255,255,0.04)] border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)] resize-none" />
                   </div>
 
                   <button type="submit" disabled={submitting}
-                    className="el-btn-primary w-full h-14 text-base disabled:opacity-70 disabled:cursor-not-allowed">
-                    {submitting ? <><Loader2 className="h-4 w-4 animate-spin" /> Sending…</> : <><Send className="h-4 w-4" /> Request My Free Consultation</>}
+                    className={`${PILL_BTN} w-full disabled:opacity-70 disabled:cursor-not-allowed`}>
+                    {submitting ? "Sending…" : "Request My Free Consultation"}
+                    <span className={CHIP}>
+                      {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                    </span>
                   </button>
-                  <p className="flex items-start justify-center gap-2 text-xs text-center text-muted-foreground">
+                  <p className={`flex items-start justify-center gap-2 text-xs text-center ${TEXT_MUTED}`}>
                     <Lock className="h-3.5 w-3.5 mt-0.5 shrink-0" />
                     <span>Your information is kept confidential and only used to contact you about care. See our{" "}
                       <Link to="/privacy-policy" className="underline">Privacy Policy</Link>.</span>
                   </p>
                 </form>
 
-                <div className="bg-accent px-6 sm:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
-                  <span className="font-semibold text-foreground">Prefer to talk now?</span>
+                <div className={`border-t ${LINE} px-6 md:px-9 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm`}>
+                  <span className={`font-semibold ${TEXT_INK}`}>Prefer to talk now?</span>
                   <div className="flex flex-wrap justify-center gap-2">
-                    <a href={`tel:+1${tel}`} className="inline-flex items-center gap-1.5 font-semibold rounded-full px-4 py-2 bg-primary text-primary-foreground whitespace-nowrap hover:bg-primary/90">
+                    <a href={`tel:+1${tel}`} className="inline-flex items-center gap-1.5 font-semibold rounded-full px-4 py-2 bg-primary text-white whitespace-nowrap transition-colors hover:bg-[#173F75]">
                       <Phone className="h-4 w-4" /> {phone}
                     </a>
-                    <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold rounded-full px-4 py-2 border border-border bg-background text-foreground hover:border-primary hover:text-primary">
+                    <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1.5 font-semibold rounded-full px-4 py-2 ${CARD} ${TEXT_INK} transition-colors hover:border-primary/50 hover:text-primary`}>
                       <MessageCircle className="h-4 w-4" /> WhatsApp
                     </a>
                   </div>
                 </div>
               </div>
-            </AnimatedSection>
+            </div>
           </div>
         </div>
       </section>
 
       {/* What we can help with */}
-      <section className="py-12 md:py-16 bg-surface">
+      <section className="py-12 md:py-16">
         <div className="container mx-auto px-6 md:px-10">
-          {/* Label hidden per audit: <div className="el-eyebrow mb-3">We can help with</div> */}
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground leading-tight mb-8">Care for every stage</h2>
-          {/* Service directory with hairlines and plain blue icons (were white tiles with icon squares) */}
-          <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-8 border-t border-border">
+          <SectionHead badge="We can help with" light="Care for" bold="every stage" />
+          {/* Service directory as small white cards with mist icon circles */}
+          <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
             {SERVICE_INDEX.map(s => {
               const SIcon = s.icon;
               return (
-                <li key={s.slug} className="border-b border-border">
-                  <Link to={`/services/${s.slug}`} className="group h-full flex items-center gap-3 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">
-                    <SIcon className="w-5 h-5 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                    <span className="text-sm font-semibold text-foreground leading-snug group-hover:text-primary transition-colors">{s.name}</span>
+                <li key={s.slug}>
+                  <Link to={`/services/${s.slug}`}
+                    className={`group h-full flex items-center gap-3 rounded-2xl ${CARD} ${CARD_HOVER} p-4
+                                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`}>
+                    <span className={`${ICON_CIRCLE} h-11 w-11`}>
+                      <SIcon className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
+                    </span>
+                    <span className={`text-sm font-semibold ${TEXT_INK} leading-snug group-hover:text-primary transition-colors`}>{s.name}</span>
                   </Link>
                 </li>
               );
@@ -296,36 +303,39 @@ const ThankYou = ({ tel, phone }: { tel: string; phone: string }) => {
   const source: LeadSource = state?.source && THANKS[state.source] ? state.source : "contact";
   const copy = THANKS[source];
   const urgent = source === "staffing" ? "For urgent shifts" : "If you need care urgently";
+  const words = copy.title.split(" ");
+  const titleLight = words.slice(0, -1).join(" ");
+  const titleBold = words[words.length - 1];
 
   return (
-    <section className="pt-32 md:pt-40 pb-16 md:pb-20 min-h-[80svh]">
+    <section className={`pt-32 md:pt-40 pb-16 md:pb-20 min-h-[80svh] ${HERO_BG}`}>
       <div className="container mx-auto px-6 md:px-10">
-        <AnimatedSection className="max-w-2xl mx-auto">
-          {/* Same style as the careers thank-you page: blue tick (no pulsing ring), mist call box, bordered links */}
-          <div className="el-card rounded-2xl text-center px-6 sm:px-12 py-12 sm:py-14">
-            <div className="relative w-24 h-24 mx-auto mb-7">
-              <div className="relative w-24 h-24 rounded-full flex items-center justify-center bg-primary">
-                <Check className="w-11 h-11 text-background" strokeWidth={3} />
-              </div>
+        <div className="max-w-2xl mx-auto">
+          <div className={`rounded-3xl ${CARD} ${PHOTO_SHADOW} text-center px-6 sm:px-12 py-10 sm:py-12`}>
+            <div className="w-20 h-20 mx-auto mb-6 rounded-full grid place-items-center bg-primary">
+              <Check className="w-10 h-10 text-white" strokeWidth={3} />
             </div>
-            <div className="el-eyebrow mb-3">
+            <Badge>
               Thank you{state?.name ? `, ${state.name}` : ""}
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">{copy.title}</h1>
-            <p className="text-muted-foreground leading-relaxed mb-8 max-w-md mx-auto">{copy.text}</p>
+            </Badge>
+            <TwoTone as="h1" size="small" light={titleLight} bold={titleBold} className="mb-4" />
+            <p className={`${TEXT_MUTED} leading-relaxed mb-8 max-w-md mx-auto`}>{copy.text}</p>
 
-            <div className="rounded-xl bg-accent p-5 mb-8 text-left flex flex-col sm:flex-row sm:items-center gap-4">
-              <Phone className="w-7 h-7 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            <div className={`rounded-2xl ${CARD} p-5 mb-8 text-left flex flex-col sm:flex-row sm:items-center gap-4`}>
+              <span className={`${ICON_CIRCLE} h-11 w-11`}>
+                <Phone className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
+              </span>
               <div className="flex-1">
-                <p className="font-bold text-foreground">{urgent}, call us now</p>
-                <p className="text-sm text-muted-foreground">We're available Monday to Friday, 9 AM – 5 PM.</p>
+                <p className={`font-bold ${TEXT_INK}`}>{urgent}, call us now</p>
+                <p className={`text-sm ${TEXT_MUTED}`}>We're available Monday to Friday, 9 AM – 5 PM.</p>
               </div>
-              <a href={`tel:+1${tel}`} className="el-btn-primary whitespace-nowrap">
-                <Phone className="h-4 w-4" /> {phone}
+              <a href={`tel:+1${tel}`} className={`${PILL_BTN} whitespace-nowrap self-start sm:self-auto`}>
+                {phone}
+                <span className={CHIP}><Phone className="h-4 w-4" /></span>
               </a>
             </div>
 
-            <p className="text-sm font-semibold text-muted-foreground mb-4">While you wait</p>
+            <p className={`text-sm font-semibold ${TEXT_MUTED} mb-4`}>While you wait</p>
             <div className="grid sm:grid-cols-3 gap-3">
               {(source === "staffing"
                 ? [
@@ -339,14 +349,14 @@ const ThankYou = ({ tel, phone }: { tel: string; phone: string }) => {
                     { to: "/about", icon: HeartPulse, label: "About MintexCare" },
                   ]
               ).map(({ to, icon: I, label }) => (
-                <Link key={label} to={to} className="group flex items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary">
+                <Link key={label} to={to} className={`group flex items-center justify-center gap-2 rounded-full ${CARD} ${CARD_HOVER} px-4 py-3 text-sm font-semibold ${TEXT_INK} hover:text-primary`}>
                   <I className="h-4 w-4 text-primary" /> {label}
-                  <ArrowRight className="h-3.5 w-3.5 opacity-0 -ml-1 transition-all group-hover:opacity-100 group-hover:ml-0" />
+                  <ArrowRight className="h-3.5 w-3.5 text-primary" />
                 </Link>
               ))}
             </div>
           </div>
-        </AnimatedSection>
+        </div>
       </div>
     </section>
   );

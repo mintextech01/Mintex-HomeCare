@@ -7,7 +7,6 @@ import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import AccessibilityButton from "@/components/AccessibilityButton";
-import AnimatedSection from "@/components/AnimatedSection";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -24,8 +23,15 @@ import {
   ChevronDown, Send, Loader2, ClipboardCheck, Handshake, UserCheck,
 } from "lucide-react";
 import React from "react";
+import {
+  Badge, TwoTone, SectionHead, PillLink, CallPill, CtaPanel,
+  CARD, CARD_HOVER, ICON_CIRCLE, DIVIDE, LINE, TEXT_INK, TEXT_MUTED, HERO_BG, PHOTO_SHADOW,
+} from "@/components/site/ui";
 
 // /facility-staffing, /facility-staffing/roles and /facility-staffing/request-staff share this chunk.
+// Homepage design language (shared pieces from components/site/ui): badge + two-tone headings,
+// white cards with thin borders, mist icon circles, pill buttons, mist-blue CTA panel.
+// No grey bands, no scroll animations. Wording unchanged.
 
 const REQUEST_PATH = "/facility-staffing/request-staff";
 
@@ -33,92 +39,62 @@ const REQUEST_PATH = "/facility-staffing/request-staff";
    SHARED PIECES
    ════════════════════════════════════════════ */
 
-/**
- * Section labels below the page top are hidden per the design audit. The label text stays at each
- * call site; return <div className="el-eyebrow mb-3">{children}</div> here to bring them back.
- */
- 
-const Eyebrow = (_props: { children: ReactNode; onSurface?: boolean }) => null;
+const HERO_SECTION = `pt-32 md:pt-40 pb-10 md:pb-14 ${HERO_BG}`;
+const SECTION = "py-12 md:py-16";
 
-/** Left-aligned section heading with optional intro beside it on wide screens. */
-const SectionHeading = ({ title, intro }: { title: ReactNode; intro?: ReactNode }) => (
-  <div className={`grid ${intro ? "lg:grid-cols-2" : ""} gap-3 lg:gap-14 items-end mb-8 md:mb-10`}>
-    <h2 className="text-3xl md:text-[2.625rem] font-bold text-foreground leading-tight">{title}</h2>
-    {intro && <p className="text-muted-foreground text-lg leading-relaxed lg:pb-1">{intro}</p>}
-  </div>
-);
-
-const Pill = ({ icon: Icon, children, onSurface = false }: { icon?: typeof Building2; children: ReactNode; onSurface?: boolean }) => (
-  <div className={`el-eyebrow mb-3`}>
-    {Icon && <Icon className="w-3.5 h-3.5 text-primary" />}
-    {children}
-  </div>
-);
+/** Page-top label: the shared pill badge (icon not shown, as on the other pages). */
+const Pill = ({ children }: { icon?: typeof Building2; children: ReactNode }) => <Badge>{children}</Badge>;
 
 const Breadcrumb = ({ trail }: { trail: { label: string; to?: string }[] }) => (
-  <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground mb-8 flex flex-wrap items-center gap-2">
+  <nav aria-label="Breadcrumb" className={`text-sm ${TEXT_MUTED} mb-6 flex flex-wrap items-center gap-2`}>
     {trail.map((c, i) => (
       <React.Fragment key={c.label}>
         {i > 0 && <span className="text-foreground/30">/</span>}
         {c.to
           ? <Link to={c.to} className="transition-colors hover:text-primary">{c.label}</Link>
-          : <span className="text-foreground font-semibold" aria-current="page">{c.label}</span>}
+          : <span className={`${TEXT_INK} font-semibold`} aria-current="page">{c.label}</span>}
       </React.Fragment>
     ))}
   </nav>
 );
 
-const CallButton = ({ tel, phone }: { tel: string; phone: string }) => (
-  <a href={`tel:+1${tel}`} className="el-btn-soft">
-    <Phone className="h-4 w-4" /> Call {phone}
-  </a>
-);
+const CallButton = ({ tel, phone }: { tel: string; phone: string }) => <CallPill tel={tel}>Call {phone}</CallPill>;
 
-/** Full-width mist-blue band (was a rounded box): text left, buttons right. */
-const CtaBanner = ({ tel, phone, title, text }: { tel: string; phone: string; title: string; text: string }) => (
-  <section className="py-12 md:py-16 bg-accent">
+/** Closing call-to-action: the shared mist-blue panel. */
+const CtaBanner = ({ tel, phone, light, bold, text }: { tel: string; phone: string; light: ReactNode; bold: ReactNode; text: string }) => (
+  <section className="pt-4 pb-16 md:pb-24">
     <div className="container mx-auto px-6 md:px-10">
-      <div className="grid lg:grid-cols-[1fr_auto] gap-8 lg:gap-14 items-center">
-        <div className="max-w-2xl">
-          <div className="el-eyebrow mb-3">
-            <Handshake className="w-3.5 h-3.5 text-primary" />
-            Partner with MintexCare
-          </div>
-          <h2 className="text-2xl md:text-4xl font-bold text-accent-foreground leading-snug mb-3">{title}</h2>
-          <p className="text-accent-foreground/75 text-base leading-relaxed">{text}</p>
-        </div>
-        <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row sm:flex-wrap items-stretch gap-3 [&>*]:whitespace-nowrap">
-          <Link to={REQUEST_PATH} className="el-btn-primary">
-            Request Staff <ArrowRight className="h-4 w-4" />
-          </Link>
-          <a href={`tel:+1${tel}`} className="el-btn bg-background text-foreground hover:text-primary">
-            <Phone className="h-4 w-4" /> Call {phone}
-          </a>
-          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"
-            className="el-btn bg-background text-foreground hover:text-primary">
-            <MessageCircle className="h-4 w-4" /> WhatsApp
-          </a>
-        </div>
-      </div>
+      <CtaPanel
+        light={light}
+        bold={bold}
+        text={text}
+        ctaTo={REQUEST_PATH}
+        ctaLabel="Request Staff"
+        tel={tel}
+        phone={phone}
+        note="Partner with MintexCare"
+        extra={<a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 font-semibold text-primary underline-offset-4 hover:underline">
+          <MessageCircle className="h-4 w-4" /> WhatsApp</a>}
+      />
     </div>
   </section>
 );
 
-/** Role as an open list cell (hairline below) — plain blue icon, role code in bold blue. Was a card with an icon square + pill. */
- 
-const RoleCard = ({ role }: { role: StaffingRole; i?: number }) => {
+/** Role card: white card, icon in a mist circle, role code in bold blue. */
+const RoleCard = ({ role }: { role: StaffingRole }) => {
   const Icon = role.icon;
   return (
     <Link to={`/facility-staffing/roles#${role.code.toLowerCase()}`}
-      className="group h-full flex flex-col py-7 border-b border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">
+      className={`group h-full flex flex-col rounded-2xl ${CARD} ${CARD_HOVER} p-5 md:p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`}>
       <div className="flex items-center justify-between gap-3 mb-4">
-        <Icon className="w-7 h-7 text-primary" strokeWidth={1.75} aria-hidden="true" />
+        <span className={`${ICON_CIRCLE} h-11 w-11`}><Icon className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" /></span>
         <span className="text-sm font-extrabold tracking-wider text-primary">{role.code}</span>
       </div>
-      <h3 className="font-bold text-foreground text-lg leading-snug mb-2 group-hover:text-primary transition-colors">{role.title}</h3>
-      <p className="text-sm text-muted-foreground leading-relaxed flex-1">{role.summary}</p>
-      <span className="inline-flex items-center gap-1.5 text-base font-bold text-primary mt-3">
-        View role <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+      <h3 className={`font-bold ${TEXT_INK} text-base md:text-[17px] leading-snug mb-1.5 group-hover:text-primary transition-colors`}>{role.title}</h3>
+      <p className={`text-sm ${TEXT_MUTED} leading-relaxed flex-1`}>{role.summary}</p>
+      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary mt-4">
+        View role <ArrowRight className="h-4 w-4" />
       </span>
     </Link>
   );
@@ -167,24 +143,19 @@ const Overview = ({ tel, phone }: { tel: string; phone: string }) => {
   return (
     <>
       {/* HERO */}
-      <section className="pt-32 md:pt-40 pb-12 md:pb-14">
+      <section className={HERO_SECTION}>
         <div className="container mx-auto px-6 md:px-10">
-          <div className="grid lg:grid-cols-[1.1fr_1fr] 2xl:grid-cols-[minmax(0,680px)_minmax(0,1fr)] gap-12 xl:gap-16 items-center">
-            <AnimatedSection>
+          <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 xl:gap-16 items-center">
+            <div>
               <Breadcrumb trail={[{ label: "Home", to: "/" }, { label: "Facility Staffing" }]} />
               <Pill icon={Building2}>Facility staffing</Pill>
-              <h1 className="font-bold text-foreground leading-[1.07] mb-6" style={{ fontSize: "clamp(2.3rem, 5vw, 3.6rem)" }}>
-                Reliable staffing for{" "}<br />
-                NJ care facilities
-              </h1>
-              <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-8 max-w-[560px]">
+              <TwoTone as="h1" size="hero" breakLine light="Reliable staffing for" bold="NJ care facilities" className="mb-5" />
+              <p className={`${TEXT_MUTED} text-base md:text-[17px] leading-relaxed mb-8 max-w-[560px]`}>
                 Short-staffed? MintexCare provides screened home health aides, CNAs, LPNs and RNs to skilled nursing,
                 assisted living, rehab and long-term care facilities across New Jersey, from a single shift to long-term placements.
               </p>
-              <div className="flex flex-wrap gap-3 mb-9">
-                <Link to={REQUEST_PATH} className="el-btn-primary group">
-                  Request Staff <ArrowRight className="h-4 w-4 transition-transform" />
-                </Link>
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-8">
+                <PillLink to={REQUEST_PATH}>Request Staff</PillLink>
                 <CallButton tel={tel} phone={phone} />
               </div>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -193,27 +164,28 @@ const Overview = ({ tel, phone }: { tel: string; phone: string }) => {
                   { icon: Users,       label: "HHA · CNA · LPN · RN" },
                   { icon: Clock,       label: "Office: Mon–Fri, 9–5" },
                 ].map(({ icon: I, label }) => (
-                  <div key={label} className="flex items-center gap-2 text-sm font-semibold text-foreground/80">
+                  <div key={label} className={`flex items-center gap-2 text-sm font-semibold ${TEXT_INK} opacity-85`}>
                     <I className="w-4 h-4 text-primary" /><span>{label}</span>
                   </div>
                 ))}
               </div>
-            </AnimatedSection>
+            </div>
 
-            <AnimatedSection delay={0.1} className="relative max-w-[520px] 2xl:max-w-none w-full mx-auto lg:mx-0 lg:justify-self-end">
-              <div>
-                <div className="relative rounded-lg overflow-hidden aspect-[4/4.2] 2xl:aspect-auto 2xl:h-[560px]">
+            {/* Wide photo, same as the About page: fills the column (560px tall) in the homepage frame */}
+            <div className="relative">
+              <div className={`rounded-[32px] p-2 ${CARD} ${PHOTO_SHADOW}`}>
+                <div className="relative rounded-[26px] overflow-hidden aspect-[4/5] max-h-[560px] lg:aspect-auto lg:h-[544px] bg-[#FFFFFF]">
                   {hasPhoto ? (
-                    <img src={photo} alt="MintexCare nurse staffing a care facility" className="w-full h-full object-cover" loading="eager" />
+                    <img src={photo} alt="MintexCare nurse staffing a care facility" className="absolute inset-0 w-full h-full object-cover" loading="eager" />
                   ) : (
-                    <div className="w-full h-full relative flex items-center justify-center bg-accent">
+                    <div className="absolute inset-0 flex items-center justify-center bg-[#EEF3FA] dark:bg-[#1B1F25]">
                       <div className="relative grid grid-cols-2 gap-3">
                         {STAFFING_ROLES.map(r => {
                           const I = r.icon;
                           return (
-                            <div key={r.code} className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl flex flex-col items-center justify-center gap-1.5 bg-background border border-border">
+                            <div key={r.code} className={`w-24 h-24 sm:w-28 sm:h-28 rounded-2xl flex flex-col items-center justify-center gap-1.5 ${CARD}`}>
                               <I className="w-8 h-8 text-primary" strokeWidth={1.6} />
-                              <span className="text-foreground font-bold text-sm tracking-wide">{r.code}</span>
+                              <span className={`${TEXT_INK} font-bold text-sm tracking-wide`}>{r.code}</span>
                             </div>
                           );
                         })}
@@ -226,54 +198,48 @@ const Overview = ({ tel, phone }: { tel: string; phone: string }) => {
                 { icon: CalendarDays, title: "Per diem to long-term", text: "Flexible coverage" },
                 { icon: BadgeCheck, title: "Credentials verified", text: "Before every placement" },
               ]} />
-            </AnimatedSection>
+            </div>
           </div>
         </div>
       </section>
 
       {/* WHO WE SERVE */}
-      <section className="pb-12 md:pb-14">
+      <section className="pt-4 pb-12 md:pt-6 md:pb-16">
         <div className="container mx-auto px-6 md:px-10">
-          <AnimatedSection>
-            <div className="text-center mb-10">
-              <Eyebrow>Who we serve</Eyebrow>
-              <h2 className="text-3xl md:text-[2.625rem] font-bold text-foreground leading-tight">Facilities we staff</h2>
-            </div>
-            <ul className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-x-8 gap-y-10">
+          <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] gap-8 lg:gap-14 items-center">
+            <SectionHead badge="Who we serve" light="Facilities" bold="we staff" className="mb-0" />
+            <ul className="grid sm:grid-cols-2 xl:grid-cols-3 gap-3 md:gap-4">
               {FACILITIES.map(({ icon: I, label }) => (
-                <li key={label} className="flex flex-col items-center text-center">
-                  <I className="w-9 h-9 text-primary mb-4" strokeWidth={1.5} aria-hidden="true" />
-                  <p className="text-lg font-bold text-foreground leading-snug max-w-[12rem]">{label}</p>
+                <li key={label} className={`flex items-center gap-4 rounded-2xl ${CARD} px-4 py-4`}>
+                  <span className={`${ICON_CIRCLE} h-11 w-11`}><I className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" /></span>
+                  <p className={`text-[15px] font-bold ${TEXT_INK} leading-snug`}>{label}</p>
                 </li>
               ))}
             </ul>
-          </AnimatedSection>
+          </div>
         </div>
       </section>
 
       {/* ROLES */}
-      <section className="py-14 md:py-20 bg-surface">
+      <section className={SECTION}>
         <div className="container mx-auto px-6 md:px-10">
-          <Eyebrow onSurface>Roles we staff</Eyebrow>
-          <SectionHeading title={<>Aides &amp; nurses</>} intro="Qualified staff for every level of care on your floor" />
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 border-t border-border">
+          <SectionHead badge="Roles we staff" light={<>Aides &amp;</>} bold="nurses" intro="Qualified staff for every level of care on your floor" />
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
             {STAFFING_ROLES.map(r => <li key={r.code}><RoleCard role={r} /></li>)}
           </ul>
         </div>
       </section>
 
       {/* STAFFING OPTIONS */}
-      <section className="py-14 md:py-20">
+      <section className={SECTION}>
         <div className="container mx-auto px-6 md:px-10">
-          <Eyebrow>Staffing options</Eyebrow>
-          <SectionHeading title="Per diem, short-term or long-term" intro="One shift, a few months or long term: tell us what your team needs" />
-          {/* Open columns between hairlines, plain icons (were 3 cards with icon squares) */}
-          <ul className="grid md:grid-cols-3 border-y border-border">
-            {OPTIONS.map(({ icon: I, title, text }, i) => (
-              <li key={title} className={`py-8 md:px-8 ${i === 0 ? "md:pl-0" : "border-t md:border-t-0 md:border-l border-border"} ${i === OPTIONS.length - 1 ? "md:pr-0" : ""}`}>
-                <I className="w-8 h-8 text-primary mb-5" strokeWidth={1.75} aria-hidden="true" />
-                <h3 className="text-xl font-bold text-foreground mb-2">{title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{text}</p>
+          <SectionHead badge="Staffing options" light="Per diem, short-term" bold="or long-term" intro="One shift, a few months or long term: tell us what your team needs" />
+          <ul className="grid md:grid-cols-3 gap-4 md:gap-5">
+            {OPTIONS.map(({ icon: I, title, text }) => (
+              <li key={title} className={`rounded-2xl ${CARD} p-6 md:p-7`}>
+                <span className={`${ICON_CIRCLE} h-11 w-11 mb-5`}><I className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" /></span>
+                <h3 className={`text-lg md:text-xl font-bold ${TEXT_INK} mb-2`}>{title}</h3>
+                <p className={`${TEXT_MUTED} leading-relaxed`}>{text}</p>
               </li>
             ))}
           </ul>
@@ -281,77 +247,72 @@ const Overview = ({ tel, phone }: { tel: string; phone: string }) => {
       </section>
 
       {/* HOW IT WORKS + SCREENING */}
-      <section className="py-14 md:py-20 bg-surface">
+      <section className={SECTION}>
         <div className="container mx-auto px-6 md:px-10">
           <div className="grid lg:grid-cols-[1.3fr_1fr] gap-10 xl:gap-14 items-start">
-            <AnimatedSection>
+            <div>
               {/* Label hidden per audit: <Pill onSurface>How it works</Pill> */}
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground leading-tight mb-8">
-                How facility staffing works
-              </h2>
-              {/* Big blue numbers with each step's icon kept (were boxes with icon squares + "Step N" pills) */}
-              <ol className="grid sm:grid-cols-2 gap-x-8 border-t border-border">
+              <SectionHead badge="How it works" light="How facility staffing" bold="works" className="mb-8" />
+              {/* Numbered steps in white cards (blue number circles, as on the service pages) */}
+              <ol className="grid sm:grid-cols-2 gap-4">
                 {PROCESS.map(({ icon: I, title, text }, i) => (
-                  <li key={title} className="py-6 border-b border-border">
-                    <div className="flex items-center gap-3 mb-3">
-                      <span className="font-serif font-bold text-primary text-4xl leading-none">
+                  <li key={title} className={`rounded-2xl ${CARD} p-5 md:p-6`}>
+                    <div className="flex items-center gap-3 mb-4">
+                      <span className="grid place-items-center h-10 w-10 rounded-full bg-primary text-white font-bold">
                         <span className="sr-only">Step </span>{i + 1}
                       </span>
-                      <I className="w-6 h-6 text-primary/70" strokeWidth={1.75} aria-hidden="true" />
+                      <I className="w-5 h-5 text-primary/70" strokeWidth={1.75} aria-hidden="true" />
                     </div>
-                    <p className="font-bold text-foreground mb-1">{title}</p>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{text}</p>
+                    <p className={`font-bold ${TEXT_INK} mb-1`}>{title}</p>
+                    <p className={`text-sm ${TEXT_MUTED} leading-relaxed`}>{text}</p>
                   </li>
                 ))}
               </ol>
-            </AnimatedSection>
+            </div>
 
-            <AnimatedSection delay={0.1} className="lg:sticky lg:top-32">
+            <div className="lg:sticky lg:top-32">
               {/* Action panel kept — white with a hairline (was dark), plain icons kept */}
-              <div className="rounded-xl p-8 bg-background border border-border">
-                <ShieldCheck className="w-9 h-9 text-primary mb-5" strokeWidth={1.5} aria-hidden="true" />
-                <h3 className="text-xl font-bold text-foreground mb-5 leading-snug">Every placement is screened</h3>
-                <ul className="mb-7 border-t border-border">
+              <div className={`rounded-3xl p-6 md:p-8 ${CARD}`}>
+                <span className={`${ICON_CIRCLE} h-12 w-12 mb-5`}><ShieldCheck className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" /></span>
+                <h3 className={`text-xl font-bold ${TEXT_INK} mb-4 leading-snug`}>Every placement is screened</h3>
+                <ul className={`mb-7 divide-y ${DIVIDE}`}>
                   {SCREENING.map(({ icon: I, text }) => (
-                    <li key={text} className="flex items-start gap-3 py-3 border-b border-border text-base text-foreground">
+                    <li key={text} className={`flex items-start gap-3 py-3 text-[15px] ${TEXT_INK}`}>
                       <I className="w-4 h-4 mt-1 shrink-0 text-primary" aria-hidden="true" />{text}
                     </li>
                   ))}
                 </ul>
-                <Link to={REQUEST_PATH} className="el-btn-primary w-full group">
-                  Request Staff <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </Link>
+                <PillLink to={REQUEST_PATH} className="w-full">Request Staff</PillLink>
               </div>
-            </AnimatedSection>
+            </div>
           </div>
         </div>
       </section>
 
       {/* PARTNER FAQ */}
-      <section id="faq" className="py-14 md:py-20 scroll-mt-28">
+      <section id="faq" className={`${SECTION} scroll-mt-28`}>
         <div className="container mx-auto px-6 md:px-10">
           {/* Heading left (sticks while you read the questions), numbered divided rows right */}
           <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] gap-8 lg:gap-16 items-start">
-            <div className="lg:sticky lg:top-32 lg:pt-4">
-              <Eyebrow>Partner FAQ</Eyebrow>
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground leading-tight">Facility staffing FAQ</h2>
-              <span aria-hidden="true" className="block h-1 w-14 bg-primary rounded-full mt-5" />
+            <div className="lg:sticky lg:top-32">
+              <SectionHead badge="Partner FAQ" light="Facility staffing" bold="FAQ" className="mb-0" />
             </div>
-            <div className="border-t border-border">
+            <div className="space-y-3">
               {STAFFING_FAQS.map((f, i) => {
                 const open = openFaq === i;
                 return (
-                  <div key={f.q} className="border-b border-border">
+                  <div key={f.q} className={`rounded-2xl ${CARD} ${open ? "border-primary/40" : ""} transition-colors`}>
                     <button type="button" onClick={() => setOpenFaq(open ? null : i)} aria-expanded={open} aria-controls={`sfaq-${i}`}
-                      className="w-full flex items-center gap-4 md:gap-5 text-left py-5 md:py-6 group">
-                      <span aria-hidden="true" className="w-7 shrink-0 text-sm font-bold tabular-nums text-primary/60">{String(i + 1).padStart(2, "0")}</span>
-                      <span className={`flex-1 text-[17px] font-semibold leading-snug transition-colors ${open ? "text-primary" : "text-foreground group-hover:text-primary"}`}>{f.q}</span>
-                      <ChevronDown className={`h-5 w-5 shrink-0 text-primary transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+                      className="w-full flex items-center gap-4 text-left px-5 py-4 md:px-6 md:py-5 group">
+                      <span className={`flex-1 text-base md:text-[17px] font-semibold leading-snug transition-colors ${open ? "text-primary" : `${TEXT_INK} group-hover:text-primary`}`}>{f.q}</span>
+                      <span className={`${ICON_CIRCLE} h-8 w-8`}>
+                        <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+                      </span>
                     </button>
                     {/* Answer stays in the HTML when closed so search engines can read it. */}
                     <div id={`sfaq-${i}`} className="grid transition-all duration-300 ease-out" style={{ gridTemplateRows: open ? "1fr" : "0fr" }}>
                       <div className="overflow-hidden">
-                        <p className="text-muted-foreground leading-relaxed pb-6 pl-11 md:pl-12 pr-9">{f.a}</p>
+                        <p className={`${TEXT_MUTED} leading-relaxed px-5 md:px-6 pb-5 pr-14`}>{f.a}</p>
                       </div>
                     </div>
                   </div>
@@ -363,7 +324,8 @@ const Overview = ({ tel, phone }: { tel: string; phone: string }) => {
       </section>
 
       <CtaBanner tel={tel} phone={phone}
-        title="Need coverage for an upcoming shift?"
+        light="Need coverage for"
+        bold="an upcoming shift?"
         text="Send us your staffing request and our team will follow up to confirm details, or call us Monday to Friday, 9 AM – 5 PM for urgent coverage." />
     </>
   );
@@ -375,52 +337,48 @@ const Overview = ({ tel, phone }: { tel: string; phone: string }) => {
 
 const Roles = ({ tel, phone }: { tel: string; phone: string }) => (
   <>
-    <section className="pt-32 md:pt-40 pb-10 md:pb-12">
+    <section className={HERO_SECTION}>
       <div className="container mx-auto px-6 md:px-10">
-        <AnimatedSection className="max-w-3xl">
+        <div className="max-w-3xl">
           <Breadcrumb trail={[{ label: "Home", to: "/" }, { label: "Facility Staffing", to: "/facility-staffing" }, { label: "Roles" }]} />
           <Pill icon={Users}>Roles we staff</Pill>
-          <h1 className="font-bold text-foreground leading-[1.07] mb-6" style={{ fontSize: "clamp(2.3rem, 5vw, 3.6rem)" }}>
-            HHA, CNA, LPN &amp; RN{" "}<br />staffing
-          </h1>
-          <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-8 max-w-[620px]">
+          <TwoTone as="h1" size="hero" breakLine light={<>HHA, CNA, LPN &amp; RN</>} bold="staffing" className="mb-5" />
+          <p className={`${TEXT_MUTED} text-base md:text-[17px] leading-relaxed mb-8 max-w-[620px]`}>
             See what each role covers, the settings we staff and the credentials we verify, then request the staff you need.
           </p>
           <div className="flex flex-wrap gap-3">
             {STAFFING_ROLES.map(r => (
               <a key={r.code} href={`#${r.code.toLowerCase()}`}
-                className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-foreground bg-background border border-border transition-colors hover:border-primary hover:text-primary">
+                className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold ${CARD} ${TEXT_INK} transition-colors hover:border-primary/50 hover:text-primary`}>
                 <r.icon className="h-4 w-4 text-primary" /> {r.code}
               </a>
             ))}
           </div>
-        </AnimatedSection>
+        </div>
       </div>
     </section>
 
-    <section className="py-12 md:py-16 bg-surface">
+    <section className="pt-2 pb-12 md:pb-16">
       <div className="container mx-auto px-6 md:px-10 space-y-5">
         {STAFFING_ROLES.map((r) => {
           const Icon = r.icon;
           return (
-            <AnimatedSection key={r.code}>
+            <div key={r.code}>
               {/* One joined panel per role (same idea as the approved Apply panel): mist-blue side + white body */}
-              <article id={r.code.toLowerCase()} className="scroll-mt-32 bg-background rounded-2xl overflow-hidden border border-border grid lg:grid-cols-[340px_1fr]">
-                <div className="p-7 md:p-9 bg-accent text-foreground">
-                  <Icon className="w-9 h-9 text-primary mb-5" strokeWidth={1.5} aria-hidden="true" />
+              <article id={r.code.toLowerCase()} className={`scroll-mt-32 rounded-3xl overflow-hidden ${CARD} grid lg:grid-cols-[340px_1fr]`}>
+                <div className="p-7 md:p-9 bg-accent">
+                  <span className="grid place-items-center h-12 w-12 rounded-full bg-[#FFFFFF] dark:bg-[#1B1F25] text-primary mb-5"><Icon className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" /></span>
                   <p className="text-5xl font-extrabold leading-none mb-2 text-primary">{r.code}</p>
-                  <h2 className="text-xl font-bold mb-4">{r.title}</h2>
-                  <p className="text-muted-foreground text-sm leading-relaxed mb-7">{r.summary}</p>
-                  <Link to={`${REQUEST_PATH}?role=${r.code}`} className="el-btn-primary group">
-                    Request {r.code}s <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                  </Link>
+                  <h2 className={`text-xl font-bold ${TEXT_INK} mb-4`}>{r.title}</h2>
+                  <p className={`${TEXT_MUTED} text-sm leading-relaxed mb-7`}>{r.summary}</p>
+                  <PillLink to={`${REQUEST_PATH}?role=${r.code}`}>Request {r.code}s</PillLink>
                 </div>
                 <div className="p-6 md:p-9 grid md:grid-cols-2 gap-8">
                   <div>
-                    <p className="text-sm font-semibold text-muted-foreground mb-3">Typical duties</p>
-                    <ul className="border-t border-border">
+                    <p className="text-sm font-bold text-primary mb-3">Typical duties</p>
+                    <ul className={`divide-y ${DIVIDE}`}>
                       {r.duties.map(d => (
-                        <li key={d} className="flex items-start gap-3 py-2.5 border-b border-border text-foreground leading-snug">
+                        <li key={d} className={`flex items-start gap-3 py-2.5 ${TEXT_INK} text-[15px] leading-snug`}>
                           <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
                           {d}
                         </li>
@@ -429,33 +387,34 @@ const Roles = ({ tel, phone }: { tel: string; phone: string }) => (
                   </div>
                   <div className="space-y-7">
                     <div>
-                      <p className="text-sm font-semibold text-muted-foreground mb-4">Settings</p>
+                      <p className="text-sm font-bold text-primary mb-4">Settings</p>
                       <div className="flex flex-wrap gap-2">
                         {r.settings.map(s => (
-                          <span key={s} className="text-sm text-foreground/85 bg-surface rounded-full px-3.5 py-1.5">{s}</span>
+                          <span key={s} className={`text-sm ${TEXT_INK} bg-[#F6F9FD] dark:bg-[rgba(255,255,255,0.05)] border ${LINE} rounded-full px-3.5 py-1.5`}>{s}</span>
                         ))}
                       </div>
                     </div>
-                    <div className="rounded-lg border border-border p-5">
+                    <div className="rounded-2xl bg-[#F6F9FD] dark:bg-[rgba(255,255,255,0.05)] p-5">
                       <div className="flex items-start gap-3">
                         <BadgeCheck className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                         <div>
-                          <p className="text-sm font-semibold text-foreground mb-1">Credential verified</p>
-                          <p className="text-sm text-muted-foreground leading-snug">{r.credential}</p>
+                          <p className={`text-sm font-semibold ${TEXT_INK} mb-1`}>Credential verified</p>
+                          <p className={`text-sm ${TEXT_MUTED} leading-snug`}>{r.credential}</p>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
               </article>
-            </AnimatedSection>
+            </div>
           );
         })}
       </div>
     </section>
 
     <CtaBanner tel={tel} phone={phone}
-      title="Tell us which roles you need"
+      light="Tell us which roles"
+      bold="you need"
       text="Send one request for any mix of aides and nurses. We'll confirm availability and next steps with your team." />
   </>
 );
@@ -560,38 +519,36 @@ const RequestStaff = ({ tel, phone }: { tel: string; phone: string }) => {
     }
   };
 
-  const inputCls = "font-sans h-12 rounded-xl border-border bg-background";
+  const inputCls = "font-sans h-12 rounded-xl border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)] bg-[#F6F9FD] dark:bg-[rgba(255,255,255,0.04)]";
 
   return (
     <>
-      <section className="pt-32 md:pt-40 pb-12">
+      <section className={`pt-32 md:pt-40 pb-8 md:pb-10 ${HERO_BG}`}>
         <div className="container mx-auto px-6 md:px-10">
-          <AnimatedSection className="max-w-3xl">
+          <div className="max-w-3xl">
             <Breadcrumb trail={[{ label: "Home", to: "/" }, { label: "Facility Staffing", to: "/facility-staffing" }, { label: "Request Staff" }]} />
             <Pill icon={ClipboardCheck}>For facilities</Pill>
-            <h1 className="font-bold text-foreground leading-[1.07] mb-6" style={{ fontSize: "clamp(2.3rem, 5vw, 3.6rem)" }}>
-              Request facility staff
-            </h1>
-            <p className="text-muted-foreground text-base md:text-lg leading-relaxed max-w-[620px]">
+            <TwoTone as="h1" size="hero" light="Request" bold="facility staff" className="mb-5" />
+            <p className={`${TEXT_MUTED} text-base md:text-[17px] leading-relaxed max-w-[620px]`}>
               Tell us about the shifts you need to cover. Our staffing team will follow up to confirm availability, rates and next steps.
             </p>
-          </AnimatedSection>
+          </div>
         </div>
       </section>
 
       <section className="pb-16 md:pb-20">
         <div className="container mx-auto px-6 md:px-10">
-          <div className="grid lg:grid-cols-[1fr_340px] gap-5 lg:gap-8 items-start max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-[1fr_360px] gap-5 lg:gap-8 items-start">
 
             {/* Form (a successful request goes to /thank-you) */}
-            <AnimatedSection>
-              <div className="el-card rounded-2xl shadow-[0_10px_40px_-18px_rgba(34,39,46,0.25)]">
+            <div>
+              <div className={`rounded-3xl ${CARD}`}>
                   <form onSubmit={handleSubmit} className="relative p-6 sm:p-8 md:p-10 space-y-9" noValidate>
                     {spamGuard.honeypotField}
 
                     {/* Roles */}
                     <fieldset>
-                      <legend className="text-lg font-bold text-foreground mb-1">What staff do you need?</legend>
+                      <legend className={`text-lg font-bold ${TEXT_INK} mb-1`}>What staff do you need?</legend>
                       <p className="text-sm text-muted-foreground mb-4">Choose one or more roles. <span className="text-primary">*</span></p>
                       <div className="flex flex-wrap gap-2.5">
                         {STAFFING_ROLES.map(r => (
@@ -604,7 +561,7 @@ const RequestStaff = ({ tel, phone }: { tel: string; phone: string }) => {
 
                     {/* Schedule */}
                     <fieldset>
-                      <legend className="text-lg font-bold text-foreground mb-4">Shifts &amp; schedule</legend>
+                      <legend className={`text-lg font-bold ${TEXT_INK} mb-4`}>Shifts &amp; schedule</legend>
                       <div className="flex flex-wrap gap-2.5 mb-5">
                         {SHIFTS.map(s => (
                           <TogglePill key={s} checked={form.shifts.includes(s)} onChange={() => toggle("shifts", s)}>{s}</TogglePill>
@@ -622,7 +579,7 @@ const RequestStaff = ({ tel, phone }: { tel: string; phone: string }) => {
                         <div>
                           <FieldLabel htmlFor="rs-duration">Assignment</FieldLabel>
                           <Select value={form.duration} onValueChange={v => setForm(f => ({ ...f, duration: v }))}>
-                            <SelectTrigger id="rs-duration" className="font-sans h-12 rounded-xl border-border bg-background"><SelectValue placeholder="Select" /></SelectTrigger>
+                            <SelectTrigger id="rs-duration" className={inputCls}><SelectValue placeholder="Select" /></SelectTrigger>
                             <SelectContent>{DURATIONS.map(d => <SelectItem key={d} value={d} className="font-sans">{d}</SelectItem>)}</SelectContent>
                           </Select>
                         </div>
@@ -631,7 +588,7 @@ const RequestStaff = ({ tel, phone }: { tel: string; phone: string }) => {
 
                     {/* Facility */}
                     <fieldset className="space-y-4">
-                      <legend className="text-lg font-bold text-foreground mb-4">Your facility</legend>
+                      <legend className={`text-lg font-bold ${TEXT_INK} mb-4`}>Your facility</legend>
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div>
                           <FieldLabel htmlFor="rs-facility" required>Facility name</FieldLabel>
@@ -640,7 +597,7 @@ const RequestStaff = ({ tel, phone }: { tel: string; phone: string }) => {
                         <div>
                           <FieldLabel htmlFor="rs-type">Facility type</FieldLabel>
                           <Select value={form.facilityType} onValueChange={v => setForm(f => ({ ...f, facilityType: v }))}>
-                            <SelectTrigger id="rs-type" className="font-sans h-12 rounded-xl border-border bg-background"><SelectValue placeholder="Select facility type" /></SelectTrigger>
+                            <SelectTrigger id="rs-type" className={inputCls}><SelectValue placeholder="Select facility type" /></SelectTrigger>
                             <SelectContent>{FACILITY_TYPES.map(t => <SelectItem key={t} value={t} className="font-sans">{t}</SelectItem>)}</SelectContent>
                           </Select>
                         </div>
@@ -653,7 +610,7 @@ const RequestStaff = ({ tel, phone }: { tel: string; phone: string }) => {
 
                     {/* Contact */}
                     <fieldset className="space-y-4">
-                      <legend className="text-lg font-bold text-foreground mb-4">Your contact details</legend>
+                      <legend className={`text-lg font-bold ${TEXT_INK} mb-4`}>Your contact details</legend>
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div>
                           <FieldLabel htmlFor="rs-name" required>Your name</FieldLabel>
@@ -674,14 +631,17 @@ const RequestStaff = ({ tel, phone }: { tel: string; phone: string }) => {
                       </div>
                       <div>
                         <FieldLabel htmlFor="rs-notes">Anything else we should know?</FieldLabel>
-                        <Textarea id="rs-notes" rows={4} maxLength={3000} placeholder="Unit, special skills (e.g. dementia care, IV certified), parking, orientation…" value={form.notes} onChange={set("notes")} className="font-sans rounded-xl border-border bg-background resize-none" />
+                        <Textarea id="rs-notes" rows={4} maxLength={3000} placeholder="Unit, special skills (e.g. dementia care, IV certified), parking, orientation…" value={form.notes} onChange={set("notes")} className="font-sans rounded-xl border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)] bg-[#F6F9FD] dark:bg-[rgba(255,255,255,0.04)] resize-none" />
                       </div>
                     </fieldset>
 
                     <div>
                       <button type="submit" disabled={submitting}
-                        className="el-btn-primary w-full h-14 text-base disabled:opacity-70 disabled:cursor-not-allowed">
-                        {submitting ? <><Loader2 className="h-4 w-4 animate-spin" /> Sending…</> : <><Send className="h-4 w-4" /> Send Staffing Request</>}
+                        className="group w-full inline-flex items-center justify-center gap-3 min-h-14 rounded-full bg-primary pl-6 pr-2 py-2 text-base font-semibold text-white shadow-lg transition-colors hover:bg-[#173F75] disabled:opacity-70 disabled:cursor-not-allowed">
+                        <span className="flex-1 text-center">{submitting ? "Sending…" : "Send Staffing Request"}</span>
+                        <span className="grid place-items-center h-10 w-10 rounded-full bg-[#FFFFFF] text-primary">
+                          {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                        </span>
                       </button>
                       <p className="text-xs text-center text-muted-foreground mt-3">
                         We'll only use your details to respond to this request. See our{" "}
@@ -690,22 +650,23 @@ const RequestStaff = ({ tel, phone }: { tel: string; phone: string }) => {
                     </div>
                   </form>
               </div>
-            </AnimatedSection>
+            </div>
 
             {/* Sidebar */}
             <aside className="space-y-4 lg:sticky lg:top-32">
               {/* Mist-blue panel (same style as the approved careers Apply panel), blue call button */}
-              <div className="rounded-2xl p-7 bg-accent text-foreground">
-                <Phone className="w-8 h-8 text-primary mb-4" strokeWidth={1.5} aria-hidden="true" />
+              <div className="rounded-3xl p-7 bg-accent">
+                <span className="grid place-items-center h-12 w-12 rounded-full bg-[#FFFFFF] dark:bg-[#1B1F25] text-primary mb-4"><Phone className="w-5 h-5" aria-hidden="true" /></span>
                 <p className="text-sm font-semibold text-muted-foreground mb-2">Urgent shift?</p>
-                <p className="text-xl font-bold mb-2 leading-snug">Call our staffing line</p>
+                <p className={`text-xl font-bold ${TEXT_INK} mb-2 leading-snug`}>Call our staffing line</p>
                 <p className="text-muted-foreground text-sm mb-6">Monday to Friday, 9 AM – 5 PM, for same-day and next-day coverage requests.</p>
-                <a href={`tel:+1${tel}`} className="el-btn-primary w-full">
+                <a href={`tel:+1${tel}`}
+                  className="flex items-center justify-center gap-2 min-h-12 rounded-full bg-primary px-6 py-2 text-[15px] font-semibold text-white shadow-lg transition-colors hover:bg-[#173F75]">
                   <Phone className="h-4 w-4" /> {phone}
                 </a>
               </div>
               {/* Small numbered timeline, step icons kept (were icon squares) */}
-              <div className="rounded-2xl border border-border bg-background p-7">
+              <div className={`rounded-3xl ${CARD} p-7`}>
                 <p className="text-sm font-semibold text-muted-foreground mb-5">What happens next</p>
                 <ol>
                   {PROCESS.slice(1).map(({ icon: I, title, text }, i, arr) => {
@@ -725,8 +686,8 @@ const RequestStaff = ({ tel, phone }: { tel: string; phone: string }) => {
                   })}
                 </ol>
               </div>
-              <Link to="/facility-staffing#faq" className="group flex items-center justify-between gap-3 el-card rounded-xl px-5 py-4 transition-colors text-sm font-semibold text-foreground hover:border-primary hover:text-primary">
-                Partner FAQ <ArrowRight className="h-4 w-4 text-primary transition-transform group-hover:translate-x-0.5" />
+              <Link to="/facility-staffing#faq" className={`group flex items-center justify-between gap-3 rounded-2xl ${CARD} ${CARD_HOVER} px-5 py-4 text-sm font-semibold ${TEXT_INK} hover:text-primary`}>
+                Partner FAQ <ArrowRight className="h-4 w-4 text-primary" />
               </Link>
             </aside>
           </div>

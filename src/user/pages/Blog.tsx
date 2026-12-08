@@ -10,7 +10,11 @@ import AccessibilityButton from "@/components/AccessibilityButton";
 import { useAdmin } from "@/contexts/AdminContext";
 import { BLOG_PATH_PREFIX, DEFAULT_AUTHOR, postBySlug, publishedPosts, type BlogPost } from "@/data/blog";
 import { useBlogCover } from "@/lib/blogCovers";
-import { ArrowRight, ArrowLeft, Phone, Newspaper, Check, ListChecks, Info, MessageCircle, Loader2, Mail } from "lucide-react";
+import { ArrowRight, ArrowLeft, Newspaper, Check, ListChecks, Info, MessageCircle, Loader2, Mail } from "lucide-react";
+import {
+  Badge, SectionHead, PillLink, Crumbs, CtaPanel,
+  CARD, CARD_HOVER, ICON_CIRCLE, LINE, TEXT_INK, TEXT_MUTED, HERO_BG, PHOTO_SHADOW,
+} from "@/components/site/ui";
 
 // /blog (article list) and /blog/{slug} (article template) share this chunk.
 // Articles come live from Admin → Blog Articles (AdminContext.blogPosts); drafts are hidden.
@@ -25,7 +29,7 @@ const formatDate = (iso: string, month: "long" | "short" = "long") =>
 const Cover = ({ post, className = "", eager = false }: { post: BlogPost; className?: string; eager?: boolean }) => {
   const src = useBlogCover(post);
   return (
-    <div className={`relative aspect-[16/9] overflow-hidden bg-accent ${className}`}>
+    <div className={`relative aspect-[16/9] overflow-hidden bg-[#EEF3FA] dark:bg-[#1B1F25] ${className}`}>
       {src ? (
         <img src={src} alt={post.title} className="absolute inset-0 w-full h-full object-cover" loading={eager ? "eager" : "lazy"} decoding="async" />
       ) : (
@@ -38,34 +42,34 @@ const Cover = ({ post, className = "", eager = false }: { post: BlogPost; classN
 /** Article card: cover image, category, title, date (the whole card is one link). */
 const PostCard = ({ post }: { post: BlogPost }) => (
   <Link to={`/blog/${post.slug}`}
-    className="group h-full flex flex-col bg-background rounded-xl border border-border overflow-hidden transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-    <Cover post={post} className="transition-transform" />
-    <div className="px-5 pt-4 pb-5 flex flex-col flex-1">
-      <span className="text-xs font-bold uppercase tracking-wider text-primary mb-2">{post.category}</span>
-      <h2 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors leading-snug mb-3 flex-1">{post.title}</h2>
-      <span className="text-sm text-muted-foreground">{formatDate(post.date)}</span>
+    className={`group h-full flex flex-col rounded-2xl ${CARD} ${CARD_HOVER} overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`}>
+    <Cover post={post} />
+    <div className="p-5 md:p-6 flex flex-col flex-1">
+      <span className="text-xs font-semibold text-primary mb-1.5">{post.category}</span>
+      <h2 className={`text-base md:text-[17px] font-bold ${TEXT_INK} group-hover:text-primary transition-colors leading-snug mb-3 flex-1`}>{post.title}</h2>
+      <span className={`text-sm ${TEXT_MUTED}`}>{formatDate(post.date)}</span>
     </div>
   </Link>
 );
 
-const CtaBlock = ({ tel, phone, title, text }: { tel: string; phone: string; title: string; text: ReactNode }) => (
-  <div className="rounded-2xl bg-accent px-6 py-10 sm:px-10 text-center">
-    <div className="max-w-xl mx-auto">
-      <h2 className="text-2xl md:text-3xl font-bold text-accent-foreground leading-snug mb-3">{title}</h2>
-      <p className="text-accent-foreground/75 text-sm md:text-base leading-relaxed mb-7">{text}</p>
-      <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3">
-        <Link to="/free-consultation" className="el-btn-primary whitespace-nowrap">
-          Free Consultation <ArrowRight className="h-4 w-4" />
-        </Link>
-        <a href={`tel:+1${tel}`} className="el-btn bg-background text-foreground hover:text-primary whitespace-nowrap">
-          <Phone className="h-4 w-4" /> {phone}
-        </a>
-        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="el-btn bg-background text-foreground hover:text-primary whitespace-nowrap">
-          <MessageCircle className="h-4 w-4" /> WhatsApp
-        </a>
-      </div>
+/** Closing call-to-action: the shared mist-blue panel. */
+const CtaBlock = ({ tel, phone, light, bold, text }: { tel: string; phone: string; light: ReactNode; bold: ReactNode; text: ReactNode }) => (
+  <section className="pt-4 pb-16 md:pb-24">
+    <div className="container mx-auto px-6 md:px-10">
+      <CtaPanel
+        light={light}
+        bold={bold}
+        text={text}
+        ctaTo="/free-consultation"
+        ctaLabel="Free Consultation"
+        tel={tel}
+        phone={phone}
+        extra={<a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 font-semibold text-primary underline-offset-4 hover:underline">
+          <MessageCircle className="h-4 w-4" /> WhatsApp</a>}
+      />
     </div>
-  </div>
+  </section>
 );
 
 /* ════════════════════════════════════════════
@@ -85,80 +89,70 @@ const BlogIndex = ({ posts, tel, phone }: { posts: BlogPost[]; tel: string; phon
     const active = category === value;
     return (
       <button key={label} type="button" onClick={() => setCategory(value)} aria-pressed={active}
-        className={`w-full flex items-center justify-between gap-3 text-left text-sm py-2.5 border-b border-border transition-colors ${active ? "text-primary font-bold" : "text-foreground hover:text-primary"}`}>
+        className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors
+                    ${active ? "bg-primary text-white border-primary" : `${CARD} ${TEXT_INK} hover:border-primary/50`}`}>
         <span>{label}</span>
-        <span className={`text-xs tabular-nums ${active ? "text-primary" : "text-muted-foreground"}`}>{count}</span>
+        <span className={`text-xs tabular-nums ${active ? "text-white/80" : TEXT_MUTED}`}>{count}</span>
       </button>
     );
   };
 
   return (
     <>
-      <section className="pt-32 md:pt-40 pb-10 md:pb-12">
+      <section className={`pt-32 md:pt-40 pb-10 md:pb-14 ${HERO_BG}`}>
         <div className="container mx-auto px-6 md:px-10">
           <div className="max-w-3xl">
-            <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground mb-8 flex flex-wrap items-center gap-2">
-              <Link to="/" className="transition-colors hover:text-primary">Home</Link>
-              <span className="text-foreground/30">/</span>
-              <span className="text-foreground font-semibold" aria-current="page">Insights</span>
-            </nav>
-            <div className="el-eyebrow mb-3">
-              <Newspaper className="w-3.5 h-3.5 text-primary" />
-              Blog
-            </div>
-            <h1 className="font-bold text-foreground leading-[1.07] mb-6" style={{ fontSize: "clamp(2.3rem, 5vw, 3.6rem)" }}>
+            <Crumbs items={[{ label: "Home", to: "/" }, { label: "Insights" }]} />
+            <Badge>Blog</Badge>
+            <h1 className="font-bold text-primary leading-[1.12] tracking-[-0.01em] mb-5" style={{ fontSize: "clamp(2.1rem, 3.6vw, 3.25rem)" }}>
               Insights
             </h1>
-            <p className="text-muted-foreground text-base md:text-lg leading-relaxed max-w-[600px]">
+            <p className={`${TEXT_MUTED} text-base md:text-[17px] leading-relaxed max-w-[600px]`}>
               Practical advice for families caring for an aging parent or a loved one recovering at home.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="py-12 md:py-16 bg-surface">
+      <section className="pt-2 pb-12 md:pb-16">
         <div className="container mx-auto px-6 md:px-10">
           {posts.length === 0 ? (
-            <p className="text-muted-foreground py-6">New articles are on their way. Please check back soon.</p>
+            <p className={`${TEXT_MUTED} py-6`}>New articles are on their way. Please check back soon.</p>
           ) : (
-            <div className="grid lg:grid-cols-[220px_1fr] gap-8 lg:gap-12 items-start">
-              {/* Category filter (sidebar on desktop, above the cards on phones) */}
-              <aside className="lg:sticky lg:top-32">
-                <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm font-bold text-foreground">Filter by category</p>
+            <>
+              {/* Category filter: chips above the cards */}
+              <div className="mb-8">
+                <div className="flex items-center gap-4 mb-3">
+                  <p className={`text-sm font-bold ${TEXT_INK}`}>Filter by category</p>
                   {category && (
                     <button type="button" onClick={() => setCategory(null)} className="text-xs font-semibold text-primary hover:underline underline-offset-4">Reset all</button>
                   )}
                 </div>
-                <div className="border-t border-border">
+                <div className="flex flex-wrap gap-2">
                   {filterBtn("All articles", posts.length, null)}
                   {categories.map(([c, n]) => filterBtn(c, n, c))}
                 </div>
-              </aside>
+              </div>
 
-              <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
                 {shown.map(p => <PostCard key={p.slug} post={p} />)}
               </div>
-            </div>
+            </>
           )}
 
-          {/* Bordered row with a plain icon */}
-          <Link to="/resources/guides" className="group mt-12 flex flex-col sm:flex-row sm:items-center gap-4 rounded-xl border border-border bg-background p-6 md:px-8 hover:border-primary transition-colors">
-            <ListChecks className="w-8 h-8 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
+          {/* White card linking to the guides */}
+          <Link to="/resources/guides" className={`group mt-10 flex flex-col sm:flex-row sm:items-center gap-4 rounded-2xl ${CARD} ${CARD_HOVER} p-5 md:p-6 md:px-8`}>
+            <span className={`${ICON_CIRCLE} h-12 w-12`}><ListChecks className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" /></span>
             <span className="flex-1">
-              <span className="block font-bold text-foreground group-hover:text-primary transition-colors">Family Guides & Checklists</span>
-              <span className="block text-sm text-muted-foreground">Printable checklists for home safety, hospital discharge and choosing a home care agency.</span>
+              <span className={`block font-bold ${TEXT_INK} group-hover:text-primary transition-colors`}>Family Guides & Checklists</span>
+              <span className={`block text-sm ${TEXT_MUTED}`}>Printable checklists for home safety, hospital discharge and choosing a home care agency.</span>
             </span>
-            <ArrowRight className="h-5 w-5 text-primary transition-transform group-hover:translate-x-0.5" />
+            <ArrowRight className="h-5 w-5 text-primary shrink-0" />
           </Link>
         </div>
       </section>
 
-      <section className="py-12 md:py-16">
-        <div className="container mx-auto px-6 md:px-10">
-          <CtaBlock tel={tel} phone={phone} title="Have a question about care?" text="Our care coordinators are happy to talk through your situation." />
-        </div>
-      </section>
+      <CtaBlock tel={tel} phone={phone} light="Have a question" bold="about care?" text="Our care coordinators are happy to talk through your situation." />
     </>
   );
 };
@@ -172,7 +166,7 @@ const ARTICLE_SCHEMA_ID = "article-schema";
 const ShareByEmail = ({ post, url }: { post: BlogPost; url: string }) => (
   <a
     href={`mailto:?subject=${encodeURIComponent(post.title)}&body=${encodeURIComponent(`${post.description}\n\n${url}`)}`}
-    className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold text-foreground hover:border-primary hover:text-primary transition-colors"
+    className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold ${CARD} ${TEXT_INK} ${CARD_HOVER} hover:text-primary`}
   >
     <Mail className="h-4 w-4 text-primary" /> Share by email
   </a>
@@ -218,19 +212,21 @@ const Article = ({ post, posts, tel, phone }: { post: BlogPost; posts: BlogPost[
   return (
     <>
       {/* Header: back link, category, title, meta, share */}
-      <section className="pt-32 md:pt-40 pb-8 md:pb-10">
+      <section className={`pt-32 md:pt-40 pb-8 md:pb-10 ${HERO_BG}`}>
         <div className="container mx-auto px-6 md:px-10">
           <div className="max-w-4xl mx-auto">
-            <Link to="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-primary transition-colors mb-8">
+            <Link to="/blog" className={`inline-flex items-center gap-2 text-sm font-semibold ${TEXT_MUTED} hover:text-primary transition-colors mb-6`}>
               <ArrowLeft className="h-4 w-4" /> Back to Insights
             </Link>
             <div>
-              <Link to="/blog" className="inline-block text-xs font-bold uppercase tracking-wider text-primary hover:underline underline-offset-4 mb-4">{post.category}</Link>
+              <Link to="/blog" className="inline-block rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <Badge className="mb-5 transition-colors hover:border-primary/60">{post.category}</Badge>
+              </Link>
             </div>
-            <h1 className="font-bold text-foreground leading-[1.1] mb-5" style={{ fontSize: "clamp(2rem, 4.6vw, 3.2rem)" }}>{post.title}</h1>
+            <h1 className={`font-bold ${TEXT_INK} leading-[1.12] tracking-[-0.01em] mb-5`} style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>{post.title}</h1>
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <p className="text-sm text-muted-foreground">
-                {formatDate(post.date, "short")} · By <span className="font-semibold text-foreground">{author}</span> · {post.readMinutes} min read
+              <p className={`text-sm ${TEXT_MUTED}`}>
+                {formatDate(post.date, "short")} · By <span className={`font-semibold ${TEXT_INK}`}>{author}</span> · {post.readMinutes} min read
               </p>
               <ShareByEmail post={post} url={url} />
             </div>
@@ -238,28 +234,32 @@ const Article = ({ post, posts, tel, phone }: { post: BlogPost; posts: BlogPost[
         </div>
       </section>
 
-      {/* Cover image */}
+      {/* Cover image, framed like the homepage photo */}
       <section className="pb-10 md:pb-12">
         <div className="container mx-auto px-6 md:px-10">
-          <Cover post={post} eager className="max-w-4xl mx-auto rounded-2xl" />
+          <div className={`max-w-4xl mx-auto rounded-[32px] p-2 ${CARD} ${PHOTO_SHADOW}`}>
+            <div className="rounded-[26px] overflow-hidden">
+              <Cover post={post} eager />
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Body */}
-      <section className="pb-12 md:pb-14">
+      <section className="pb-12 md:pb-16">
         <div className="container mx-auto px-6 md:px-10">
           <article className="max-w-3xl mx-auto">
-            <p className="text-lg md:text-xl text-foreground leading-relaxed border-l-4 border-primary pl-5 md:pl-6 mb-12">{post.intro}</p>
+            <p className={`text-lg md:text-xl ${TEXT_INK} leading-relaxed border-l-4 border-primary pl-5 md:pl-6 mb-12`}>{post.intro}</p>
 
             <div className="space-y-10">
               {post.sections.map((s, i) => (
                 <section key={`${i}-${s.heading}`}>
-                  <h2 className="text-xl md:text-2xl font-bold text-foreground mb-4">{s.heading}</h2>
-                  {s.paragraphs?.map((para, j) => <p key={j} className="text-muted-foreground leading-[1.8] mb-4 last:mb-0">{para}</p>)}
+                  <h2 className={`text-xl md:text-2xl font-bold ${TEXT_INK} mb-4`}>{s.heading}</h2>
+                  {s.paragraphs?.map((para, j) => <p key={j} className={`${TEXT_MUTED} leading-[1.8] mb-4 last:mb-0`}>{para}</p>)}
                   {s.list && (
                     <ul className="space-y-3 mt-4">
                       {s.list.map((item, j) => (
-                        <li key={j} className="flex items-start gap-3 text-muted-foreground leading-relaxed">
+                        <li key={j} className={`flex items-start gap-3 ${TEXT_MUTED} leading-relaxed`}>
                           <Check className="h-4 w-4 text-primary shrink-0 mt-1.5" strokeWidth={2.5} aria-hidden="true" />
                           {item}
                         </li>
@@ -270,50 +270,48 @@ const Article = ({ post, posts, tel, phone }: { post: BlogPost; posts: BlogPost[
               ))}
             </div>
 
-            <div className="mt-12 flex gap-3 rounded-lg bg-accent p-5 text-sm text-muted-foreground leading-relaxed">
+            <div className={`mt-12 flex gap-3 rounded-2xl ${CARD} p-5 text-sm ${TEXT_MUTED} leading-relaxed`}>
               <Info className="h-5 w-5 text-primary shrink-0 mt-0.5" />
               <p>This article is general information and isn't medical advice. Talk to your loved one's doctor about their specific situation, and call 911 in an emergency.</p>
             </div>
 
             {post.related.length > 0 && <div className="mt-10">
-              <p className="text-sm font-semibold text-muted-foreground mb-4">Related</p>
+              <p className={`text-sm font-semibold ${TEXT_MUTED} mb-4`}>Related</p>
               <div className="flex flex-wrap gap-3">
                 {post.related.map(r => (
-                  <Link key={r.to} to={r.to} className="group inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-foreground bg-background border border-border transition-colors hover:border-primary hover:text-primary">
-                    {r.label} <ArrowRight className="h-3.5 w-3.5 text-primary transition-transform group-hover:translate-x-0.5" />
+                  <Link key={r.to} to={r.to} className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold ${CARD} ${TEXT_INK} ${CARD_HOVER} hover:text-primary`}>
+                    {r.label} <ArrowRight className="h-3.5 w-3.5 text-primary" />
                   </Link>
                 ))}
               </div>
             </div>}
 
             {/* Share again at the end */}
-            <div className="mt-10 pt-6 border-t border-border flex flex-wrap items-center gap-3">
-              <span className="text-sm font-semibold text-foreground">Share</span>
+            <div className={`mt-10 pt-6 border-t ${LINE} flex flex-wrap items-center gap-3`}>
+              <span className={`text-sm font-semibold ${TEXT_INK}`}>Share</span>
               <ShareByEmail post={post} url={url} />
-            </div>
-
-            <div className="mt-12">
-              <CtaBlock tel={tel} phone={phone} title="Talk to a care coordinator" text="Get answers about your loved one's situation and arrange a free in-home assessment, with no obligation." />
             </div>
           </article>
         </div>
       </section>
 
       {others.length > 0 && (
-        <section className="py-12 md:py-16 bg-surface">
+        <section className="py-12 md:py-16">
           <div className="container mx-auto px-6 md:px-10">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-              <h2 className="text-2xl md:text-3xl font-bold text-foreground leading-tight">More articles</h2>
-              <Link to="/blog" className="el-link self-start sm:self-auto">
+              <SectionHead light="More" bold="articles" className="mb-0" />
+              <Link to="/blog" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary self-start sm:self-auto">
                 <ArrowLeft className="h-4 w-4" /> All articles
               </Link>
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
               {others.map(p => <PostCard key={p.slug} post={p} />)}
             </div>
           </div>
         </section>
       )}
+
+      <CtaBlock tel={tel} phone={phone} light="Talk to a" bold="care coordinator" text="Get answers about your loved one's situation and arrange a free in-home assessment, with no obligation." />
     </>
   );
 };
@@ -324,16 +322,14 @@ const Article = ({ post, posts, tel, phone }: { post: BlogPost; posts: BlogPost[
 
 /** Shown at /blog/{slug} when the article doesn't exist or was hidden in Admin. */
 const ArticleGone = () => (
-  <section className="pt-32 md:pt-40 pb-16 md:pb-20 min-h-[70svh]">
+  <section className={`pt-32 md:pt-40 pb-16 md:pb-20 min-h-[70svh] ${HERO_BG}`}>
     <div className="container mx-auto px-6 md:px-10 max-w-3xl text-center">
-      <Newspaper className="w-12 h-12 text-primary mx-auto mb-6" strokeWidth={1.5} aria-hidden="true" />
-      <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-3">This article is no longer available</h1>
-      <p className="text-muted-foreground mb-8 max-w-md mx-auto leading-relaxed">
+      <span className={`${ICON_CIRCLE} h-16 w-16 mx-auto mb-6`}><Newspaper className="w-8 h-8" strokeWidth={1.5} aria-hidden="true" /></span>
+      <h1 className={`text-3xl md:text-4xl font-bold ${TEXT_INK} mb-3`}>This article is no longer available</h1>
+      <p className={`${TEXT_MUTED} mb-8 max-w-md mx-auto leading-relaxed`}>
         It may have been moved or removed. Take a look at our other care articles.
       </p>
-      <Link to="/blog" className="el-btn-primary">
-        All care articles <ArrowRight className="h-4 w-4" />
-      </Link>
+      <PillLink to="/blog">All care articles</PillLink>
     </div>
   </section>
 );
@@ -373,7 +369,7 @@ const Blog = () => {
           : post ? <Article key={post.slug} post={post} posts={posts} tel={tel} phone={phone} />
           : !blogLoaded ? (
             <section className="pt-40 pb-32 min-h-[70svh] flex items-center justify-center">
-              <p className="flex items-center gap-3 text-muted-foreground"><Loader2 className="h-5 w-5 animate-spin text-primary" /> Loading article…</p>
+              <p className={`flex items-center gap-3 ${TEXT_MUTED}`}><Loader2 className="h-5 w-5 animate-spin text-primary" /> Loading article…</p>
             </section>
           ) : <ArticleGone />}
       </main>

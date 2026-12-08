@@ -1,4 +1,4 @@
-import AnimatedSection from "@/components/AnimatedSection";
+import { SectionHead } from "@/components/site/ui";
 import { BenefitCard } from "./BenefitCard";
 import { benefitsData } from "./BenefitsData";
 
@@ -14,28 +14,21 @@ export function BenefitsSection({
   description = "Join a team that values compassion, dedication, and professional growth. At MintexCare, you'll make a meaningful difference in people's lives every day.",
 }: BenefitsSectionProps) {
   return (
-    <section className="py-14 md:py-20 bg-surface">
+    <section className="pt-8 pb-12 md:pt-10 md:pb-16">
       <div className="container mx-auto px-6 md:px-10">
         {/* Header */}
         {/* Design audit: heading left with the description beside it; label hidden (kept here):
             <div className="el-eyebrow mb-3">Why join us</div> */}
-        <div className="grid lg:grid-cols-2 gap-3 lg:gap-14 items-end mb-8 md:mb-10">
-          <h2 className="heading-h2 text-balance">
-            {title} {subtitle}
-          </h2>
-          <p className="body-text text-muted-foreground lg:pb-1">
-            {description}
-          </p>
-        </div>
+        <SectionHead badge="Why join us" light={title} bold={subtitle} intro={description} />
 
         {/* Benefits: open list in columns with hairlines (were white cards) */}
-        <AnimatedSection>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 border-t border-border">
+        <div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
             {benefitsData.map((benefit, idx) => (
-              <BenefitCard key={benefit.id} benefit={benefit} delay={idx * 0.05} />
+              <BenefitCard key={benefit.id} benefit={benefit} />
             ))}
           </div>
-        </AnimatedSection>
+        </div>
       </div>
     </section>
   );

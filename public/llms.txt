@@ -1,6 +1,6 @@
 # MintexCare
 
-> MintexCare is a home healthcare agency based in Edison, New Jersey. It provides in-home personal care, companion care and homemaking, hourly and live-in care, respite care, post-surgery care, skilled nursing (RN / LPN), rehab and therapy support, wound care and IV therapy, medication management, and Alzheimer's and dementia care, and staffs HHAs, CNAs, LPNs and RNs for care facilities. It serves 12 New Jersey counties. Care is available 24 hours a day, 7 days a week.
+> MintexCare is a home healthcare agency based in Edison, New Jersey. It provides in-home personal care, companion care and homemaking, hourly and live-in care, respite care, post-surgery care, skilled nursing (RN / LPN), rehab and therapy support, wound care and IV therapy, medication management, and Alzheimer's and dementia care, and staffs HHAs, CNAs, LPNs and RNs for care facilities. It serves all 21 New Jersey counties. Care is available 24 hours a day, 7 days a week.
 
 - Office: 2163 Oak Tree Road, Suite 204, Edison, NJ 08820
 - Phone: (732) 268-5112
@@ -13,7 +13,7 @@
 - [Home](https://mintexcare.com/): Overview of MintexCare's home care services in New Jersey
 - [Services](https://mintexcare.com/services): All in-home and specialized & clinical services
 - [Facility Staffing](https://mintexcare.com/facility-staffing): HHA, CNA, LPN and RN staffing for nursing homes, assisted living, rehab and long-term care facilities, with a partner FAQ
-- [Areas We Serve](https://mintexcare.com/areas-we-serve): The 12 counties and the towns MintexCare serves
+- [Areas We Serve](https://mintexcare.com/areas-we-serve): All 21 counties and the towns MintexCare serves
 - [About](https://mintexcare.com/about): Who MintexCare is and how the agency works with families
 - [Why MintexCare](https://mintexcare.com/about/why-mintexcare): Licensed by the State of New Jersey, RN-supervised care plans, 7-step caregiver screening
 - [Reviews](https://mintexcare.com/reviews): Testimonials from families
@@ -31,9 +31,13 @@
 - [Post-Surgery & Hospital-to-Home](https://mintexcare.com/services/post-surgery-care)
 - [Skilled Nursing (RN / LPN)](https://mintexcare.com/services/skilled-nursing)
 - [Rehab & Therapy Support](https://mintexcare.com/services/therapy-support)
-- [Wound Care & IV Therapy](https://mintexcare.com/services/wound-care-iv-therapy)
-- [Medication Management](https://mintexcare.com/services/medication-management)
 - [Alzheimer's & Dementia Care](https://mintexcare.com/services/dementia-care)
+- [Physical Therapy Support](https://mintexcare.com/services/physical-therapy)
+- [Occupational Therapy Support](https://mintexcare.com/services/occupational-therapy)
+- [Speech Therapy Support](https://mintexcare.com/services/speech-therapy)
+- [IV Therapy at Home](https://mintexcare.com/services/iv-therapy)
+- [Wound Care at Home](https://mintexcare.com/services/wound-care)
+- [Medication Management](https://mintexcare.com/services/medication-management)
 
 ## Service area
 
@@ -49,6 +53,15 @@
 - [Morris County, NJ](https://mintexcare.com/areas-we-serve/morris-county)
 - [Ocean County, NJ](https://mintexcare.com/areas-we-serve/ocean-county)
 - [Burlington County, NJ](https://mintexcare.com/areas-we-serve/burlington-county)
+- [Hunterdon County, NJ](https://mintexcare.com/areas-we-serve/hunterdon-county)
+- [Warren County, NJ](https://mintexcare.com/areas-we-serve/warren-county)
+- [Sussex County, NJ](https://mintexcare.com/areas-we-serve/sussex-county)
+- [Camden County, NJ](https://mintexcare.com/areas-we-serve/camden-county)
+- [Gloucester County, NJ](https://mintexcare.com/areas-we-serve/gloucester-county)
+- [Atlantic County, NJ](https://mintexcare.com/areas-we-serve/atlantic-county)
+- [Salem County, NJ](https://mintexcare.com/areas-we-serve/salem-county)
+- [Cumberland County, NJ](https://mintexcare.com/areas-we-serve/cumberland-county)
+- [Cape May County, NJ](https://mintexcare.com/areas-we-serve/cape-may-county)
 
 ## Town pages (Middlesex County)
 

@@ -41,7 +41,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
     id: "scheduling",
     title: "Scheduling & service area",
     items: [
-      { q: "What areas do you serve?", a: "We serve 12 New Jersey counties: Middlesex, Monmouth, Somerset, Union, Mercer, Essex, Bergen, Hudson, Passaic, Morris, Ocean and Burlington.", link: { to: "/areas-we-serve", label: "Find your town" } },
+      { q: "What areas do you serve?", a: "We serve all 21 New Jersey counties, from Bergen, Sussex and Warren in the north through Middlesex, Monmouth and Mercer to Camden, Atlantic and Cape May in the south.", link: { to: "/areas-we-serve", label: "Find your town" } },
       { q: "Is care available at night, on weekends and on holidays?", a: "Yes. Care is available 24 hours a day, 7 days a week. Our office is open Monday to Friday, 9 AM – 5 PM." },
       { q: "Is there a minimum number of hours?", a: "Visit lengths depend on the care needed and scheduling in your area. We'll explain the options during your free consultation." },
       { q: "Can we change the care plan later?", a: "Yes. Care plans are flexible. Hours, days and services can be adjusted as your loved one's needs change." },

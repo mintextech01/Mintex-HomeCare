@@ -1,10 +1,8 @@
-import PhotoFacts from "@/components/PhotoFacts";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import AccessibilityButton from "@/components/AccessibilityButton";
-import AnimatedSection from "@/components/AnimatedSection";
 import { BenefitsSection } from "@/components/benefits/BenefitsSection";
 import { JobsSection } from "@/components/jobs/JobsSection";
 import { Link } from "react-router-dom";
@@ -13,6 +11,10 @@ import { usePageImages } from "@/hooks/usePageImages";
 import { useAdmin } from "@/contexts/AdminContext";
 import { useMemo } from "react";
 import { ApplicationForm } from "@/components/careers/ApplicationForm";
+import {
+  Badge, TwoTone, SectionHead, PillLink, SoftPill, Crumbs,
+  CARD, ICON_CIRCLE, DIVIDE, LINE, TEXT_INK, TEXT_MUTED, HERO_BG, PHOTO_SHADOW,
+} from "@/components/site/ui";
 
 const processSteps = [
   { label: "Submit Your Application", icon: FileText },
@@ -34,54 +36,55 @@ const Careers = () => {
         {/* ══════════════════════════════════════
             HERO
         ══════════════════════════════════════ */}
-        <section className="pt-32 lg:pt-40 pb-12 md:pb-14">
+        <section className={`pt-32 md:pt-40 pb-6 md:pb-8 ${HERO_BG}`}>
           <div className="container mx-auto px-6 md:px-10">
-            {/* Same hero grid as the other inner pages: text left, photo filling the right column. */}
-            <div className="grid lg:grid-cols-[1.1fr_1fr] 2xl:grid-cols-[minmax(0,680px)_minmax(0,1fr)] gap-12 xl:gap-16 items-center">
+            {/* Same hero as the About page: text left, wide framed photo filling the right column. */}
+            <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 xl:gap-16 items-center">
 
               {/* Left */}
-              <AnimatedSection>
-                <p className="text-sm text-muted-foreground font-sans mb-6 flex items-center gap-2">
-                  <Link to="/" className="transition-colors">Home</Link>
-                  <span className="text-foreground/30">/</span>
-                  <span className="text-foreground font-semibold">Careers</span>
-                </p>
+              <div>
+                <Crumbs items={[{ label: "Home", to: "/" }, { label: "Careers" }]} />
+                <Badge>Careers</Badge>
 
-                <h1 className="font-bold text-foreground leading-[1.07] mb-6" style={{ fontSize: "clamp(2.3rem, 5vw, 3.6rem)" }}>
-                  Home care jobs in{" "}<br />
-                  Edison, NJ
-                </h1>
+                <TwoTone as="h1" size="hero" breakLine light="Home care jobs in" bold="Edison, NJ" className="mb-5" />
 
-                <p className="text-muted-foreground font-sans text-base md:text-lg leading-relaxed mb-8 max-w-[560px]">
+                <p className={`${TEXT_MUTED} text-base md:text-[17px] leading-relaxed mb-8 max-w-[560px]`}>
                   Join the MintexCare team in Edison and help families across Central New Jersey
                   get compassionate care at home.
                 </p>
 
-                <div className="flex flex-wrap gap-3">
-                  <Link to="/careers/jobs" className="el-btn-primary">
-                    View Openings
-                  </Link>
-                  <a href="#apply-section" className="el-btn-soft">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                  <PillLink to="/careers/jobs">View Openings</PillLink>
+                  <a href="#apply-section"
+                    className={`inline-flex items-center justify-center min-h-12 rounded-full px-6 py-2 text-[15px] font-semibold whitespace-nowrap ${CARD} text-[#0F2A4F] dark:text-white transition-colors hover:border-primary/50`}>
                     Apply Now
                   </a>
                 </div>
-              </AnimatedSection>
+
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mt-8">
+                  {[
+                    { icon: Briefcase, label: `${activePositions.length} open positions` },
+                    { icon: MapPin,    label: "New Jersey" },
+                  ].map(({ icon: I, label }) => (
+                    <div key={label} className={`flex items-center gap-2 text-sm font-semibold ${TEXT_INK} opacity-85`}>
+                      <I className="w-4 h-4 text-primary" /><span>{label}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
 
               {/* Right: image card */}
-              <AnimatedSection delay={0.1}>
+              <div>
                 <div className="relative w-full">
-                  <img
-                    src={siteImages.careersPageBanner}
-                    alt="MintexCare team"
-                    className="w-full h-72 md:h-96 lg:h-[460px] 2xl:h-[520px] object-cover rounded-lg"
-                  />
-
-                  <PhotoFacts plain facts={[
-                    { icon: Briefcase, title: `${activePositions.length} open positions` },
-                    { icon: MapPin, title: "New Jersey" },
-                  ]} />
+                  <div className={`rounded-[32px] p-2 ${CARD} ${PHOTO_SHADOW}`}>
+                    <img
+                      src={siteImages.careersPageBanner}
+                      alt="MintexCare team"
+                      className="w-full h-80 md:h-[420px] lg:h-[520px] object-cover rounded-[26px]"
+                    />
+                  </div>
                 </div>
-              </AnimatedSection>
+              </div>
 
             </div>
           </div>
@@ -105,59 +108,59 @@ const Careers = () => {
         {/* ══════════════════════════════════════
             YOUR LIFE AT MINTEXCARE
         ══════════════════════════════════════ */}
-        <section className="py-14 md:py-20 bg-surface">
+        <section className="py-12 md:py-16">
           <div className="container mx-auto px-6 md:px-10">
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
               {/* Left: image */}
-              <AnimatedSection>
+              <div>
                 {/* Photo with small corners; the culture quote now sits under the photo with a blue
                     rule instead of floating on a white box over it. */}
-                <div className="relative rounded-lg overflow-hidden">
+                <div className={`rounded-[32px] p-2 ${CARD} ${PHOTO_SHADOW}`}>
                   <img
                     src={siteImages.careersPageBanner}
                     alt="Life at MintexCare"
-                    className="w-full h-96 md:h-[460px] object-cover"
+                    className="w-full h-96 md:h-[444px] object-cover rounded-[26px]"
                   />
                 </div>
                 <div className="mt-5 pl-4 border-l-2 border-primary">
-                  <p className="text-base font-serif font-semibold text-foreground leading-snug">
+                  <p className={`text-base font-semibold ${TEXT_INK} leading-snug`}>
                     "A place where caregivers are celebrated, not just employed."
                   </p>
-                  <p className="text-sm text-muted-foreground font-sans mt-1">— MintexCare Culture</p>
+                  <p className={`text-sm ${TEXT_MUTED} mt-1`}>— MintexCare Culture</p>
                 </div>
-              </AnimatedSection>
+              </div>
 
               {/* Right: text */}
-              <AnimatedSection delay={0.1}>
+              <div>
                 {/* Label hidden per audit: <div className="el-eyebrow mb-3">Our culture</div> */}
-                <h2 className="text-3xl md:text-[2.625rem] font-serif font-bold text-foreground mb-6 leading-tight">
-                  Working at MintexCare
-                </h2>
-                <p className="text-muted-foreground font-sans leading-relaxed mb-4">
+                <SectionHead badge="Our culture" light="Working at" bold="MintexCare" className="mb-6" />
+                <p className={`${TEXT_MUTED} leading-relaxed mb-4`}>
                   At MintexCare we believe in working together and working hard. With our compassionate team
                   of healthcare professionals, we see looking for dynamic and creative individuals who are
                   willing to dedicate themselves to providing innovative care and services for our clients.
                 </p>
-                <p className="text-muted-foreground font-sans leading-relaxed mb-8">
+                <p className={`${TEXT_MUTED} leading-relaxed mb-8`}>
                   Besides getting the opportunity to unlock your true potential, at MintexCare you can also
                   network with some of the most talented people in the industry, build meaningful connections,
                   and enjoy many other benefits by working with us.
                 </p>
 
-                <ul className="border-t border-border mb-8">
+                <ul className={`mb-8 rounded-3xl ${CARD} divide-y ${DIVIDE}`}>
                   {["Compassionate team culture", "Professional development support", "Making real impact daily"].map((item) => (
-                    <li key={item} className="flex items-center gap-3 py-3 border-b border-border">
+                    <li key={item} className="flex items-center gap-3 px-5 py-3.5">
                       <Check className="h-4 w-4 text-primary flex-shrink-0" strokeWidth={2.5} aria-hidden="true" />
-                      <span className="text-base font-semibold text-foreground font-sans">{item}</span>
+                      <span className={`text-[15px] font-semibold ${TEXT_INK}`}>{item}</span>
                     </li>
                   ))}
                 </ul>
 
-                <a href="#apply-section" className="el-btn-primary group">
-                  Learn More <ArrowRight className="h-4 w-4 transition-transform" />
+                <a href="#apply-section"
+                  className="group inline-flex items-center gap-3 min-h-12 rounded-full bg-primary pl-6 pr-2 py-2 text-[15px] font-semibold text-white shadow-lg transition-colors hover:bg-[#173F75]">
+                  Learn More
+                  <span className="grid place-items-center h-9 w-9 rounded-full bg-[#FFFFFF] text-primary"><ArrowRight className="h-4 w-4" /></span>
                 </a>
-              </AnimatedSection>
+              </div>
 
             </div>
           </div>
@@ -166,29 +169,24 @@ const Careers = () => {
         {/* ══════════════════════════════════════
             RECRUITMENT PROCESS
         ══════════════════════════════════════ */}
-        <section className="py-14 md:py-20">
+        <section className="py-12 md:py-16">
           <div className="container mx-auto px-6 md:px-10">
 
-            {/* Label hidden per audit: <div className="el-eyebrow mb-3">Hiring steps</div> */}
-            <h2 className="text-3xl md:text-[2.625rem] font-serif font-bold text-foreground leading-tight mb-10 md:mb-12">
-              How hiring works
-            </h2>
+            <SectionHead badge="Hiring steps" light="How hiring" bold="works" />
 
-            {/* Numbers on a line (like the home page), with each step's icon kept beside its number */}
-            <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-y-8 sm:gap-x-8">
+            {/* Steps in white cards: blue number circle + the step's icon */}
+            <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
               {processSteps.map((step, i) => {
                 const SIcon = step.icon;
-                const last = i === processSteps.length - 1;
                 return (
-                  <li key={step.label}>
-                    <div className="flex items-center gap-4 mb-4">
-                      <span className="font-serif font-bold text-primary text-5xl leading-none">
+                  <li key={step.label} className={`rounded-2xl ${CARD} p-5 md:p-6`}>
+                    <div className="flex items-center justify-between gap-4 mb-5">
+                      <span className="grid place-items-center h-11 w-11 rounded-full bg-primary text-white font-bold">
                         <span className="sr-only">Step </span>{i + 1}
                       </span>
-                      <SIcon className="w-6 h-6 text-primary/70 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                      {!last && <span aria-hidden="true" className="hidden lg:block flex-1 h-0.5 bg-primary/25 rounded-full" />}
+                      <span className={`${ICON_CIRCLE} h-10 w-10`}><SIcon className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" /></span>
                     </div>
-                    <h3 className="font-serif font-semibold text-foreground text-lg leading-snug">{step.label}</h3>
+                    <h3 className={`font-bold ${TEXT_INK} text-base md:text-[17px] leading-snug`}>{step.label}</h3>
                   </li>
                 );
               })}
@@ -200,32 +198,24 @@ const Careers = () => {
         {/* ══════════════════════════════════════
             APPLY FORM
         ══════════════════════════════════════ */}
-        <section id="apply-section" className="py-14 md:py-20 bg-surface">
+        <section id="apply-section" className="py-12 md:py-16 scroll-mt-24">
           <div className="container mx-auto px-6 md:px-10">
 
-            <div className="text-center mb-12 md:mb-14">
-              {/* Label hidden per audit (it repeated the heading): <div className="el-eyebrow mb-3">Apply now</div> */}
-              <h2 className="text-3xl md:text-[2.625rem] font-serif font-bold text-foreground mb-3 leading-tight">
-                Apply now
-              </h2>
-              <p className="text-muted-foreground font-sans max-w-md mx-auto">
-                Fill out the form and we'll review your application within 3–5 business days.
-              </p>
-            </div>
+            <SectionHead center light="Apply" bold="now" intro="Fill out the form and we'll review your application within 3–5 business days." />
 
             {/* Panel + form as one joined unit: same height, shared edge, one soft shadow. */}
-            <div className="grid lg:grid-cols-[340px_1fr] items-stretch max-w-5xl mx-auto rounded-2xl overflow-clip border border-border bg-background shadow-[0_10px_40px_-18px_rgba(34,39,46,0.25)]">
+            <div className={`grid lg:grid-cols-[340px_1fr] items-stretch max-w-5xl mx-auto rounded-3xl overflow-clip ${CARD}`}>
 
               {/* Left: info panel */}
               {/* Mist-blue panel (charcoal was too heavy beside the white form). Content stays grouped
                   and sticks while the form scrolls, so there is no empty gap in the middle. */}
-              <div className="bg-accent text-foreground p-7 md:p-9">
+              <div className="bg-accent p-7 md:p-9">
                 <div className="lg:sticky lg:top-28">
-                  <Briefcase className="w-9 h-9 mb-5 text-primary" strokeWidth={1.5} aria-hidden="true" />
-                  <h3 className="text-2xl font-serif font-bold mb-3 leading-snug">
+                  <span className="grid place-items-center h-12 w-12 rounded-full bg-[#FFFFFF] dark:bg-[#1B1F25] text-primary mb-5"><Briefcase className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" /></span>
+                  <h3 className={`text-2xl font-bold ${TEXT_INK} mb-3 leading-snug`}>
                     Ready to Make<br />a Difference?
                   </h3>
-                  <p className="text-sm text-muted-foreground font-sans leading-relaxed mb-8">
+                  <p className={`text-sm ${TEXT_MUTED} leading-relaxed mb-8`}>
                     Fill out the form and we'll review your application within 3–5 business days.
                   </p>
 
@@ -241,7 +231,7 @@ const Careers = () => {
                             </span>
                             {!last && <span aria-hidden="true" className="w-px flex-1 min-h-[14px] bg-primary/30 my-1" />}
                           </div>
-                          <span className={`text-sm font-semibold text-foreground font-sans pt-1 ${last ? "" : "pb-3"}`}>{step.label}</span>
+                          <span className={`text-sm font-semibold ${TEXT_INK} pt-1 ${last ? "" : "pb-3"}`}>{step.label}</span>
                         </li>
                       );
                     })}
@@ -251,7 +241,7 @@ const Careers = () => {
                     <p className="text-muted-foreground text-xs font-sans mb-1.5 flex items-center gap-1.5">
                       <Phone className="h-3 w-3" /> Questions? Call us:
                     </p>
-                    <a href={`tel:+1${contactInfo.phone.replace(/[^\d]/g, "")}`} className="text-xl font-serif font-bold text-primary hover:underline underline-offset-4">
+                    <a href={`tel:+1${contactInfo.phone.replace(/[^\d]/g, "")}`} className="text-xl font-bold text-primary hover:underline underline-offset-4">
                       {contactInfo.phone}
                     </a>
                   </div>
@@ -261,9 +251,8 @@ const Careers = () => {
               {/* Right: form */}
               <div>
                 <div className="p-7 md:p-10">
-                  <div className="mb-7 pb-6 border-b border-border">
-                    {/* Label hidden per audit: <div className="el-eyebrow mb-3">Application form</div> */}
-                    <h3 className="text-2xl font-serif font-bold text-foreground">Tell Us About Yourself</h3>
+                  <div className={`mb-7 pb-6 border-b ${LINE}`}>
+                    <TwoTone as="h3" size="small" light="Tell Us About" bold="Yourself" />
                   </div>
 
                   <ApplicationForm idPrefix="careers" />

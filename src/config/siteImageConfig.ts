@@ -42,33 +42,33 @@ export interface SiteImageEntry {
 /** Big photo at the top of a /services/{slug} page (the 4:4.2 box in ServiceDetail). */
 const SERVICE_PAGE_FRAME = frame(20, 21, 1000);
 
-const SPECIALIZED_GROUP = "Homepage — Specialized Care (6 services: card + inside page)";
+const SPECIALIZED_GROUP = "Services — 3. Nursing Care at Home (6 services, one photo each)";
 
 /**
- * The 6 "Specialized Care" homepage cards. Each card opens its own service page, so in Admin every
- * service gets two separate slots side by side: ① the small square card picture on the homepage,
- * ② the big photo at the top of the page the card opens.
+ * The 6 Nursing Care at Home services. ONE picture per service, used in both places: the small
+ * card on the homepage ("Nursing care at home") and the big photo at the top of its service page.
  */
-const specializedCare = (n: number, cardKey: string, pageKey: string, name: string, slug: string): SiteImageEntry[] => [
-  {
-    key: cardKey,
+const specializedCare = (n: number, key: string, name: string, slug: string): SiteImageEntry => ({
+  key,
+  defaultUrl: "",
+  label: `${n}. ${name} — Photo (homepage card + service page)`,
+  description: `One picture used in both places: the small card on the homepage and the big photo at the top of the ${name} page. Blank = no picture on the card, a simple icon on the page.`,
+  page: SPECIALIZED_GROUP,
+  pageUrl: `/services/${slug}`,
+  frame: SERVICE_PAGE_FRAME,
+});
+
+/** One big page photo per service, listed under one Admin group (In-Home Care or Specialized Care). */
+const servicePagePhotos = (group: string, items: readonly (readonly [string, string, string])[]): SiteImageEntry[] =>
+  items.map(([key, slug, name]) => ({
+    key,
     defaultUrl: "",
-    label: `${n}. ${name} — ① Homepage card (small square)`,
-    description: `Small square picture on the ${name} card on the homepage. Blank = the built-in drawing.`,
-    page: SPECIALIZED_GROUP,
-    pageUrl: "/#specialized-care",
-    frame: frame(1, 1, 400),
-  },
-  {
-    key: pageKey,
-    defaultUrl: "",
-    label: `${n}. ${name} — ② Inside page photo (big)`,
-    description: `Big photo at the top of the ${name} page (opens when someone clicks the card). Blank = a simple icon.`,
-    page: SPECIALIZED_GROUP,
+    label: `${name} — Page Photo`,
+    description: `Big photo at the top of the ${name} page. Blank = a simple icon.`,
+    page: group,
     pageUrl: `/services/${slug}`,
     frame: SERVICE_PAGE_FRAME,
-  },
-];
+  }));
 
 export const SITE_IMAGE_REGISTRY: SiteImageEntry[] = [
   // ── Hero Section ──────────────────────────────────────────────────────────
@@ -214,6 +214,17 @@ export const SITE_IMAGE_REGISTRY: SiteImageEntry[] = [
     frame: frame(3, 2, 1300),
   },
 
+  // ── Services Page (/services) ─────────────────────────────────────────────
+  {
+    key: "servicesPageHero",
+    defaultUrl: "https://images.unsplash.com/photo-1607962837359-5e7e89f86776?w=900&h=760&fit=crop&q=85",
+    label: "Services Page — Top Photo",
+    description: "Photo on the right at the top of the Services page (/services), next to 'Home care services'.",
+    page: "Services Page",
+    pageUrl: "/services",
+    frame: frame(6, 5, 1100),
+  },
+
   // ── About Us Page ─────────────────────────────────────────────────────────
   {
     key: "aboutPageHero",
@@ -261,37 +272,29 @@ export const SITE_IMAGE_REGISTRY: SiteImageEntry[] = [
     frame: frame(1, 1, 160),
   },
 
-  // ── Specialized Care Section (Nursing) ────────────────────────────────────
-  ...specializedCare(1, "nursingCard1", "svcPhysicalTherapy",      "Physical Therapy",      "physical-therapy"),
-  ...specializedCare(2, "nursingCard2", "svcOccupationalTherapy",  "Occupational Therapy",  "occupational-therapy"),
-  ...specializedCare(3, "nursingCard3", "svcSpeechTherapy",        "Speech Therapy",        "speech-therapy"),
-  ...specializedCare(4, "nursingCard4", "svcIvTherapy",            "IV Therapy",            "iv-therapy"),
-  ...specializedCare(5, "nursingCard5", "svcWoundCare",            "Wound Care",            "wound-care"),
-  ...specializedCare(6, "nursingCard6", "svcMedicationManagement", "Medication Management", "medication-management"),
-
-  // ── Other Service Pages (the menu pages) ──────────────────────────────────
-  // Blank by default: the page shows a designed illustration until a real photo is uploaded.
-  // Medication Management's photo is in the Specialized Care group above.
-  ...([
+  // ── Service pages, in the same 3 groups as the site (Services page, Care Services menu) ──
+  // 1. In-Home Care and 2. Specialized Care: one big page photo each. Blank by default: the page
+  // shows a simple icon until a photo is uploaded.
+  ...servicePagePhotos("Services — 1. In-Home Care (5 service pages)", [
     ["svcPersonalCare",         "personal-care",         "Personal Care"],
     ["svcCompanionCare",        "companion-care",        "Companion & Homemaking"],
     ["svcHourlyCare",           "hourly-care",           "Hourly Care"],
     ["svcLiveInCare",           "live-in-24-hour-care",  "Live-In & 24-Hour Care"],
     ["svcRespiteCare",          "respite-care",          "Respite Care"],
+  ]),
+  ...servicePagePhotos("Services — 2. Specialized Care (4 service pages)", [
     ["svcPostSurgeryCare",      "post-surgery-care",     "Post-Surgery & Hospital-to-Home"],
     ["svcSkilledNursing",       "skilled-nursing",       "Skilled Nursing"],
     ["svcTherapySupport",       "therapy-support",       "Rehab & Therapy Support"],
-    ["svcWoundCareIv",          "wound-care-iv-therapy", "Wound Care & IV Therapy"],
     ["svcDementiaCare",         "dementia-care",         "Alzheimer's & Dementia Care"],
-  ] as const).map(([key, slug, name]) => ({
-    key,
-    defaultUrl: "",
-    label: `${name} — Page Photo`,
-    description: `Big photo at the top of the ${name} page (opens from the Care Services menu). Blank = a simple icon.`,
-    page: "Service Pages (Care Services menu)",
-    pageUrl: `/services/${slug}`,
-    frame: SERVICE_PAGE_FRAME,
-  })),
+  ]),
+  // 3. Nursing Care at Home: one photo each, shown on the homepage card and on the service page.
+  specializedCare(1, "svcPhysicalTherapy", "Physical Therapy",      "physical-therapy"),
+  specializedCare(2, "svcOccupationalTherapy", "Occupational Therapy",  "occupational-therapy"),
+  specializedCare(3, "svcSpeechTherapy", "Speech Therapy",        "speech-therapy"),
+  specializedCare(4, "svcIvTherapy", "IV Therapy",            "iv-therapy"),
+  specializedCare(5, "svcWoundCare", "Wound Care",            "wound-care"),
+  specializedCare(6, "svcMedicationManagement", "Medication Management", "medication-management"),
 
   // ── Facility Staffing ─────────────────────────────────────────────────────
   {
