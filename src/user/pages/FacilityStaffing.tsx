@@ -143,10 +143,11 @@ const Overview = ({ tel, phone }: { tel: string; phone: string }) => {
             <div>
               <Breadcrumb trail={[{ label: "Home", to: "/" }, { label: "Facility Staffing" }]} />
               <Pill icon={Building2}>Facility staffing</Pill>
-              <TwoTone as="h1" size="hero" breakLine light="Reliable staffing for" bold="NJ care facilities" className="mb-5" />
+              <TwoTone as="h1" size="hero" breakLine light="Reliable staffing for" bold="New Jersey care facilities" className="mb-5" />
               <p className={`${TEXT_MUTED} text-base md:text-[17px] leading-relaxed mb-8 max-w-[560px]`}>
-                Short-staffed? MintexCare provides screened home health aides, CNAs, LPNs and RNs to skilled nursing,
-                assisted living, rehab and long-term care facilities across New Jersey, from a single shift to long-term placements.
+                A call-out at 5 AM. A census spike. A nurse on leave for three months. We fill those gaps with screened,
+                qualified aides and nurses, across all 21 New Jersey counties, so your floor stays covered and your
+                residents stay cared for.
               </p>
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-8">
                 <PillLink to={REQUEST_PATH}>Request Staff</PillLink>

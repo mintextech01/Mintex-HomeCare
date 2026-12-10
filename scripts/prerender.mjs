@@ -81,6 +81,11 @@ const ROUTES = [
   { path: "/how-it-works", file: "how-it-works.html", title: "How Home Care Works" },
   { path: "/faq", file: "faq.html", title: "Home Care FAQ" },
   { path: "/resources/guides", file: "resources/guides.html", title: "Family Guides & Checklists" },
+  // Each checklist on its own page (keep in sync with CHECKLISTS in src/data/guides.ts and firebase.json).
+  ...[
+    ["home-safety-checklist", "Home Safety Checklist"], ["hospital-discharge-checklist", "Hospital Discharge Checklist"],
+    ["questions-to-ask-a-home-care-agency", "Questions to Ask a Home Care Agency"], ["caregiver-burnout-signs", "Signs a Family Caregiver Needs a Break"],
+  ].map(([slug, title]) => ({ path: `/resources/guides/${slug}`, file: `resources/guides/${slug}.html`, title })),
   // About: trust & reviews
   { path: "/about/why-mintexcare", file: "about/why-mintexcare.html", title: "Why MintexCare" },
   { path: "/reviews", file: "reviews.html", title: "Reviews & Testimonials" },

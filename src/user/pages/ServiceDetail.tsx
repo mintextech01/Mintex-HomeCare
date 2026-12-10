@@ -176,7 +176,7 @@ const ServiceDetail = () => {
         ══════════════════════════════════════ */}
         <section className="pb-12 md:pb-16">
           <div className="container mx-auto px-6 md:px-10">
-            <ul className={`grid md:grid-cols-3 rounded-3xl ${CARD} ${PANEL_SHADOW} divide-y md:divide-y-0 md:divide-x ${DIVIDE}`}>
+            <ul className={`grid ${page.highlights.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"} rounded-3xl ${CARD} ${PANEL_SHADOW} divide-y md:divide-y-0 md:divide-x ${DIVIDE}`}>
               {page.highlights.map(h => (
                 <li key={h.title} className="flex items-start gap-4 p-6 md:p-7">
                   <Tick />

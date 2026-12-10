@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useAdmin } from "@/contexts/AdminContext";
+import { SERVICE_INDEX } from "@/data/serviceIndex";
 
 /**
  * Styled like the home hero / About: pill badge + two-tone Nunito heading + pill button on the
@@ -10,44 +11,13 @@ import { useAdmin } from "@/contexts/AdminContext";
  * one photo per service), in full (not cropped)
  * on the left of the card; otherwise no picture. Titles, descriptions and links are unchanged.
  */
-const cards = [
-  {
-    title: "Physical Therapy",
-    link: "/services/physical-therapy",
-    description:
-      "Personalized therapy programs to restore strength, balance, and mobility in the comfort of your home.",
-  },
-  {
-    title: "Occupational Therapy",
-    link: "/services/occupational-therapy",
-    description:
-      "Helping patients rebuild daily living skills and regain independence through tailored therapy sessions.",
-  },
-  {
-    title: "Speech Therapy",
-    link: "/services/speech-therapy",
-    description:
-      "Expert speech and language therapy to improve communication and swallowing with compassionate care.",
-  },
-  {
-    title: "IV Therapy",
-    link: "/services/iv-therapy",
-    description:
-      "Safe, professional intravenous therapy administered by licensed nurses in the comfort of your home.",
-  },
-  {
-    title: "Wound Care",
-    link: "/services/wound-care",
-    description:
-      "Advanced wound assessment, dressing changes, and treatment to ensure safe, effective healing.",
-  },
-  {
-    title: "Medication Management",
-    link: "/services/medication-management",
-    description:
-      "Ensuring correct, timely medication routines with professional oversight from skilled nurses.",
-  },
-];
+// Names and one-liners come from the service index (same wording as the service pages), so the
+// therapy cards say "support" and never suggest we replace the licensed therapist.
+const NURSING_SLUGS = ["physical-therapy", "occupational-therapy", "speech-therapy", "iv-therapy", "wound-care", "medication-management"];
+const cards = NURSING_SLUGS.map(slug => {
+  const s = SERVICE_INDEX.find(x => x.slug === slug)!;
+  return { title: s.name, link: `/services/${s.slug}`, description: s.short };
+});
 
 /** Same order as `cards`: the service page photo keys (one photo per service, used in both places). */
 const cardKeys = [
@@ -73,15 +43,18 @@ const NursingSection = () => {
           <div className="lg:sticky lg:top-36">
             <div className="inline-flex items-center whitespace-nowrap rounded-full border border-primary/25 bg-[#EEF3FA] dark:bg-[rgba(255,255,255,0.08)]
                             px-4 py-1.5 mb-5 text-xs font-semibold text-primary">
-              Specialized care
+              Nursing care at home
             </div>
             <h2
-              className="font-light text-[#0F2A4F] dark:text-white leading-[1.12] tracking-[-0.01em]"
+              className="font-light text-[#0F2A4F] dark:text-white leading-[1.12] tracking-[-0.01em] mb-4"
               style={{ fontSize: "clamp(2rem, 3.4vw, 3rem)" }}
             >
-              Specialized care<br />
-              <span className="font-bold text-primary">at home</span>
+              Nursing and therapy support<br />
+              <span className="font-bold text-primary">in your own living room</span>
             </h2>
+            <p className="text-[15px] text-[#5B6470] dark:text-[#B4BFCD] leading-relaxed max-w-sm">
+              Clinical care is given by licensed nurses and follows your doctor's orders, without the waiting room.
+            </p>
           </div>
 
           {/* White cards, two columns from tablet up; "View All Services" on the right below them */}

@@ -66,8 +66,8 @@ const TestimonialsSection = () => {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 md:mb-12">
           <SectionHead
             badge="Testimonials"
-            light="What families say"
-            bold="about us"
+            light="What New Jersey families"
+            bold="tell us"
             intro="Real stories from the families we have had the privilege of serving every day."
             className="mb-0"
           />

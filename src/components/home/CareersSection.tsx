@@ -20,9 +20,9 @@ const CareersSection = () => {
 
         {/* ── Text ── */}
         <div className="order-2 md:order-1">
-          <SectionHead badge="Join us" light="Join the" bold="MintexCare team" className="mb-4" />
+          <SectionHead badge="Join us" light="Caregivers and nurses," bold="we'd love to meet you" className="mb-4" />
           <p className={`text-base ${TEXT_MUTED} leading-relaxed mb-7 max-w-[600px]`}>
-            Are you a compassionate, dedicated caregiver looking for a rewarding career? MintexCare is always looking for qualified home health aides, certified nursing assistants, and licensed practical nurses to join our growing team.
+            We're hiring home health aides, certified nursing assistants and licensed practical nurses. Expect competitive pay, flexible schedules, real training and room to grow.
           </p>
           <ul className={`grid sm:grid-cols-2 gap-x-8 rounded-3xl ${CARD} px-5 py-1 mb-8 max-w-[600px]`}>
             {benefits.map((b, i) => (

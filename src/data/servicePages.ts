@@ -20,9 +20,9 @@ export interface ServicePageContent {
 
 export const SERVICE_PAGES: Record<string, ServicePageContent> = {
   "personal-care": {
-    heading: ["Personal care", "at home"],
+    heading: ["Personal care at home,", "with dignity first"],
     intro:
-      "Everyday tasks like bathing and dressing can become hard after an illness, injury or simply with age. Our trained caregivers help with personal care respectfully and privately, so your loved one can stay clean, comfortable and safe in their own home.",
+      "Needing help in the bathroom is nobody's favorite topic. Our caregivers know that. They help with bathing, dressing and the other private parts of the day quietly, kindly and at your loved one's pace, so they can keep living at home with their dignity intact. Our caregivers are certified home health aides (CHHAs). Each one is background-checked, trained and supervised, and a registered nurse oversees every care plan.",
     imageKey: "svcPersonalCare",
     highlights: [
       { title: "Dignity first", text: "Care at your loved one's pace, with privacy and respect." },
@@ -49,16 +49,16 @@ export const SERVICE_PAGES: Record<string, ServicePageContent> = {
     faqs: [
       { q: "Who provides personal care?", a: "Personal care is provided by trained, background-checked caregivers such as certified home health aides (CHHAs). Their work is supervised by our registered nurses." },
       { q: "Can we choose the days and times?", a: "Yes. Visits are scheduled around your loved one's routine, from a few hours a week to daily visits or live-in care, and can be adjusted as needs change." },
-      { q: "What if my parent is uncomfortable accepting help with bathing?", a: "This is very common. Caregivers start slowly, explain each step, protect privacy and follow your loved one's preferences. We can also try to match a caregiver they feel comfortable with." },
+      { q: "Dad refuses help with bathing. Now what?", a: "You're not the first family to ask. Our caregivers start slowly, explain each step, protect privacy and follow his preferences. We can also try to match a caregiver he feels comfortable with." },
       { q: "How quickly can care start?", a: "Call us for a free consultation. In many cases we can complete an in-home assessment and start care within a few days, and sooner when it's urgent." },
     ],
     related: ["companion-care", "hourly-care", "live-in-24-hour-care"],
   },
 
   "companion-care": {
-    heading: ["Companion care", "& homemaking"],
+    heading: ["Companion care and homemaking", "for seniors"],
     intro:
-      "Loneliness and an untidy, unsafe home can affect health as much as illness. Our companion caregivers bring friendly conversation, help around the house and a reliable pair of hands for errands and appointments, so your loved one can stay independent at home.",
+      "Loneliness and a messy, unsafe home can hurt health as much as illness can. Our companion caregivers bring conversation, a tidy kitchen and someone to go to the doctor's office with. Think of a very reliable friend who also does the laundry.",
     imageKey: "svcCompanionCare",
     highlights: [
       { title: "Friendly company", text: "Conversation, hobbies and outings that brighten the day." },
@@ -94,7 +94,7 @@ export const SERVICE_PAGES: Record<string, ServicePageContent> = {
   "hourly-care": {
     heading: ["Hourly home care", "on your schedule"],
     intro:
-      "Not every family needs around-the-clock help. With hourly care, a caregiver comes when you need one most, whether that's a morning routine, a few afternoons a week or evening help, and the plan can grow as needs change.",
+      "Not everyone needs help all day. Maybe it's the morning routine, a few afternoons a week, or the evening stretch before bed. Hourly care brings a caregiver in when you need one, and the plan can grow if needs change. Visits can be mornings, evenings, weekends or overnight, and you can add hours, cut hours or change days whenever you need to.",
     imageKey: "svcHourlyCare",
     highlights: [
       { title: "Pay for what you need", text: "Visits from a few hours a week to daily shifts." },
@@ -128,9 +128,9 @@ export const SERVICE_PAGES: Record<string, ServicePageContent> = {
   },
 
   "live-in-24-hour-care": {
-    heading: ["Live-in & 24-hour", "home care"],
+    heading: ["Live-in and 24-hour care", "at home"],
     intro:
-      "When your loved one shouldn't be alone, day or night, round-the-clock care at home is often the best alternative to a facility. We provide live-in caregivers and 24-hour shift care, supervised by our nurses, so someone is always there.",
+      "When your loved one can't safely be alone, home can still be the answer. We offer two options. A live-in caregiver stays in the home and rests at night. Or caregivers work awake shifts around the clock, for people who need help during the night. Nurses oversee both.",
     imageKey: "svcLiveInCare",
     highlights: [
       { title: "Someone always there", text: "Support day and night, in the comfort of home." },
@@ -152,12 +152,12 @@ export const SERVICE_PAGES: Record<string, ServicePageContent> = {
       "They need help during the night or wander at night",
       "Advanced illness, frailty or dementia needs constant support",
       "You want an alternative to a nursing home or assisted living",
-      "A family caregiver can no longer cover nights",
+      "The family can no longer cover the nights (and everyone is running on coffee)",
     ],
     faqs: [
       { q: "What is the difference between live-in and 24-hour care?", a: "With live-in care, one caregiver stays in the home and has time to sleep at night, so it suits people who sleep through most nights. With 24-hour care, caregivers work in shifts and stay awake, which suits people who need help during the night." },
       { q: "Does a live-in caregiver need their own room?", a: "Yes. A live-in caregiver needs a private place to sleep and rest. We'll talk through the arrangements during the consultation." },
-      { q: "Is round-the-clock care at home an alternative to a nursing home?", a: "For many families, yes. Care at home lets your loved one stay in familiar surroundings with one-on-one attention. We'll help you understand whether home care can safely meet their needs." },
+      { q: "Can this replace a nursing home?", a: "For many families, yes. Care at home lets your loved one stay in familiar surroundings with one-on-one attention. We look at each situation honestly before recommending it." },
       { q: "Who supervises the caregivers?", a: "Our registered nurses create the care plan, check in regularly and update the plan as your loved one's condition changes." },
     ],
     related: ["personal-care", "respite-care", "skilled-nursing"],
@@ -166,7 +166,7 @@ export const SERVICE_PAGES: Record<string, ServicePageContent> = {
   "respite-care": {
     heading: ["Respite care", "for family caregivers"],
     intro:
-      "Caring for someone you love is rewarding, and exhausting. Respite care gives you a break: a trained caregiver steps in for a few hours, a weekend or a few weeks, so you can rest, work, travel or simply recharge, knowing your loved one is in good hands.",
+      "Caring for someone you love is a full-time job with no lunch break. Respite care gives you one. A trained caregiver steps in for a few hours, a weekend or a few weeks, follows your loved one's usual routine, and gives you a full report when you're back.",
     imageKey: "svcRespiteCare",
     highlights: [
       { title: "Time for you", text: "A few hours, overnight, or a week away." },
@@ -201,10 +201,9 @@ export const SERVICE_PAGES: Record<string, ServicePageContent> = {
   "post-surgery-care": {
     heading: ["Post-surgery &", "hospital-to-home care"],
     intro:
-      "The first days and weeks after surgery or a hospital stay are when falls, missed medications and readmissions are most likely. We help your loved one get home safely and recover with the right mix of caregiver support and nurse visits, following the discharge plan.",
+      "The first days and weeks after surgery or a hospital stay are when falls, missed medications and trips back to the hospital are most likely. We help your loved one get home and settled, follow the hospital's discharge plan to the letter, and add skilled nursing when a doctor orders it. The best time to call is before the surgery or discharge date. The second-best time is now.",
     imageKey: "svcPostSurgeryCare",
     highlights: [
-      { title: "Discharge-day help", text: "Support getting home and settled safely." },
       { title: "Follows the plan", text: "Care matches the hospital's discharge instructions." },
       { title: "Nurse visits", text: "Skilled nursing added when your doctor orders it." },
     ],
@@ -237,7 +236,7 @@ export const SERVICE_PAGES: Record<string, ServicePageContent> = {
   "skilled-nursing": {
     heading: ["Skilled nursing", "at home"],
     intro:
-      "Some care can only be provided by a licensed nurse. Our registered nurses (RNs) and licensed practical nurses (LPNs) bring clinical care into the home, from assessments and chronic condition management to medical tasks ordered by your physician.",
+      "Some care needs a nurse, not a waiting room. Our New Jersey-licensed RNs and LPNs bring clinical care home, from assessments to managing long-term conditions and doctor-ordered treatments. Visits can be short, or a nurse can stay for a full private-duty shift. All clinical treatment follows your doctor's orders.",
     imageKey: "svcSkilledNursing",
     highlights: [
       { title: "Licensed nurses", text: "Care from New Jersey-licensed RNs and LPNs." },
@@ -273,7 +272,7 @@ export const SERVICE_PAGES: Record<string, ServicePageContent> = {
   "therapy-support": {
     heading: ["Rehab & therapy", "support at home"],
     intro:
-      "Getting stronger after surgery, a stroke, a fall or a long illness takes steady practice between therapy sessions. Our team supports your loved one's physical, occupational and speech therapy goals at home, so progress continues every day, not just on therapy days.",
+      "Therapy sessions are an hour or two a week. Recovery happens in all the hours between. We help your loved one keep practicing at home, working alongside their licensed physical, occupational and speech therapists. The goal is simple: fewer falls, more confidence. Exercises always follow a plan from a licensed therapist or physician.",
     imageKey: "svcTherapySupport",
     highlights: [
       { title: "Steady progress", text: "Practice between sessions, every day." },
@@ -311,7 +310,7 @@ export const SERVICE_PAGES: Record<string, ServicePageContent> = {
   "physical-therapy": {
     heading: ["Physical therapy", "support at home"],
     intro:
-      "Rebuilding strength, balance and mobility takes regular practice, not just a session or two a week. Our team helps your loved one follow the home exercise plan from their licensed physical therapist safely, so progress continues every day.",
+      "The physical therapist gives your loved one a list of exercises. Then life happens, and the list ends up under the fruit bowl. We help them actually do the exercises, safely and every day, to rebuild strength, balance and mobility between therapy sessions. We work alongside your licensed physical therapist, and exercises always follow a plan from a licensed physical therapist or physician.",
     imageKey: "svcPhysicalTherapy",
     highlights: [
       { title: "Daily practice", text: "Exercises done safely between therapy sessions." },
@@ -323,7 +322,7 @@ export const SERVICE_PAGES: Record<string, ServicePageContent> = {
       "Walking practice and safe use of walkers or canes",
       "Help getting in and out of bed, chairs and the shower safely",
       "Home safety and fall-prevention checks",
-      "Encouragement and motivation to keep going",
+      "Encouragement on the days motivation runs low",
       "Progress updates for family and the care team",
     ],
     rightFor: [
@@ -345,7 +344,7 @@ export const SERVICE_PAGES: Record<string, ServicePageContent> = {
   "occupational-therapy": {
     heading: ["Occupational therapy", "support at home"],
     intro:
-      "After an illness, injury or stroke, everyday tasks like dressing, bathing and cooking can feel hard again. Our team helps your loved one practice these daily skills at home, following the plan from their licensed occupational therapist, so they can do more for themselves.",
+      "Buttoning a shirt. Making tea. Getting in and out of the tub. After an illness, injury or stroke, everyday tasks can feel like learning to drive again. We help your loved one practice them at home, following the plan from their licensed occupational therapist.",
     imageKey: "svcOccupationalTherapy",
     highlights: [
       { title: "More independence", text: "Practice with the tasks of everyday life." },
@@ -379,7 +378,7 @@ export const SERVICE_PAGES: Record<string, ServicePageContent> = {
   "speech-therapy": {
     heading: ["Speech therapy", "support at home"],
     intro:
-      "Speaking, understanding and swallowing can be affected by a stroke, Parkinson's or other conditions. Our team helps your loved one practice the exercises from their licensed speech-language pathologist at home, with patience and encouragement.",
+      "A stroke, Parkinson's or other conditions can make speaking, understanding or swallowing harder. Our caregivers help your loved one practice the exercises their licensed speech-language pathologist (SLP) prescribed, calmly and at a comfortable pace. And at mealtimes, they follow the swallowing guidance closely.",
     imageKey: "svcSpeechTherapy",
     highlights: [
       { title: "Patient practice", text: "Exercises at a calm, comfortable pace." },
@@ -390,7 +389,7 @@ export const SERVICE_PAGES: Record<string, ServicePageContent> = {
       "Help practicing speech and communication exercises",
       "Support with swallowing exercises, as instructed",
       "Following diet and mealtime guidance from the care team",
-      "Patient, encouraging conversation every day",
+      "Daily, encouraging conversation (the best practice there is)",
       "Progress updates for family and the care team",
     ],
     rightFor: [
@@ -411,7 +410,7 @@ export const SERVICE_PAGES: Record<string, ServicePageContent> = {
   "iv-therapy": {
     heading: ["IV therapy", "at home"],
     intro:
-      "IV treatments no longer have to mean long stays in a hospital or trips to an infusion clinic. Our licensed nurses provide IV therapy at home, following your physician's orders and watching closely for any signs of complications.",
+      "IV treatment doesn't have to mean a trip to the clinic every day. Our licensed nurses give IV treatments at home, following your physician's orders, and watch closely for any problems. Every treatment is given by an RN or LPN, never by an aide.",
     imageKey: "svcIvTherapy",
     highlights: [
       { title: "Licensed nurses", text: "Every treatment by an RN or LPN." },
@@ -444,7 +443,7 @@ export const SERVICE_PAGES: Record<string, ServicePageContent> = {
   "wound-care": {
     heading: ["Wound care", "at home"],
     intro:
-      "Healing wounds need regular, careful attention. Our licensed nurses provide wound assessment, dressing changes and treatment at home, following your physician's orders and watching closely for any signs of infection.",
+      "A wound heals best when it's cared for properly and on time. Our licensed nurses assess wounds, change dressings and give treatment at home, following your physician's orders, and keep a close eye out for infection. Every treatment is done by an RN or LPN, not an aide.",
     imageKey: "svcWoundCare",
     highlights: [
       { title: "Licensed nurses", text: "Every treatment by an RN or LPN." },
@@ -477,7 +476,7 @@ export const SERVICE_PAGES: Record<string, ServicePageContent> = {
   "dementia-care": {
     heading: ["Alzheimer's & dementia", "care at home"],
     intro:
-      "Memory loss changes daily life for the whole family. Our specially trained caregivers help your loved one stay safe, calm and as independent as possible at home, with familiar routines, patient support and supervision, while giving family caregivers the break they need.",
+      "Memory loss affects the whole family. Our caregivers help keep your loved one safe, calm and as independent as possible at home, while giving you room to be their son or daughter again, not only their caregiver.",
     imageKey: "svcDementiaCare",
     highlights: [
       { title: "Specially trained", text: "Caregivers trained in dementia care and communication." },
@@ -514,7 +513,7 @@ export const SERVICE_PAGES: Record<string, ServicePageContent> = {
   "medication-management": {
     heading: ["Medication", "management at home"],
     intro:
-      "Missed doses, double doses and confusing prescriptions are a common reason older adults end up back in hospital. We help keep medicines safe and on schedule, with nurse reviews, organized pill boxes and reminders from caregivers who notice when something isn't right.",
+      "Seven bottles, three doctors and one kitchen counter. It's no wonder missed doses, double doses and confusing prescriptions send so many older adults back to the hospital. A licensed nurse reviews every medication, sets up the pill organizer, and caregivers handle reminders and watch for problems.",
     imageKey: "svcMedicationManagement",
     highlights: [
       { title: "Nurse reviews", text: "Medication lists checked by a licensed nurse." },

@@ -9,7 +9,7 @@ import { usePageImages } from "@/hooks/usePageImages";
 import { useEffect } from "react";
 import {
   Target, Eye, Heart, Check, Users, MapPin, Award,
-  ShieldCheck, Clock, Star,
+  ShieldCheck, Clock,
 } from "lucide-react";
 import {
   Badge, TwoTone, SectionHead, PillLink, SoftPill, Crumbs, CtaPanel,
@@ -26,7 +26,7 @@ import {
 const stats = [
   { value: "500+", label: "Families served",     icon: Users       },
   { value: "10+",  label: "Years of experience", icon: Award       },
-  { value: "99%",  label: "Client satisfaction", icon: Star        },
+  { value: "21",   label: "NJ counties served",  icon: MapPin      },
   { value: "Mon–Fri", label: "Office hours, 9 AM – 5 PM", icon: Clock },
 ];
 
@@ -62,7 +62,7 @@ const About = () => {
 
                 <Badge>Who we are</Badge>
 
-                <TwoTone as="h1" size="hero" breakLine light="Caring for NJ families" bold="since 2014" className="mb-5" />
+                <TwoTone as="h1" size="hero" breakLine light="Caring for New Jersey families" bold="since 2014" className="mb-5" />
 
                 <p className={`${TEXT_MUTED} text-base md:text-[17px] leading-relaxed mb-8 max-w-[520px]`}>
                   MintexCare is a trusted home healthcare agency based in Edison, New Jersey,
@@ -163,18 +163,17 @@ const About = () => {
 
                 <div className={`space-y-4 ${TEXT_MUTED} leading-relaxed text-[15px] md:text-base mb-8`}>
                   <p>
-                    MintexCare was founded with a simple yet powerful vision: to provide compassionate,
-                    high-quality home care services that allow individuals to age with dignity in
-                    the comfort of their own homes.
+                    MintexCare started in 2014 as a small team of caregivers. More than ten years and 500+
+                    families later, we're a home healthcare agency caring for people across New Jersey. A lot
+                    has grown. The way we work hasn't: we get to know the person first, then build the care
+                    around them.
                   </p>
+                  <h3 className={`text-lg font-bold ${TEXT_INK} pt-2`}>Care you can believe in</h3>
                   <p>
-                    Based in New Jersey, we have grown from a small team of dedicated caregivers into a
-                    trusted healthcare agency serving families across the state. Our commitment to
-                    excellence, personalized attention, and genuine compassion sets us apart.
-                  </p>
-                  <p>
-                    Every member of our team shares a deep passion for improving lives and supporting
-                    families through life's most challenging moments.
+                    When you let someone into your parent's home, you're trusting them with a lot more than
+                    the house keys. We take that seriously. Every caregiver is screened before they meet a
+                    client, every care plan is overseen by a registered nurse, and every family has a care
+                    coordinator they can actually call.
                   </p>
                 </div>
 
@@ -204,14 +203,14 @@ const About = () => {
               <RowCard
                 icon={Target}
                 title="Mission"
-                text="To deliver exceptional, client-centered home care services that promote independence, dignity, and peace of mind for our clients and their families."
+                text="To deliver client-centered home care that promotes independence, dignity and peace of mind."
               />
             </li>
             <li>
               <RowCard
                 icon={Eye}
                 title="Vision"
-                text="To be the most trusted home care provider in New Jersey, known for compassion, reliability, and excellence in care — transforming lives one family at a time."
+                text="To be the most trusted home care provider in New Jersey, known for compassion, reliability and excellence."
               />
             </li>
             {/* Values: one wide card in the same frame, icon left, the five values as a tick list */}
@@ -307,11 +306,11 @@ const About = () => {
         <section className="pt-4 pb-16 md:pb-24">
           <div className="container mx-auto px-6 md:px-10">
             <CtaPanel
-              light="Talk to our"
-              bold="care team"
-              text="Our care coordinators are ready to build a personalized plan for your loved one — at no obligation."
-              ctaTo="/contact"
-              ctaLabel="Get in Touch"
+              light="Ready to see"
+              bold="the MintexCare difference?"
+              text="Book a free consultation. Care coordinators build a personalized plan with no obligation."
+              ctaTo="/free-consultation"
+              ctaLabel="Book a free consultation"
               tel={tel}
               phone={contactInfo.phone}
               note="Licensed & insured"

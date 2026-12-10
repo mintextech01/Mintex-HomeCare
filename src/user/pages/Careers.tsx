@@ -50,8 +50,8 @@ const Careers = () => {
                 <TwoTone as="h1" size="hero" breakLine light="Home care jobs in" bold="Edison, NJ" className="mb-5" />
 
                 <p className={`${TEXT_MUTED} text-base md:text-[17px] leading-relaxed mb-8 max-w-[560px]`}>
-                  Join the MintexCare team in Edison and help families across Central New Jersey
-                  get compassionate care at home.
+                  Some jobs you forget the minute you clock out. This isn't one of them. Join a team that helps
+                  New Jersey families every day, with the training, flexibility and support to do it well.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
@@ -175,7 +175,8 @@ const Careers = () => {
             RECRUITMENT PROCESS
         ══════════════════════════════════════ */}
         {/* Homepage layout flipped: numbered homepage cards left, heading right */}
-        <SplitSection flip badge="Hiring steps" light="How hiring" bold="works">
+        <SplitSection flip badge="Hiring steps" light="How hiring" bold="works"
+          intro={`We review every application within 3–5 business days. No role that fits? Email your resume to ${contactInfo.email}.`}>
           <ol className="grid sm:grid-cols-2 gap-3 md:gap-4">
             {processSteps.map((step, i) => {
               const SIcon = step.icon;

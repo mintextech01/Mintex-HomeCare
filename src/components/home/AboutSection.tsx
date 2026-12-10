@@ -3,10 +3,10 @@ import { ArrowRight, Check, MapPin } from "lucide-react";
 import { useAdmin } from "@/contexts/AdminContext";
 
 const features = [
-  "Compassionate, certified caregivers",
-  "Personalized care plans for every client",
-  "Care available 24/7, including holidays",
-  "State-licensed & insured agency in NJ",
+  "Certified, background-checked caregivers",
+  "A care plan made for your loved one, not a template",
+  "Care around the clock, 7 days a week, holidays too",
+  "Licensed by the State of New Jersey, bonded and insured",
 ];
 
 /**
@@ -68,14 +68,18 @@ const AboutSection = () => {
                 className="font-light text-[#0F2A4F] dark:text-white leading-[1.12] tracking-[-0.01em] mb-5"
                 style={{ fontSize: "clamp(2rem, 3.4vw, 3rem)" }}
               >
-                Trusted home care<br />
-                <span className="font-bold text-primary">built on compassion</span>
+                A New Jersey home care agency<br />
+                <span className="font-bold text-primary">that keeps things personal</span>
               </h2>
 
+              <p className="text-[#5B6470] dark:text-[#B4BFCD] text-base md:text-[17px] leading-relaxed max-w-[540px] mb-3">
+                Most families call us when something has changed. Mom had a fall. Dad is home from the
+                hospital. Or the family group chat has turned into a daily debate about who's checking on Grandma.
+              </p>
               <p className="text-[#5B6470] dark:text-[#B4BFCD] text-base md:text-[17px] leading-relaxed max-w-[540px]">
-                MintexCare is a New Jersey-based home healthcare agency dedicated to
-                providing high-quality, personalized care — so your loved ones can
-                thrive in the comfort of their own home.
+                We make that part easier. MintexCare is a home healthcare agency based in Edison. Our certified
+                caregivers follow a care plan built around one person: your loved one. Care is available 24/7,
+                holidays included, and every plan is overseen by a registered nurse.
               </p>
 
               {/* Hero-style tick list under a hairline */}

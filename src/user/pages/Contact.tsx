@@ -21,12 +21,14 @@ import { trackLead, type LeadSource } from "@/lib/leads";
 import { useNavigate } from "react-router-dom";
 
 const serviceOptions = CONTACT_SERVICE_OPTIONS;
+const WHO_OPTIONS = ["Myself", "My parent", "My spouse or partner", "Another family member", "Someone else"];
+const LABEL = `block text-sm font-semibold mb-1.5 ${TEXT_INK}`;
 
 const faqs = [
   { q: "What areas do you serve?",               a: "We serve all 21 New Jersey counties, from Bergen, Sussex and Warren in the north to Camden, Atlantic and Cape May in the south. See our Areas We Serve page to find your town." },
-  { q: "How do I get started with home care?",   a: "Simply call us or fill out our contact form. We'll schedule a free in-home consultation within 24 hours." },
-  { q: "Are your caregivers licensed and insured?", a: "Yes, all our caregivers are fully licensed, bonded, insured, and undergo thorough background checks." },
-  { q: "Do you accept insurance?",               a: "We work with various insurance providers and can discuss payment options during your consultation." },
+  { q: "How do I get started with home care?",   a: "Call us or fill out the contact form. We reply within 24 hours and arrange a free in-home assessment." },
+  { q: "Are your caregivers licensed and insured?", a: "MintexCare is licensed by the State of New Jersey, bonded and insured. Our caregivers are certified and background-checked, and our nurses are licensed." },
+  { q: "Do you accept insurance?",               a: "We're private pay: you can pay by check, credit or debit card, bank transfer (ACH), Zelle or cash. If you have insurance or other benefits, tell us during your free consultation and we'll talk through your situation honestly." },
   { q: "Can I choose my caregiver?",             a: "We carefully match caregivers with clients based on needs, personality, and preferences. Your input is always valued." },
   { q: "What if I need to change my care plan?", a: "Care plans are flexible and can be adjusted anytime as your loved one's needs evolve." },
 ];
@@ -63,7 +65,7 @@ const Contact = () => {
   const { addSubmission, contactInfo } = useAdmin();
   const { toast } = useToast();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ name: "", email: "", phone: "", service: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", who: "", service: "", message: "" });
   const spamGuard = useSpamGuard();
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -85,7 +87,8 @@ const Contact = () => {
       return;
     }
     try {
-      await addSubmission({ ...form, type: "contact" });
+      const { who, ...rest } = form;
+      await addSubmission({ ...rest, message: who ? `Care is for: ${who}\n${form.message}`.trim() : form.message, type: "contact" });
       trackLead("contact", { care_type: form.service });
       spamGuard.reset();
       navigate("/thank-you", { state: { source: "contact" satisfies LeadSource, name: form.name.trim().split(" ")[0] } });
@@ -123,7 +126,7 @@ const Contact = () => {
                 <TwoTone as="h1" size="hero" breakLine light="Contact our" bold="Edison team" className="mb-5" />
 
                 <p className={`${TEXT_MUTED} text-base md:text-[17px] leading-relaxed mb-8 max-w-[480px]`}>
-                  Compassionate care starts with a conversation. Reach out and our dedicated team will respond within 24 hours.
+                  Compassionate care starts with a conversation. Call, message, email or stop by. We reply within 24 hours, and the advice is free whether or not you choose us.
                 </p>
 
                 <div className="flex flex-wrap gap-2.5">
@@ -208,60 +211,62 @@ const Contact = () => {
                 <form onSubmit={handleSubmit} className="relative space-y-4">
                   {spamGuard.honeypotField}
                   <div className="grid sm:grid-cols-2 gap-4">
-                    <Input
-                      placeholder="Full Name *"
-                      value={form.name}
-                      onChange={e => setForm({ ...form, name: e.target.value })}
-                      required
-                      className={inputCls}
-                    />
-                    <Input
-                      type="email"
-                      placeholder="Email Address *"
-                      value={form.email}
-                      onChange={e => setForm({ ...form, email: e.target.value })}
-                      required
-                      className={inputCls}
-                    />
+                    <div>
+                      <label htmlFor="c-name" className={LABEL}>Your name *</label>
+                      <Input id="c-name" autoComplete="name" value={form.name}
+                        onChange={e => setForm({ ...form, name: e.target.value })} required className={inputCls} />
+                    </div>
+                    <div>
+                      <label htmlFor="c-phone" className={LABEL}>Phone *</label>
+                      <Input id="c-phone" type="tel" autoComplete="tel" value={form.phone}
+                        onChange={e => setForm({ ...form, phone: e.target.value })} required className={inputCls} />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="c-email" className={LABEL}>Email *</label>
+                    <Input id="c-email" type="email" autoComplete="email" value={form.email}
+                      onChange={e => setForm({ ...form, email: e.target.value })} required className={inputCls} />
                   </div>
 
                   <div className="grid sm:grid-cols-2 gap-4">
-                    <Input
-                      type="tel"
-                      placeholder="Phone Number *"
-                      value={form.phone}
-                      onChange={e => setForm({ ...form, phone: e.target.value })}
-                      required
-                      className={inputCls}
-                    />
-                    <Select value={form.service} onValueChange={v => setForm({ ...form, service: v })}>
-                      <SelectTrigger className={inputCls}>
-                        <SelectValue placeholder="Select Service Needed" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {serviceOptions.map(s => (
-                          <SelectItem key={s} value={s} className="font-sans">{s}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                    <div>
+                      <label htmlFor="c-who" className={LABEL}>Who needs care?</label>
+                      <Select value={form.who} onValueChange={v => setForm({ ...form, who: v })}>
+                        <SelectTrigger id="c-who" className={inputCls}><SelectValue placeholder="Choose one" /></SelectTrigger>
+                        <SelectContent>
+                          {WHO_OPTIONS.map(o => <SelectItem key={o} value={o} className="font-sans">{o}</SelectItem>)}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <label htmlFor="c-service" className={LABEL}>Service needed</label>
+                      <Select value={form.service} onValueChange={v => setForm({ ...form, service: v })}>
+                        <SelectTrigger id="c-service" className={inputCls}><SelectValue placeholder="Choose a service" /></SelectTrigger>
+                        <SelectContent>
+                          {serviceOptions.map(s => (
+                            <SelectItem key={s} value={s} className="font-sans">{s}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
                   </div>
 
-                  <Textarea
-                    placeholder="Tell us about your needs..."
-                    value={form.message}
-                    onChange={e => setForm({ ...form, message: e.target.value })}
-                    rows={5}
-                    className="font-sans rounded-xl border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)] bg-[#F6F9FD] dark:bg-[rgba(255,255,255,0.04)] resize-none"
-                  />
+                  <div>
+                    <label htmlFor="c-message" className={LABEL}>Message</label>
+                    <Textarea id="c-message" value={form.message}
+                      onChange={e => setForm({ ...form, message: e.target.value })} rows={5}
+                      className="font-sans rounded-xl border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)] bg-[#F6F9FD] dark:bg-[rgba(255,255,255,0.04)] resize-none" />
+                  </div>
 
                   <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-1">
                     <button type="submit"
                       className="group inline-flex items-center justify-center gap-3 min-h-12 rounded-full bg-primary pl-6 pr-2 py-2 text-[15px] font-semibold text-white shadow-lg transition-colors hover:bg-[#173F75]">
-                      Send Message
+                      Send message
                       <span className="grid place-items-center h-9 w-9 rounded-full bg-[#FFFFFF] text-primary"><Send className="h-4 w-4" /></span>
                     </button>
                     <p className={`text-xs ${TEXT_MUTED}`}>
-                      We'll respond within 24 hours · All information is kept confidential
+                      Your details stay confidential.
                     </p>
                   </div>
                 </form>
@@ -274,7 +279,7 @@ const Contact = () => {
                     { val: "24h", label: "Response Time" },
                     { val: "Mon–Fri", label: "Office hours, 9–5" },
                     { val: "500+", label: "Families Served" },
-                    { val: "100%", label: "Licensed Staff" },
+                    { val: "NJ", label: "Licensed agency" },
                   ].map(stat => (
                     <li key={stat.label} className="px-2">
                       <p className="text-xl font-bold text-primary leading-none">{stat.val}</p>

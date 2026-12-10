@@ -18,22 +18,22 @@ const ServiceAreasSection = () => (
         <div>
           <SectionHead
             badge="Coverage"
-            light="Areas we serve"
-            bold="in New Jersey"
-            intro="MintexCare provides home care across all 21 New Jersey counties. Choose yours to see the towns we serve:"
+            light="Home care in all 21"
+            bold="New Jersey counties"
+            intro="From Bergen to Cape May, and of course right here in Middlesex County. Choose your county to see the towns we serve:"
             className="mb-7"
           />
 
           <PillLink to="/areas-we-serve">Find your town</PillLink>
           <p className={`text-sm ${TEXT_MUTED} mt-5`}>
-            Don't see your area?{" "}
+            Don't see it listed?{" "}
             <Link
               to="/contact"
               className="text-primary font-semibold underline underline-offset-4 decoration-primary/50"
             >
-              Contact us
+              Contact us anyway
             </Link>
-            {" "}— we may still be able to help!
+            ; we'll tell you honestly if we can help.
           </p>
         </div>
 

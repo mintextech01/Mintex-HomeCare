@@ -4,7 +4,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import AccessibilityButton from "@/components/AccessibilityButton";
 import { Link } from "react-router-dom";
-import { ArrowRight, CheckCircle, Star, Users, Clock, ShieldCheck, Phone } from "lucide-react";
+import { ArrowRight, CheckCircle, MapPin, Users, Clock, ShieldCheck, Phone } from "lucide-react";
 import { useAdmin } from "@/contexts/AdminContext";
 import { CtaPanel } from "@/components/site/ui";
 import { usePageImages } from "@/hooks/usePageImages";
@@ -19,9 +19,27 @@ import { SERVICE_INDEX, SERVICE_GROUP_LABEL, type ServiceGroup, type ServiceInde
 
 const stats = [
   { value: "500+", label: "Families served",  icon: Users       },
-  { value: "99%",  label: "Satisfying care",   icon: Star        },
+  { value: "21",   label: "NJ counties served", icon: MapPin     },
   { value: "Mon–Fri", label: "Office hours, 9 AM – 5 PM", icon: Clock },
   { value: "10+",  label: "Years of service",  icon: ShieldCheck },
+];
+
+const PLAN_INCLUDES = [
+  "Licensed by the State of New Jersey, bonded and insured",
+  "Background-checked, trained caregivers",
+  "A care plan overseen by a registered nurse",
+  "A free in-home assessment before care starts",
+  "An office you can reach Monday to Friday, 9 AM to 5 PM",
+];
+
+const WHICH_SERVICE = [
+  { need: "Is lonely or the house is getting away from them", label: "Companion care", slug: "companion-care" },
+  { need: "Needs hands-on help with bathing or dressing", label: "Personal care", slug: "personal-care" },
+  { need: "Only needs help at certain times of day", label: "Hourly care", slug: "hourly-care" },
+  { need: "Can't safely be left alone, day or night", label: "Live-in or 24-hour care", slug: "live-in-24-hour-care" },
+  { need: "Is coming home from surgery or a hospital stay", label: "Post-surgery care", slug: "post-surgery-care" },
+  { need: "Has memory loss or dementia", label: "Alzheimer's and dementia care", slug: "dementia-care" },
+  { need: "Needs wound care, IV therapy or nurse visits", label: "Skilled nursing", slug: "skilled-nursing" },
 ];
 
 /* Shared homepage-style pieces */
@@ -164,11 +182,15 @@ const Services = () => {
                 style={{ fontSize: "clamp(2.1rem, 3.6vw, 3.25rem)" }}
               >
                 Home care services{" "}<br />
-                <span className="font-bold text-primary">in Edison &amp; Central&nbsp;NJ</span>
+                <span className="font-bold text-primary">for every stage</span>
               </h1>
+              <p className="text-[#5B6470] dark:text-[#B4BFCD] text-base md:text-[17px] max-w-[520px] mb-3 leading-relaxed">
+                No two families need quite the same thing. Some want a friendly face twice a week. Others need a
+                nurse for a wound, or someone awake through the night. Our 15 services can be used alone or mixed
+                into one plan, and the plan can change whenever life does.
+              </p>
               <p className="text-[#5B6470] dark:text-[#B4BFCD] text-base md:text-[17px] max-w-[520px] mb-8 leading-relaxed">
-                We are dedicated to providing exceptional home care through a compassionate,
-                patient-centered approach — every step of the way.
+                Not sure where to start? That's normal. Call us and we'll help you work it out. No pressure, no sales script.
               </p>
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
                 <PillLink to="/free-consultation">Get Started</PillLink>
@@ -227,9 +249,9 @@ const Services = () => {
           id="in-home-care"
           group="in-home"
           label={SERVICE_GROUP_LABEL["in-home"]}
-          light="Home care"
-          bold="services"
-          intro="Everyday support at home, from a few hours a week to around-the-clock care"
+          light="In-home"
+          bold="care"
+          intro="Day-to-day help with the routines that keep life running."
         />
 
         {/* ══════════════════════════════════════
@@ -239,9 +261,9 @@ const Services = () => {
           id="specialized-care"
           group="clinical"
           label={SERVICE_GROUP_LABEL.clinical}
-          light={<>Specialized &amp; clinical</>}
-          bold="services"
-          intro="Nursing and recovery care at home from licensed RNs and LPNs, following your physician's orders"
+          light="Specialized"
+          bold="care"
+          intro="For recovery after a hospital stay, medical needs, and memory loss."
           flip
         />
 
@@ -254,7 +276,7 @@ const Services = () => {
           label={SERVICE_GROUP_LABEL.nursing}
           light="Nursing care"
           bold="at home"
-          intro="Therapy support, IV therapy, wound care and medication management at home, following your physician's orders"
+          intro="Clinical care from licensed nurses, following your doctor's orders."
         />
 
         {/* ══════════════════════════════════════
@@ -262,23 +284,49 @@ const Services = () => {
         ══════════════════════════════════════ */}
         <section className="py-12 md:py-16">
           <div className="container mx-auto px-6 md:px-10">
-            <div className={`grid md:grid-cols-3 rounded-3xl ${CARD}
-                             divide-y md:divide-y-0 md:divide-x divide-[#E3E8EF] dark:divide-[rgba(255,255,255,0.08)]`}>
-              {[
-                { icon: ShieldCheck, title: "Building Trust",       desc: "We earn your confidence through consistent, quality care every single day." },
-                { icon: Users,       title: "Community Involvement", desc: "Deeply rooted in New Jersey, serving families across our community."       },
-                { icon: CheckCircle, title: "Security and Privacy",  desc: "Your health information is always handled with the highest standards."      },
-              ].map(({ icon: Icon, title, desc }) => (
-                <div key={title} className="flex items-start gap-4 p-6 md:p-7">
-                  <span className={`${ICON_CIRCLE} h-11 w-11`}>
-                    <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-                  </span>
-                  <div>
-                    <h4 className="font-bold text-[#22272E] dark:text-white text-base mb-1">{title}</h4>
-                    <p className="text-sm text-[#5B6470] dark:text-[#B4BFCD] leading-relaxed">{desc}</p>
+            <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+
+              {/* Every plan includes: tick list in one white card */}
+              <div>
+                <Badge>Our standard</Badge>
+                <h2 className="font-light text-[#0F2A4F] dark:text-white leading-[1.12] tracking-[-0.01em] mb-7"
+                  style={{ fontSize: "clamp(1.9rem, 3vw, 2.6rem)" }}>
+                  Every MintexCare<br /><span className="font-bold text-primary">plan includes</span>
+                </h2>
+                <ul className={`rounded-2xl ${CARD} px-5 md:px-6 divide-y divide-[#E3E8EF] dark:divide-[rgba(255,255,255,0.08)]`}>
+                  {PLAN_INCLUDES.map(t => (
+                    <li key={t} className="flex items-start gap-3 py-3.5 text-[15px] font-medium text-[#22272E] dark:text-white leading-snug">
+                      <CheckCircle className="h-5 w-5 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Which service is right for us? need → service link */}
+              <div>
+                <Badge>Not sure?</Badge>
+                <h2 className="font-light text-[#0F2A4F] dark:text-white leading-[1.12] tracking-[-0.01em] mb-7"
+                  style={{ fontSize: "clamp(1.9rem, 3vw, 2.6rem)" }}>
+                  Which service is<br /><span className="font-bold text-primary">right for us?</span>
+                </h2>
+                <div className={`rounded-2xl ${CARD} overflow-hidden`}>
+                  <div className="grid grid-cols-[1.4fr_1fr] gap-4 px-5 md:px-6 py-3 bg-[#F6F9FD] dark:bg-[rgba(255,255,255,0.04)] text-xs font-semibold text-[#5B6470] dark:text-[#B4BFCD]">
+                    <span>If your loved one…</span><span>Start with</span>
                   </div>
+                  <ul className="divide-y divide-[#E3E8EF] dark:divide-[rgba(255,255,255,0.08)]">
+                    {WHICH_SERVICE.map(({ need, label, slug }) => (
+                      <li key={slug} className="grid grid-cols-[1.4fr_1fr] gap-4 items-center px-5 md:px-6 py-3.5">
+                        <span className="text-[15px] text-[#22272E] dark:text-white leading-snug">{need}</span>
+                        <Link to={`/services/${slug}`} className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary leading-snug hover:underline underline-offset-4">
+                          {label} <ArrowRight className="h-4 w-4 shrink-0" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              ))}
+              </div>
+
             </div>
           </div>
         </section>
@@ -293,7 +341,7 @@ const Services = () => {
               bold="choosing a service?"
               text="Our care coordinators are ready to help you find the right service for your loved one — at no obligation."
               ctaTo="/free-consultation"
-              ctaLabel="Book a Free Consultation"
+              ctaLabel="Talk to a care coordinator for free"
               tel="7322685112"
               phone="(732) 268-5112"
             />

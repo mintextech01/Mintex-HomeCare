@@ -26,6 +26,7 @@
         { "regex": "^/(?P<page>free-consultation|thank-you)(?:/|\\.html)$", "destination": "/:page", "type": 301 },
         { "regex": "^/(?P<page>resources|how-it-works|faq)(?:/|\\.html)$", "destination": "/:page", "type": 301 },
         { "regex": "^/resources/guides(?:/|\\.html)$", "destination": "/resources/guides", "type": 301 },
+        { "regex": "^/resources/guides/(?P<slug>[a-z0-9-]+)(?:/|\\.html)$", "destination": "/resources/guides/:slug", "type": 301 },
         { "regex": "^/about/why-mintexcare(?:/|\\.html)$", "destination": "/about/why-mintexcare", "type": 301 },
         { "regex": "^/reviews(?:/|\\.html)$", "destination": "/reviews", "type": 301 },
         { "regex": "^/paying-for-care(?:/|\\.html)$", "destination": "/paying-for-care", "type": 301 },
@@ -107,6 +108,10 @@
         { "source": "/paying-for-care/cost", "destination": "/paying-for-care/cost.html" },
         { "source": "/paying-for-care/private-pay", "destination": "/paying-for-care/private-pay.html" },
         { "source": "/resources/guides", "destination": "/resources/guides.html" },
+        { "source": "/resources/guides/home-safety-checklist", "destination": "/resources/guides/home-safety-checklist.html" }, 
+        { "source": "/resources/guides/hospital-discharge-checklist", "destination": "/resources/guides/hospital-discharge-checklist.html" }, 
+        { "source": "/resources/guides/questions-to-ask-a-home-care-agency", "destination": "/resources/guides/questions-to-ask-a-home-care-agency.html" }, 
+        { "source": "/resources/guides/caregiver-burnout-signs", "destination": "/resources/guides/caregiver-burnout-signs.html" },
         { "source": "/blog", "destination": "/blog.html" },
         { "source": "/careers/jobs/**", "destination": "/spa.html" },
         { "source": "/blog/**", "destination": "/spa.html" }

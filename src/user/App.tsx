@@ -13,6 +13,7 @@ import { isPrerendered } from "./prerender";
 import { SERVICE_PATHS } from "@/data/serviceIndex";
 import { STAFFING_PATHS } from "@/data/staffing";
 import { AREA_PATHS } from "@/data/areas";
+import { GUIDE_PATHS } from "@/data/guides";
 import { CAREERS_PATHS, JOB_PATH_PREFIX } from "@/data/careers";
 import { BLOG_PATH, BLOG_PATH_PREFIX } from "@/data/blog";
 import Index from "./pages/Index";
@@ -48,7 +49,7 @@ const Trust = lazyPage(() => import("./pages/Trust"));
 const TRUST_PATHS = ["/about/why-mintexcare", "/reviews"];
 
 const LEAD_PATHS = ["/free-consultation", "/thank-you"];
-const RESOURCE_PATHS = ["/resources", "/how-it-works", "/faq", "/resources/guides"];
+const RESOURCE_PATHS = ["/resources", "/how-it-works", "/faq", "/resources/guides", ...GUIDE_PATHS];
 
 const LEGAL_PATHS = ["/privacy-policy", "/terms", "/hipaa-notice", "/accessibility", "/non-discrimination"];
 

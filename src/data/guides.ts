@@ -6,7 +6,10 @@ import { Home, Hospital, ClipboardList, Heart, type LucideIcon } from "lucide-re
  */
 export interface Checklist {
   id: string;
+  /** Own page: /resources/guides/{slug} */
+  slug: string;
   title: string;
+  metaDescription: string;
   icon: LucideIcon;
   intro: string;
   groups: { heading: string; items: string[] }[];
@@ -16,6 +19,8 @@ export interface Checklist {
 export const CHECKLISTS: Checklist[] = [
   {
     id: "home-safety",
+    slug: "home-safety-checklist",
+    metaDescription: "A free printable home safety checklist for older adults: floors and walkways, lighting, bathroom and kitchen. Walk through the home and fix what you can.",
     title: "Home Safety Checklist",
     icon: Home,
     intro: "Most falls and accidents at home are preventable. Walk through your loved one's home with this list and fix what you can.",
@@ -61,6 +66,8 @@ export const CHECKLISTS: Checklist[] = [
   },
   {
     id: "hospital-discharge",
+    slug: "hospital-discharge-checklist",
+    metaDescription: "A free printable hospital discharge checklist for families: what to do before leaving the hospital, how to get the home ready, and the first week.",
     title: "Hospital Discharge Checklist",
     icon: Hospital,
     intro: "The first days home after a hospital stay matter most. Use this list before discharge day and during the first week.",
@@ -98,6 +105,8 @@ export const CHECKLISTS: Checklist[] = [
   },
   {
     id: "agency-questions",
+    slug: "questions-to-ask-a-home-care-agency",
+    metaDescription: "Free printable list of questions to ask a home care agency in New Jersey: licensing, caregivers, care, scheduling, costs and paperwork. Ask every agency the same questions.",
     title: "Questions to Ask a Home Care Agency",
     icon: ClipboardList,
     intro: "Whichever agency you choose, these questions help you compare and know what to expect before care starts.",
@@ -133,6 +142,8 @@ export const CHECKLISTS: Checklist[] = [
   },
   {
     id: "caregiver-break",
+    slug: "caregiver-burnout-signs",
+    metaDescription: "Free printable checklist: signs a family caregiver needs a break. If several sound familiar, it may be time to get help, for their sake and yours.",
     title: "Signs a Family Caregiver Needs a Break",
     icon: Heart,
     intro: "Caring for a loved one is demanding. If several of these sound familiar, it may be time to get help, for their sake and yours.",
@@ -166,3 +177,6 @@ export const CHECKLISTS: Checklist[] = [
     related: { to: "/services/respite-care", label: "Respite care" },
   },
 ];
+
+export const guidePath = (c: Checklist) => `/resources/guides/${c.slug}`;
+export const GUIDE_PATHS = CHECKLISTS.map(guidePath);

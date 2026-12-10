@@ -4,20 +4,20 @@ import { SectionHead, CARD, TEXT_INK, TEXT_MUTED } from "@/components/site/ui";
 
 const steps = [
   {
-    title: "Contact Us",
-    desc: "Call us or fill out our online form to tell us about your care needs.",
+    title: "Reach out",
+    desc: "Call us or fill in the short online form. We'll listen first.",
   },
   {
-    title: "Free Consultation",
-    desc: "We'll schedule a complimentary in-home assessment to understand your requirements.",
+    title: "Free in-home consultation",
+    desc: "We visit, meet your loved one and see the home. No cost, no obligation.",
   },
   {
-    title: "Custom Care Plan",
-    desc: "Our team creates a personalized care plan tailored to your loved one's needs.",
+    title: "A care plan that fits",
+    desc: "We build a plan around routines, needs and preferences.",
   },
   {
-    title: "Care Begins",
-    desc: "A matched, qualified caregiver starts providing compassionate care at home.",
+    title: "Care begins",
+    desc: "We match a caregiver, and our nurses keep checking in as needs change.",
   },
 ];
 
@@ -32,7 +32,7 @@ const HowItWorksSection = () => (
 
       {/* ── Header ── */}
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10 md:mb-14">
-        <SectionHead badge="Our process" light="How to get" bold="started" className="mb-0" />
+        <SectionHead badge="Our process" light="Four simple steps" bold="to care at home" className="mb-0" />
         <Link to="/how-it-works" className="group inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary self-start md:self-auto">
           See How Home Care Works <ArrowRight className="h-4 w-4 flex-shrink-0" />
         </Link>

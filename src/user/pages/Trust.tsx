@@ -11,7 +11,7 @@ import { storyLabel, initials, displayName, byline } from "@/lib/testimonials";
 import {
   ArrowRight, MessageCircle, ShieldCheck, HeartPulse, UserCheck, ClipboardList, Clock, Award,
   FileSearch, Users, BadgeCheck, FlaskConical, Stethoscope, GraduationCap, MessagesSquare, Check, ChevronLeft,
-  ChevronRight, Quote, Heart, Star, Brain, ChevronDown,
+  ChevronRight, Quote, Heart, Star, Brain, ChevronDown, MapPin,
 } from "lucide-react";
 import {
   Badge, TwoTone, SectionHead, PillLink, CallPill, Crumbs, CtaPanel,
@@ -29,7 +29,7 @@ import {
 const STATS = [
   { icon: Users, value: "500+", label: "Families served" },
   { icon: Award, value: "10+", label: "Years of care" },
-  { icon: Star,  value: "99%", label: "Client satisfaction" },
+  { icon: MapPin, value: "21", label: "NJ counties served" },
   { icon: Clock, value: "Mon–Fri", label: "Office hours, 9 AM – 5 PM" },
 ];
 
@@ -91,11 +91,11 @@ const CtaBlock = ({ tel, phone, light, bold, text }: { tel: string; phone: strin
 
 const PILLARS = [
   { icon: ShieldCheck, title: "Licensed by the State of New Jersey", text: "MintexCare is licensed by the State of New Jersey, bonded and insured, so you can trust the people coming into your home." },
-  { icon: HeartPulse, title: "Nurse-supervised care", text: "Registered nurses create each care plan, oversee the caregivers who deliver it and update it as needs change." },
+  { icon: HeartPulse, title: "Nurse-supervised care", text: "Registered nurses write each care plan, oversee caregivers and update the plan as needs change. They're involved from the first visit." },
   { icon: UserCheck, title: "Thoroughly screened caregivers", text: "Every caregiver goes through a seven-step screening before they ever meet your family." },
   { icon: ClipboardList, title: "Personalized care plans", text: "Care is built around your loved one's needs, routines and preferences, never a one-size-fits-all package." },
   { icon: Brain, title: "Specially trained for memory care", text: "Caregivers supporting clients with Alzheimer's and dementia receive dementia care training." },
-  { icon: Clock, title: "Easy to reach", text: "Call us Monday to Friday, 9 AM – 5 PM." },
+  { icon: Clock, title: "Easy to reach", text: "Office open Monday to Friday, 9 AM to 5 PM; care available 24 hours a day, 7 days a week." },
 ];
 
 const SCREENING = [
@@ -121,10 +121,10 @@ const CHECKLIST = [
 ];
 
 const WHY_FAQS = [
-  { q: "Is MintexCare licensed?", a: "Yes. MintexCare is licensed by the State of New Jersey, and we are bonded and insured." },
-  { q: "How are your caregivers screened?", a: "Every caregiver completes an in-person interview, a criminal background check, reference checks, a certification check, a drug test, a TB test and orientation before care begins." },
-  { q: "Who supervises the caregivers?", a: "Our registered nurses create each care plan, oversee the caregivers who deliver it, and update the plan as your loved one's needs change." },
-  { q: "What happens if we're not happy with a caregiver?", a: "Tell us. We'll listen, address the concern and, if needed, match a different caregiver." },
+  { q: "Is MintexCare licensed?", a: "Yes, by the State of New Jersey. We're also bonded and insured." },
+  { q: "How are your caregivers screened?", a: "Through seven steps: an in-person interview, a criminal background check, reference checks, a certification check, a drug test, a TB test and orientation. All are completed before care begins." },
+  { q: "Who supervises the caregivers?", a: "Registered nurses, who also update the care plan as needs change." },
+  { q: "What if we're unhappy with a caregiver?", a: "Tell us. We'll deal with the concern, and match a different caregiver if needed." },
 ];
 
 const NURSE_STEPS = [
@@ -146,8 +146,8 @@ const WhyMintexCare = ({ tel, phone }: { tel: string; phone: string }) => {
               <Badge className="mb-5 gap-1.5"><ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />Why MintexCare</Badge>
               <TwoTone as="h1" size="hero" breakLine light="Care you can" bold="trust at home" className="mb-5" />
               <p className={`${TEXT_MUTED} text-base md:text-[17px] leading-relaxed mb-8 max-w-[580px]`}>
-                Letting someone into your home to care for a person you love takes trust. Here's how MintexCare earns it:
-                state licensing, nurse supervision, thorough caregiver screening and care around the clock.
+                Choosing a home care agency can feel like hiring for the most important job in the family without a job
+                description. Here's ours, laid out plainly, so you can compare us with anyone.
               </p>
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
                 <PillLink to="/free-consultation">Free Consultation</PillLink>
@@ -277,8 +277,8 @@ const WhyMintexCare = ({ tel, phone }: { tel: string; phone: string }) => {
                 ))}
               </ul>
               <div className={`px-6 md:px-7 py-4 border-t ${LINE}`}>
-                <Link to="/resources/guides#agency-questions" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline">
-                  Printable: questions to ask any agency <ArrowRight className="h-4 w-4" />
+                <Link to="/resources/guides/questions-to-ask-a-home-care-agency" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline">
+                  Download our printable "Questions to Ask a Home Care Agency" and ask every agency the same questions. Including us. <ArrowRight className="h-4 w-4 shrink-0" />
                 </Link>
               </div>
             </div>
@@ -358,7 +358,7 @@ const Reviews = ({ tel, phone }: { tel: string; phone: string }) => {
             <Badge className="mb-5 gap-1.5"><Heart className="w-3.5 h-3.5" aria-hidden="true" />Testimonials</Badge>
             <TwoTone as="h1" size="hero" breakLine light="What families" bold="say about us" className="mb-5" />
             <p className={`${TEXT_MUTED} text-base md:text-[17px] leading-relaxed max-w-[600px]`}>
-              Real words from the families and clients we've had the privilege of caring for across New Jersey.
+              We could tell you our caregivers are wonderful. It means more coming from the families who know them.
             </p>
           </div>
         </div>

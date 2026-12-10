@@ -15,6 +15,8 @@ export const FAQ_GROUPS: FaqGroup[] = [
       { q: "Is the consultation really free?", a: "Yes. The phone consultation and the in-home assessment are free, and there's no obligation to start care." },
       { q: "How quickly can care start?", a: "In many cases care can begin within a few days of the assessment, and sooner when it's urgent, such as a hospital discharge. Call us as soon as you know a date." },
       { q: "What should I have ready for the assessment?", a: "A list of current medications, your loved one's doctors and their contact details, any hospital discharge papers, and an idea of the days and hours you need help. Notes about routines, likes and dislikes help us match the right caregiver." },
+      { q: "Do I need a doctor's referral?", a: "Not for non-medical care like companionship and personal care. Skilled nursing tasks follow a physician's orders, and we can help coordinate with the doctor." },
+      { q: "Will we sign a contract?", a: "Yes. You'll review and sign a written service agreement before care starts. It sets out the care plan, schedule and rate." },
     ],
   },
   {
@@ -35,6 +37,8 @@ export const FAQ_GROUPS: FaqGroup[] = [
       { q: "Is MintexCare licensed and insured?", a: "Yes. MintexCare is a New Jersey licensed home care agency, and we are bonded and insured." },
       { q: "Can we meet or choose the caregiver?", a: "We match caregivers to each client's needs and personality, and your input is always welcome. If a caregiver isn't the right fit, tell us and we'll make a change." },
       { q: "What happens if the regular caregiver is unavailable?", a: "We work to arrange a qualified replacement who follows the same care plan, so your loved one isn't left without support." },
+      { q: "How are your caregivers screened?", a: "Seven steps: an interview, a criminal background check, references, a certification check, a drug test, a TB test and orientation.", link: { to: "/about/why-mintexcare", label: "Why MintexCare" } },
+      { q: "What if we're unhappy with a caregiver?", a: "Tell us. We'll address it and match a different caregiver if needed." },
     ],
   },
   {
@@ -45,6 +49,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       { q: "Is care available at night, on weekends and on holidays?", a: "Yes. Care is available 24 hours a day, 7 days a week. Our office is open Monday to Friday, 9 AM – 5 PM." },
       { q: "Is there a minimum number of hours?", a: "Visit lengths depend on the care needed and scheduling in your area. We'll explain the options during your free consultation." },
       { q: "Can we change the care plan later?", a: "Yes. Care plans are flexible. Hours, days and services can be adjusted as your loved one's needs change." },
+      { q: "Where is your office?", a: "2163 Oak Tree Road, Suite 204, Edison, NJ 08820. The office is open Monday to Friday, 9 AM – 5 PM.", link: { to: "/contact", label: "Contact us" } },
     ],
   },
   {

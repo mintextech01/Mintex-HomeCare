@@ -36,9 +36,9 @@ const CARE_OPTIONS = [...SERVICE_INDEX.map(s => s.name), "Not sure yet"];
 const BEST_TIMES = ["Morning (8am – 12pm)", "Afternoon (12pm – 5pm)", "Evening (5pm – 8pm)", "Any time"];
 
 const NEXT_STEPS = [
-  { icon: PhoneCall,     title: "We call you",          text: "A care coordinator calls at the time you chose to listen and answer your questions." },
-  { icon: ClipboardList, title: "Free home assessment", text: "We visit to understand your loved one's needs, routines and home, at no cost." },
-  { icon: UserCheck,     title: "Your care plan",       text: "We build a personalized plan and match a caregiver or nurse, with no obligation." },
+  { icon: PhoneCall,     title: "We call you",          text: "We call you at the time you picked and answer your questions." },
+  { icon: ClipboardList, title: "Free home assessment", text: "We visit to learn about your loved one's needs, routines and home." },
+  { icon: UserCheck,     title: "Your care plan",       text: "A personal plan and a matched caregiver or nurse, with no obligation." },
 ];
 
 const FieldLabel = ({ htmlFor, children, required = false, hint }: { htmlFor: string; children: ReactNode; required?: boolean; hint?: string }) => (
@@ -137,8 +137,8 @@ const FreeConsultation = ({ tel, phone }: { tel: string; phone: string }) => {
               <Badge className="mb-5 gap-1.5"><CalendarCheck className="w-3.5 h-3.5" aria-hidden="true" />Free · no obligation</Badge>
               <TwoTone as="h1" size="hero" breakLine light="Request a free" bold="care consultation" className="mb-5" />
               <p className={`${TEXT_MUTED} text-base md:text-[17px] leading-relaxed max-w-[520px]`}>
-                Tell us a little about who needs care. A MintexCare care coordinator will call you to talk through
-                options, answer questions and arrange a free in-home assessment.
+                Takes about a minute. No cost, no obligation, and no one will pressure you into anything. Tell us a
+                little about who needs care and we'll call you at the time you choose.
               </p>
             </div>
 
@@ -238,13 +238,13 @@ const FreeConsultation = ({ tel, phone }: { tel: string; phone: string }) => {
                   </button>
                   <p className={`flex items-start justify-center gap-2 text-xs text-center ${TEXT_MUTED}`}>
                     <Lock className="h-3.5 w-3.5 mt-0.5 shrink-0" />
-                    <span>Your information is kept confidential and only used to contact you about care. See our{" "}
+                    <span>Your information is kept confidential and used only to contact you about care. See our{" "}
                       <Link to="/privacy-policy" className="underline">Privacy Policy</Link>.</span>
                   </p>
                 </form>
 
                 <div className={`border-t ${LINE} px-6 md:px-9 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm`}>
-                  <span className={`font-semibold ${TEXT_INK}`}>Prefer to talk now?</span>
+                  <span className={`font-semibold ${TEXT_INK}`}>Rather talk now? Monday to Friday, 9 AM to 5 PM.</span>
                   <div className="flex flex-wrap justify-center gap-2">
                     <a href={`tel:+1${tel}`} className="inline-flex items-center gap-1.5 font-semibold rounded-full px-4 py-2 bg-primary text-white whitespace-nowrap transition-colors hover:bg-[#173F75]">
                       <Phone className="h-4 w-4" /> {phone}

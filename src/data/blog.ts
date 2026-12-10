@@ -102,7 +102,7 @@ export const DEFAULT_BLOG_POSTS: BlogPost[] = [
     related: [
       { to: "/services/personal-care", label: "Personal care" },
       { to: "/services/companion-care", label: "Companion & homemaking" },
-      { to: "/resources/guides#home-safety", label: "Home safety checklist" },
+      { to: "/resources/guides/home-safety-checklist", label: "Home safety checklist" },
     ],
   },
   {
@@ -158,7 +158,7 @@ export const DEFAULT_BLOG_POSTS: BlogPost[] = [
     related: [
       { to: "/services/post-surgery-care", label: "Post-surgery & hospital-to-home care" },
       { to: "/services/skilled-nursing", label: "Skilled nursing at home" },
-      { to: "/resources/guides#hospital-discharge", label: "Printable discharge checklist" },
+      { to: "/resources/guides/hospital-discharge-checklist", label: "Printable discharge checklist" },
     ],
   },
   {
@@ -216,7 +216,7 @@ export const DEFAULT_BLOG_POSTS: BlogPost[] = [
     related: [
       { to: "/services/live-in-24-hour-care", label: "Live-in & 24-hour care" },
       { to: "/services/hourly-care", label: "Hourly care" },
-      { to: "/resources/guides#agency-questions", label: "Questions to ask a home care agency" },
+      { to: "/resources/guides/questions-to-ask-a-home-care-agency", label: "Questions to ask a home care agency" },
     ],
   },
 ];

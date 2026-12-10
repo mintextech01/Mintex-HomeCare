@@ -16,7 +16,7 @@ const BODY_FADE =
 /* Colour rule for the hero: brand blues only (no extra accent colours). */
 const FACTS = [
   { icon: Award, title: "10+ Years", text: "Trusted Experience" },
-  { icon: Clock, title: "Mon–Fri, 9–5", text: "Office Hours" },
+  { icon: Clock, title: "24 Hours", text: "Care Available" },
   { icon: Users, title: "500+", text: "Happy Families" },
 ];
 

@@ -1,4 +1,4 @@
-﻿import { WHATSAPP_URL } from "@/config/contact";
+import { WHATSAPP_URL } from "@/config/contact";
 import { Link, useLocation } from "react-router-dom";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Header from "@/components/Header";
@@ -11,7 +11,7 @@ import { FAQ_GROUPS, type FaqItem } from "@/data/faqs";
 import { SERVICE_INDEX } from "@/data/serviceIndex";
 import { COUNTIES } from "@/data/areas";
 import { STAFFING_ROLES } from "@/data/staffing";
-import { CHECKLISTS, type Checklist } from "@/data/guides";
+import { CHECKLISTS, guidePath, type Checklist } from "@/data/guides";
 import { publishedPosts, type BlogPost } from "@/data/blog";
 import {
   ArrowRight, Phone, MessageCircle, Search, X, BookOpen, HelpCircle, ListChecks, PhoneCall, ClipboardList,
@@ -79,13 +79,15 @@ const LinkBanner = ({ to, icon, title, text }: { to: string; icon: typeof BookOp
  */
 const FaqRow = ({ item, index, open, onToggle, idPrefix }: { item: FaqItem; index: number; open: boolean; onToggle: () => void; idPrefix: string }) => (
   <div className={`rounded-2xl ${CARD} ${open ? "border-primary/40" : ""} transition-colors`}>
-    <button type="button" onClick={onToggle} aria-expanded={open} aria-controls={`${idPrefix}-${index}`}
-      className="w-full flex items-center gap-4 text-left px-5 py-4 md:px-6 md:py-5 group">
-      <span className={`flex-1 text-base md:text-[17px] font-semibold leading-snug transition-colors ${open ? "text-primary" : `${TEXT_INK} group-hover:text-primary`}`}>{item.q}</span>
-      <span className={`${ICON_CIRCLE} h-8 w-8`}>
-        <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
-      </span>
-    </button>
+    <h3 className="m-0">
+      <button type="button" onClick={onToggle} aria-expanded={open} aria-controls={`${idPrefix}-${index}`}
+        className="w-full flex items-center gap-4 text-left px-5 py-4 md:px-6 md:py-5 group">
+        <span className={`flex-1 text-base md:text-[17px] font-semibold leading-snug transition-colors ${open ? "text-primary" : `${TEXT_INK} group-hover:text-primary`}`}>{item.q}</span>
+        <span className={`${ICON_CIRCLE} h-8 w-8`}>
+          <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+        </span>
+      </button>
+    </h3>
     <div id={`${idPrefix}-${index}`} className="grid transition-all duration-300 ease-out" style={{ gridTemplateRows: open ? "1fr" : "0fr" }}>
       <div className="overflow-hidden">
         <div className="px-5 md:px-6 pb-5 pr-14">
@@ -127,7 +129,7 @@ const SEARCH_INDEX: SearchEntry[] = [
   ...STAFFING_ROLES.map(r => ({ title: `${r.title} (${r.code}) staffing`, text: r.summary, to: `/facility-staffing/roles#${r.code.toLowerCase()}`, kind: "Staffing", icon: r.icon })),
   ...FAQ_GROUPS.flatMap(g => g.items.map(i => ({ title: i.q, text: i.a, to: `/faq#${g.id}`, kind: "FAQ", icon: HelpCircle }))),
   { title: "Family Guides & Checklists", text: "Printable checklists for families: home safety, hospital discharge, agency questions, caregiver burnout", to: "/resources/guides", kind: "Guide", icon: ListChecks },
-  ...CHECKLISTS.map(c => ({ title: c.title, text: `${c.intro} ${c.groups.flatMap(g => g.items).join(" ")}`, to: `/resources/guides#${c.id}`, kind: "Checklist", icon: c.icon })),
+  ...CHECKLISTS.map(c => ({ title: c.title, text: `${c.intro} ${c.groups.flatMap(g => g.items).join(" ")}`, to: guidePath(c), kind: "Checklist", icon: c.icon })),
   { title: "Insights", text: "Blog articles and advice for families planning home care", to: "/blog", kind: "Blog", icon: Newspaper },
   { title: "Costs & Payment", text: "Paying for home care, price, cost, quote, payment options", to: "/paying-for-care", kind: "Page", icon: DollarSign },
   { title: "Cost of Home Care in NJ", text: "What affects the price of home care, rates, hourly, live-in, 24-hour, nursing, free quote", to: "/paying-for-care/cost", kind: "Page", icon: DollarSign },
@@ -182,9 +184,9 @@ const Hub = ({ tel, phone }: { tel: string; phone: string }) => {
             <div>
               <Crumbs items={[{ label: "Home", to: "/" }, { label: "Resources" }]} />
               <Badge>Family resources</Badge>
-              <TwoTone as="h1" size="hero" light="Help &" bold="resources" className="mb-5" />
+              <TwoTone as="h1" size="hero" breakLine light="Help and resources" bold="for families" className="mb-5" />
               <p className={HERO_INTRO}>
-                Clear answers for families planning care at home. Search the site, or start with one of the guides below.
+                Whether you're planning ahead or sorting things out at 11 PM after a worrying phone call, start here. Everything on this page is free.
               </p>
             </div>
 
@@ -283,19 +285,19 @@ const Hub = ({ tel, phone }: { tel: string; phone: string }) => {
    ════════════════════════════════════════════ */
 
 const STEPS = [
-  { icon: PhoneCall, title: "Reach out", time: "Day 1", text: "Call us Monday to Friday, 9 AM – 5 PM, message us on WhatsApp or request a free consultation online. A care coordinator listens to what's going on, answers your questions and explains your options." },
-  { icon: ClipboardList, title: "Free in-home assessment", time: "Within days", text: "We visit your loved one at home to understand their health, daily routines, home safety and what matters most to them. There's no cost and no obligation." },
-  { icon: UserCheck, title: "Care plan & caregiver match", time: "Before care starts", text: "We build a personalized care plan, agree the schedule with you and match a caregiver or nurse with the right skills and personality." },
-  { icon: HeartPulse, title: "Care begins, with ongoing support", time: "Ongoing", text: "Care starts on the agreed day. Our nurses oversee the care plan, check in regularly and update it as needs change, and you can reach us Monday to Friday, 9 AM – 5 PM." },
+  { icon: PhoneCall, title: "Reach out", time: "Day 1", text: "Call us Monday to Friday, 9 AM to 5 PM, message us on WhatsApp, or request a free consultation online. A care coordinator listens to your situation, answers your questions and explains the options. You don't need to have it all figured out. That's our job." },
+  { icon: ClipboardList, title: "Free in-home assessment", time: "Within days", text: "We visit your loved one at home to understand their health, daily routine, home safety and what matters most to them. It's free, with no obligation." },
+  { icon: UserCheck, title: "Care plan & caregiver match", time: "Before care starts", text: "We write a personal care plan, agree the schedule with you, and match a caregiver or nurse by skills and personality." },
+  { icon: HeartPulse, title: "Care begins, with ongoing support", time: "Ongoing", text: "Care starts on the date you agreed. Nurses oversee the plan, check in regularly and update it as needs change. You can reach our office on weekdays during business hours." },
 ];
 
 const PREPARE = [
-  { icon: PillIcon, text: "A list of current medications and doses" },
+  { icon: PillIcon, text: "Current medications and doses" },
   { icon: Stethoscope, text: "Doctors' names and contact details" },
   { icon: FileText, text: "Hospital or rehab discharge papers, if any" },
   { icon: CalendarDays, text: "The days and hours you need help" },
-  { icon: Heart, text: "Routines, preferences, likes and dislikes" },
-  { icon: ShieldCheck, text: "Insurance or benefit information you have" },
+  { icon: Heart, text: "Routines, likes and dislikes (yes, include \"no talking before coffee\")" },
+  { icon: ShieldCheck, text: "Any insurance or benefit information" },
 ];
 
 const HowItWorks = ({ tel, phone }: { tel: string; phone: string }) => (
@@ -303,8 +305,8 @@ const HowItWorks = ({ tel, phone }: { tel: string; phone: string }) => (
     <PageHero trail={[{ label: "Home", to: "/" }, { label: "Resources", to: "/resources" }, { label: "How It Works" }]} pill="Getting started">
       <TwoTone as="h1" size="hero" breakLine light="How home care" bold="with MintexCare works" className="mb-5" />
       <p className={`${HERO_INTRO} mb-8`}>
-        Arranging care for someone you love can feel overwhelming. We keep it simple: four steps from your first
-        call to a caregiver at the door, with a care coordinator guiding you the whole way.
+        Starting home care can feel like a big step. In practice, it's four small ones, and the first
+        two cost nothing.
       </p>
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
         <PillLink to="/free-consultation">Start with a Free Consultation</PillLink>
@@ -344,7 +346,7 @@ const HowItWorks = ({ tel, phone }: { tel: string; phone: string }) => (
               badge="Before the assessment"
               light="What to"
               bold="have ready"
-              intro="You don't need everything, but these help us build an accurate plan at the first visit."
+              intro="Helpful, not required. These help us build an accurate plan at the first visit."
               className="mb-7"
             />
             <RowGrid>
@@ -363,10 +365,10 @@ const HowItWorks = ({ tel, phone }: { tel: string; phone: string }) => (
               <ul className={`mt-5 pt-5 mb-7 border-t ${LINE} flex flex-col gap-3`}>
                 {[
                   "Free consultation and assessment, no obligation",
-                  "Clear pricing before care starts",
+                  "Clear pricing before care begins",
                   "Background-checked, trained caregivers",
                   "Care plans overseen by registered nurses",
-                  "Change hours or services any time",
+                  "Change hours or services at any time",
                   "Office open Mon–Fri, 9 AM – 5 PM",
                 ].map(t => (
                   <li key={t} className={`flex items-start gap-2.5 text-sm font-medium ${TEXT_INK}`}>
@@ -387,7 +389,7 @@ const HowItWorks = ({ tel, phone }: { tel: string; phone: string }) => (
       </div>
     </section>
 
-    <CtaBlock tel={tel} phone={phone} light="Ready to take the" bold="first step?" text="Talk to a care coordinator today. We'll answer your questions and arrange a free in-home assessment." />
+    <CtaBlock tel={tel} phone={phone} light="Ready to take the" bold="first step?" text="A care coordinator will answer your questions and set up your free in-home assessment." />
   </>
 );
 
@@ -474,7 +476,7 @@ const printChecklist = (id: string) => {
   window.print();
 };
 
-const ChecklistCard = ({ c }: { c: Checklist }) => {
+const ChecklistCard = ({ c, linkTitle = false }: { c: Checklist; linkTitle?: boolean }) => {
   const [ticks, setTicks] = useState<string[]>([]);
   useEffect(() => { setTicks(loadTicks(c.id)); }, [c.id]);
   const total = c.groups.reduce((n, g) => n + g.items.length, 0);
@@ -492,7 +494,9 @@ const ChecklistCard = ({ c }: { c: Checklist }) => {
         <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
           <span className={`${ICON_CIRCLE} h-12 w-12`}><Icon className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" /></span>
           <div className="flex-1">
-            <h2 className={`text-xl md:text-2xl font-bold ${TEXT_INK}`}>{c.title}</h2>
+            <h2 className={`text-xl md:text-2xl font-bold ${TEXT_INK}`}>
+              {linkTitle ? <Link to={guidePath(c)} className="transition-colors hover:text-primary">{c.title}</Link> : c.title}
+            </h2>
             <p className={`${TEXT_MUTED} text-sm mt-1 leading-relaxed`}>{c.intro}</p>
           </div>
         </div>
@@ -553,14 +557,14 @@ const Guides = ({ tel, phone }: { tel: string; phone: string }) => (
     <PageHero trail={[{ label: "Home", to: "/" }, { label: "Resources", to: "/resources" }, { label: "Family Guides" }]} pill="Free checklists">
       <TwoTone as="h1" size="hero" breakLine light="Family guides" bold="& checklists" className="mb-5" />
       <p className={`${HERO_INTRO} mb-8`}>
-        Practical checklists for families caring for an older parent or loved one. Tick items off as you go,
-        or print a checklist to keep on the fridge.
+        Four printable checklists we wish every family had before they needed them. Tick them off on screen or
+        print them for the fridge.
       </p>
       <div className="flex flex-wrap gap-2">
         {CHECKLISTS.map(c => (
-          <a key={c.id} href={`#${c.id}`} className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold ${CARD} ${TEXT_INK} ${CARD_HOVER} hover:text-primary`}>
+          <Link key={c.id} to={guidePath(c)} className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold ${CARD} ${TEXT_INK} ${CARD_HOVER} hover:text-primary`}>
             <c.icon className="h-4 w-4 text-primary" /> {c.title}
-          </a>
+          </Link>
         ))}
       </div>
     </PageHero>
@@ -568,7 +572,7 @@ const Guides = ({ tel, phone }: { tel: string; phone: string }) => (
     <section className="pb-12 md:pb-16 pt-2">
       <div className="container mx-auto px-6 md:px-10 space-y-5">
         {CHECKLISTS.map(c => (
-          <div key={c.id}><ChecklistCard c={c} /></div>
+          <div key={c.id}><ChecklistCard c={c} linkTitle /></div>
         ))}
         <p className={`text-xs ${TEXT_MUTED} text-center leading-relaxed max-w-2xl mx-auto pt-3`}>
           These checklists are general information, not medical advice. Always follow the guidance of your loved one's
@@ -576,6 +580,43 @@ const Guides = ({ tel, phone }: { tel: string; phone: string }) => (
         </p>
       </div>
     </section>
+
+    <CtaBlock tel={tel} phone={phone} light="Want a" bold="professional opinion?" text="A free in-home assessment covers safety, daily needs and the right level of care, with no obligation." />
+  </>
+);
+
+/* ════════════════════════════════════════════
+   /resources/guides/{slug} — one checklist on its own page
+   ════════════════════════════════════════════ */
+
+const GuideDetail = ({ c, tel, phone }: { c: Checklist; tel: string; phone: string }) => (
+  <>
+    <PageHero trail={[{ label: "Home", to: "/" }, { label: "Resources", to: "/resources" }, { label: "Family Guides", to: "/resources/guides" }, { label: c.title }]} pill="Free printable checklist">
+      <TwoTone as="h1" size="hero" breakLine light="Free printable" bold={c.title} className="mb-5" />
+      <p className={`${HERO_INTRO} mb-8`}>{c.intro} Tick items off on screen, or print it (choose "Save as PDF" to download a copy).</p>
+      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+        <PillLink to="/free-consultation">Free Consultation</PillLink>
+        <CallPill tel={tel}>Call {phone}</CallPill>
+      </div>
+    </PageHero>
+
+    <section className="pb-12 md:pb-16 pt-2">
+      <div className="container mx-auto px-6 md:px-10 space-y-5">
+        <ChecklistCard c={c} />
+        <p className={`text-xs ${TEXT_MUTED} text-center leading-relaxed max-w-2xl mx-auto pt-3`}>
+          This checklist is general information, not medical advice. Always follow the guidance of your loved one's
+          doctors and care team, and call 911 in an emergency.
+        </p>
+      </div>
+    </section>
+
+    <SplitSection light="More free" bold="checklists" after={<PillLink to="/resources/guides">All checklists</PillLink>}>
+      <RowGrid>
+        {CHECKLISTS.filter(o => o.id !== c.id).map(o => (
+          <li key={o.id}><RowCard to={guidePath(o)} icon={o.icon} title={o.title} text={o.intro} as="p" /></li>
+        ))}
+      </RowGrid>
+    </SplitSection>
 
     <CtaBlock tel={tel} phone={phone} light="Want a" bold="professional opinion?" text="A free in-home assessment covers safety, daily needs and the right level of care, with no obligation." />
   </>
@@ -592,6 +633,7 @@ const Resources = () => {
   const { contactInfo } = useAdmin();
   const tel = contactInfo.phone.replace(/[^\d+]/g, "");
   const phone = contactInfo.phone;
+  const guide = CHECKLISTS.find(c => guidePath(c) === pathname);
 
   // App scrolls to the top on route change; then jump to a #topic if the link had one.
   useEffect(() => {
@@ -624,6 +666,7 @@ const Resources = () => {
         {pathname === "/how-it-works" ? <HowItWorks tel={tel} phone={phone} />
           : pathname === "/faq" ? <Faq tel={tel} phone={phone} />
           : pathname === "/resources/guides" ? <Guides tel={tel} phone={phone} />
+          : guide ? <GuideDetail c={guide} tel={tel} phone={phone} />
           : <Hub tel={tel} phone={phone} />}
       </main>
       <Footer />

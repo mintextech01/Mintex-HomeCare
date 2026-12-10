@@ -39,8 +39,8 @@ export const ALL_SERVICES: ServiceIndexEntry[] = [
     short: "Respectful help with bathing, dressing, grooming, toileting and moving safely around the home.",
     group: "in-home",
     icon: Bath,
-    metaTitle: "In-Home Personal Care in NJ | Bathing & Dressing | MintexCare",
-    metaDescription: "In-home personal care in Edison and across New Jersey: help with bathing, dressing, grooming, toileting and mobility from trained, supervised caregivers. Free consultation.",
+    metaTitle: "Personal Care at Home in NJ | Bathing & Dressing Help | MintexCare",
+    metaDescription: "Gentle help with bathing, dressing, grooming, toileting and moving safely at home. Certified, RN-supervised caregivers across New Jersey. Free in-home assessment.",
   },
   {
     slug: "companion-care",
@@ -48,8 +48,8 @@ export const ALL_SERVICES: ServiceIndexEntry[] = [
     short: "Friendly company plus light housekeeping, meals, laundry, errands and rides to appointments.",
     group: "in-home",
     icon: HeartHandshake,
-    metaTitle: "Companion Care & Homemaking in NJ | MintexCare",
-    metaDescription: "Companion care and homemaking for seniors in New Jersey: conversation, meal preparation, light housekeeping, laundry, errands and appointment escorts. Call (732) 268-5112.",
+    metaTitle: "Companion Care for Seniors in NJ | Homemaking | MintexCare",
+    metaDescription: "Friendly company, meals, light housekeeping, laundry, errands and escorts to appointments for seniors at home in New Jersey. Licensed and RN-supervised.",
   },
   {
     slug: "hourly-care",
@@ -58,7 +58,7 @@ export const ALL_SERVICES: ServiceIndexEntry[] = [
     group: "in-home",
     icon: Clock,
     metaTitle: "Hourly Home Care in NJ | Flexible Caregiver Visits | MintexCare",
-    metaDescription: "Flexible hourly home care in New Jersey: caregiver visits from a few hours a week to daily shifts, for personal care, companionship and help around the house.",
+    metaDescription: "Hourly home care in New Jersey, from a few hours a week to daily visits. Mornings, evenings, weekends or overnight. Licensed, RN-supervised caregivers.",
   },
   {
     slug: "live-in-24-hour-care",
@@ -67,7 +67,7 @@ export const ALL_SERVICES: ServiceIndexEntry[] = [
     group: "in-home",
     icon: Home,
     metaTitle: "Live-In & 24-Hour Home Care in NJ | MintexCare",
-    metaDescription: "Live-in and 24-hour home care in New Jersey for seniors who need someone there day and night. Live-in caregivers or awake overnight shifts, supervised by our nurses.",
+    metaDescription: "Live-in caregivers or awake 24-hour shifts for seniors who shouldn't be alone, across New Jersey. Nurse-supervised care plans. Free in-home assessment.",
   },
   {
     slug: "respite-care",
@@ -76,7 +76,7 @@ export const ALL_SERVICES: ServiceIndexEntry[] = [
     group: "in-home",
     icon: Coffee,
     metaTitle: "Respite Care for Family Caregivers in NJ | MintexCare",
-    metaDescription: "Respite care in New Jersey: a trained caregiver steps in for a few hours, days or weeks so family caregivers can rest, work or travel.",
+    metaDescription: "A trained caregiver covers for a few hours, a weekend or several weeks, so family caregivers in New Jersey can rest, work or travel. Free in-home assessment.",
   },
   {
     slug: "post-surgery-care",
@@ -85,7 +85,7 @@ export const ALL_SERVICES: ServiceIndexEntry[] = [
     group: "clinical",
     icon: Activity,
     metaTitle: "Post-Surgery & Hospital-to-Home Care in NJ | MintexCare",
-    metaDescription: "Post-surgery and hospital-to-home care in New Jersey: discharge-day support, mobility help, medication reminders and nurse visits to help you recover safely at home.",
+    metaDescription: "Help on discharge day and through recovery at home in New Jersey: mobility, fall prevention, medication reminders and nurse visits when ordered. Free assessment.",
   },
   {
     slug: "skilled-nursing",
@@ -94,7 +94,7 @@ export const ALL_SERVICES: ServiceIndexEntry[] = [
     group: "clinical",
     icon: Stethoscope,
     metaTitle: "Skilled Nursing at Home in NJ | RN & LPN Care | MintexCare",
-    metaDescription: "In-home skilled nursing in New Jersey from licensed RNs and LPNs: assessments, chronic disease management, wound care, medication management and more.",
+    metaDescription: "New Jersey-licensed RNs and LPNs at home: assessments, chronic condition care, wound care, IV therapy and medication management, following your doctor's orders.",
   },
   {
     slug: "therapy-support",
@@ -103,7 +103,7 @@ export const ALL_SERVICES: ServiceIndexEntry[] = [
     group: "clinical",
     icon: Dumbbell,
     metaTitle: "Rehab & Therapy Support at Home in NJ | MintexCare",
-    metaDescription: "In-home rehab and therapy support in New Jersey: help with physical, occupational and speech therapy goals after surgery, stroke, a fall or illness.",
+    metaDescription: "Help practicing physical, occupational and speech therapy goals at home in New Jersey after surgery, stroke, a fall or illness. Works with licensed therapists.",
   },
   {
     slug: "dementia-care",
@@ -112,7 +112,7 @@ export const ALL_SERVICES: ServiceIndexEntry[] = [
     group: "clinical",
     icon: Brain,
     metaTitle: "Alzheimer's & Dementia Care at Home in NJ | MintexCare",
-    metaDescription: "In-home Alzheimer's and dementia care in New Jersey from specially trained caregivers: supervision, safe routines, personal care, wandering prevention and respite for families.",
+    metaDescription: "In-home dementia care in New Jersey from caregivers trained in dementia care: supervision, calm routines, personal care and wandering prevention. Free assessment.",
   },
 
   // ── Nursing Care at Home: the same six services, in the same order, as the homepage cards ──
@@ -123,7 +123,7 @@ export const ALL_SERVICES: ServiceIndexEntry[] = [
     group: "nursing",
     icon: Dumbbell,
     metaTitle: "Physical Therapy Support at Home in NJ | MintexCare",
-    metaDescription: "In-home physical therapy support in New Jersey: help with home exercise programs, walking practice and fall prevention, alongside your licensed physical therapist.",
+    metaDescription: "Help with home exercise programs, walking practice and fall prevention in New Jersey, following your licensed physical therapist's plan. Free in-home assessment.",
   },
   {
     slug: "occupational-therapy",
@@ -132,7 +132,7 @@ export const ALL_SERVICES: ServiceIndexEntry[] = [
     group: "nursing",
     icon: Hand,
     metaTitle: "Occupational Therapy Support at Home in NJ | MintexCare",
-    metaDescription: "In-home occupational therapy support in New Jersey: practicing dressing, bathing, cooking and daily routines safely, alongside your licensed occupational therapist.",
+    metaDescription: "Practice dressing, bathing, cooking and daily routines safely at home in New Jersey, following your licensed occupational therapist's plan. Free assessment.",
   },
   {
     slug: "speech-therapy",
@@ -141,7 +141,7 @@ export const ALL_SERVICES: ServiceIndexEntry[] = [
     group: "nursing",
     icon: MessagesSquare,
     metaTitle: "Speech Therapy Support at Home in NJ | MintexCare",
-    metaDescription: "In-home speech therapy support in New Jersey: help practicing speech, communication and swallowing exercises, alongside your licensed speech-language pathologist.",
+    metaDescription: "Help practicing speech, communication and swallowing exercises at home in New Jersey, following your licensed speech-language pathologist's plan.",
   },
   {
     slug: "iv-therapy",
@@ -150,7 +150,7 @@ export const ALL_SERVICES: ServiceIndexEntry[] = [
     group: "nursing",
     icon: Syringe,
     metaTitle: "IV Therapy at Home in NJ | Licensed Nurses | MintexCare",
-    metaDescription: "In-home IV therapy in New Jersey by licensed nurses: IV antibiotics and hydration, IV and PICC line care, as ordered by your doctor.",
+    metaDescription: "IV antibiotics, IV hydration and IV and PICC line care at home in New Jersey, given by licensed RNs and LPNs as your doctor orders. Free in-home assessment.",
   },
   {
     slug: "wound-care",
@@ -159,7 +159,7 @@ export const ALL_SERVICES: ServiceIndexEntry[] = [
     group: "nursing",
     icon: Bandage,
     metaTitle: "Wound Care at Home in NJ | Licensed Nurses | MintexCare",
-    metaDescription: "In-home wound care in New Jersey by licensed nurses: surgical wound care, dressing changes, pressure and diabetic wound care, as ordered by your doctor.",
+    metaDescription: "Surgical, pressure and diabetic wound care at home in New Jersey by licensed RNs and LPNs, following your doctor's orders. Free in-home assessment.",
   },
   {
     slug: "medication-management",
@@ -167,8 +167,8 @@ export const ALL_SERVICES: ServiceIndexEntry[] = [
     short: "Medication reviews, organizing, reminders and nurse oversight so every dose is taken right.",
     group: "nursing",
     icon: Pill,
-    metaTitle: "Medication Management at Home in NJ | MintexCare",
-    metaDescription: "In-home medication management in New Jersey: nurse medication reviews, pill organizers, reminders and monitoring to keep medicines safe and on schedule.",
+    metaTitle: "Medication Management for Seniors at Home in NJ | MintexCare",
+    metaDescription: "Nurse medication reviews, weekly pill organizers, reminders and monitoring at home in New Jersey, so doses aren't missed or doubled. Free in-home assessment.",
   },
 ];
 

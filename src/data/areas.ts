@@ -15,6 +15,11 @@ export interface CountyArea {
   intro: string;
   towns: string[];
   neighbors: string[];
+  /** One question specific to this county (added to the shared county FAQs). Facts already on the site only. */
+  faq: { q: string; a: string };
+  /** Optional search title / description overriding the generated ones. */
+  metaTitle?: string;
+  metaDescription?: string;
 }
 
 export const AREA_REGION_LABEL: Record<AreaRegion, string> = {
@@ -29,7 +34,10 @@ export const COUNTIES: CountyArea[] = [
     name: "Middlesex",
     seat: "New Brunswick",
     region: "central",
-    intro: "Middlesex County is home to our office on Oak Tree Road in Edison, so it's where our team lives and works. From Edison and Woodbridge to New Brunswick, Piscataway and Monroe, we help families arrange care quickly, often starting within days.",
+    intro: "This is our home county. Our office is on Oak Tree Road in Edison, and our team lives and works across Middlesex County, from Woodbridge to Monroe Township. When you call, you're talking to neighbors who know these roads and these towns. We help families set up care quickly, often within days of the first call.",
+    metaTitle: "Home Care in Middlesex County, NJ | Edison-Based | MintexCare",
+    metaDescription: "Home care and skilled nursing in Middlesex County from our Edison office: Edison, Woodbridge, New Brunswick, Piscataway and nearby towns. Free consultation.",
+    faq: { q: "Can we visit your office?", a: "Yes. We're at 2163 Oak Tree Road, Suite 204, Edison, NJ 08820, open Monday to Friday, 9 AM to 5 PM. Call ahead and we'll make sure a care coordinator is available to meet you." },
     towns: ["Edison", "Woodbridge", "New Brunswick", "Piscataway", "East Brunswick", "Old Bridge", "Perth Amboy", "Sayreville", "South Plainfield", "Metuchen", "North Brunswick", "Monroe Township", "South Brunswick", "Highland Park"],
     neighbors: ["somerset-county", "union-county", "monmouth-county", "mercer-county"],
   },
@@ -41,6 +49,7 @@ export const COUNTIES: CountyArea[] = [
     intro: "From the Bayshore to the beach towns and the farms of western Monmouth, we provide in-home care that lets older adults stay in the homes and neighborhoods they love, with caregivers and nurses supervised by our team in nearby Edison.",
     towns: ["Middletown", "Freehold", "Howell", "Marlboro", "Manalapan", "Long Branch", "Red Bank", "Asbury Park", "Holmdel", "Wall Township", "Neptune", "Hazlet", "Ocean Township", "Colts Neck"],
     neighbors: ["middlesex-county", "ocean-county", "mercer-county"],
+    faq: { q: "Do you serve the shore towns and western Monmouth?", a: "Yes. We serve all of Monmouth County, from Red Bank, Long Branch and Asbury Park on the coast to Freehold, Manalapan, Howell and Colts Neck inland." },
   },
   {
     slug: "somerset-county",
@@ -50,6 +59,7 @@ export const COUNTIES: CountyArea[] = [
     intro: "Just west of our Edison office, Somerset County families turn to us for personal care, companionship and nursing at home, from Franklin and Bridgewater to Hillsborough, Basking Ridge and the Watchung Hills.",
     towns: ["Franklin Township", "Bridgewater", "Hillsborough", "Somerville", "Bound Brook", "North Plainfield", "Basking Ridge", "Bernardsville", "Montgomery", "Warren", "Branchburg", "Manville", "Watchung"],
     neighbors: ["middlesex-county", "union-county", "morris-county", "mercer-county", "hunterdon-county"],
+    faq: { q: "How close is your office to Somerset County?", a: "Close. Somerset County borders Middlesex County, where our office is, so our care coordinators can reach families in Franklin, Bound Brook, North Plainfield and the rest of the county easily." },
   },
   {
     slug: "union-county",
@@ -59,6 +69,7 @@ export const COUNTIES: CountyArea[] = [
     intro: "Union County borders Middlesex, so our care coordinators can reach families in Elizabeth, Plainfield, Westfield, Linden and Rahway quickly, whether you need a few hours of help a week or care around the clock.",
     towns: ["Elizabeth", "Union", "Plainfield", "Linden", "Westfield", "Rahway", "Cranford", "Summit", "Scotch Plains", "Clark", "Roselle", "Hillside", "Springfield", "Berkeley Heights"],
     neighbors: ["middlesex-county", "somerset-county", "essex-county", "morris-county", "hudson-county"],
+    faq: { q: "Is Union County close to your office?", a: "Yes. Union County borders Middlesex County, where our Edison office is. Towns like Rahway, Clark and Plainfield are a short drive from us." },
   },
   {
     slug: "mercer-county",
@@ -68,6 +79,7 @@ export const COUNTIES: CountyArea[] = [
     intro: "Around the state capital, Mercer County families rely on us for home care in Trenton, Hamilton, Ewing, Lawrence, Princeton and West Windsor, including help coming home after a hospital stay.",
     towns: ["Trenton", "Hamilton", "Ewing", "Lawrence", "Princeton", "West Windsor", "East Windsor", "Robbinsville", "Hopewell", "Pennington", "Hightstown"],
     neighbors: ["middlesex-county", "somerset-county", "monmouth-county", "burlington-county", "hunterdon-county"],
+    faq: { q: "Can you help when my parent comes home from the hospital in the Trenton or Princeton area?", a: "Yes. Call us as soon as you know the discharge date. We follow the discharge plan, can have a caregiver ready for the first days at home, and add nurse visits when the doctor orders them." },
   },
   {
     slug: "essex-county",
@@ -77,13 +89,17 @@ export const COUNTIES: CountyArea[] = [
     intro: "From Newark and the Oranges to Montclair, Livingston and the suburbs of western Essex, we provide caregivers and nurses who help older adults and people recovering from illness stay safe and independent at home.",
     towns: ["Newark", "East Orange", "Irvington", "Bloomfield", "Montclair", "West Orange", "Livingston", "Belleville", "Nutley", "Maplewood", "South Orange", "Orange", "Verona", "Millburn"],
     neighbors: ["union-county", "morris-county", "passaic-county", "bergen-county", "hudson-county"],
+    faq: { q: "Your office is in Edison. Can you still help in Essex County?", a: "Yes. MintexCare serves all 21 New Jersey counties. A care coordinator talks with you by phone, then we arrange a free assessment at your loved one's home in Newark, Montclair, Livingston or wherever they live." },
   },
   {
     slug: "bergen-county",
     name: "Bergen",
     seat: "Hackensack",
     region: "north",
-    intro: "New Jersey's most populous county has many older adults living independently. We support Bergen County families in Hackensack, Teaneck, Fort Lee, Paramus, Ridgewood and beyond with flexible in-home care.",
+    intro: "New Jersey's most populous county has many older adults living independently, and many grown children trying to keep an eye on them from work, from Manhattan or from another state. We help them stay safe at home with caregivers and nurses who come to them, from Hackensack to Mahwah.",
+    metaTitle: "Home Care in Bergen County, NJ | Hackensack & Teaneck | MintexCare",
+    metaDescription: "Licensed, nurse-supervised home care in Bergen County: Hackensack, Teaneck, Fort Lee, Paramus, Ridgewood and nearby towns. Free in-home assessment.",
+    faq: { q: "I work in the city and can't check on my parent every day. Will you keep me updated?", a: "Yes. Caregivers follow the care plan we agree with you, and we give the family regular updates, so you know how your loved one is doing even when you can't be there." },
     towns: ["Hackensack", "Teaneck", "Fort Lee", "Fair Lawn", "Paramus", "Englewood", "Ridgewood", "Garfield", "Lodi", "Mahwah", "Bergenfield", "Cliffside Park", "Lyndhurst", "Ramsey"],
     neighbors: ["passaic-county", "hudson-county", "essex-county"],
   },
@@ -95,6 +111,7 @@ export const COUNTIES: CountyArea[] = [
     intro: "In Hudson County's busy cities, many seniors live in apartments and walk-ups where getting around can be hard. Our caregivers help with daily routines, errands and appointments in Jersey City, Hoboken, Bayonne, Union City and nearby towns.",
     towns: ["Jersey City", "Hoboken", "Bayonne", "Union City", "West New York", "North Bergen", "Kearny", "Secaucus", "Weehawken", "Harrison", "Guttenberg"],
     neighbors: ["bergen-county", "essex-county", "union-county"],
+    faq: { q: "Can caregivers help in an apartment or walk-up building?", a: "Yes. Caregivers help with daily routines, getting around safely, errands and appointments, whether your loved one lives in a house, an apartment or a walk-up in Jersey City, Hoboken, Bayonne or anywhere in Hudson County." },
   },
   {
     slug: "passaic-county",
@@ -104,6 +121,7 @@ export const COUNTIES: CountyArea[] = [
     intro: "From Paterson, Clifton and Passaic to Wayne and the lakes of West Milford, we help Passaic County families arrange personal care, companionship and skilled nursing at home.",
     towns: ["Paterson", "Clifton", "Passaic", "Wayne", "West Milford", "Little Falls", "Totowa", "Woodland Park", "Hawthorne", "Pompton Lakes", "Haledon", "Ringwood"],
     neighbors: ["bergen-county", "essex-county", "morris-county", "sussex-county"],
+    faq: { q: "Do you serve West Milford, Ringwood and the northern part of the county?", a: "Yes. We serve all of Passaic County, from Paterson, Clifton and Passaic to Wayne, Pompton Lakes, Ringwood and West Milford." },
   },
   {
     slug: "morris-county",
@@ -113,6 +131,7 @@ export const COUNTIES: CountyArea[] = [
     intro: "Morris County's suburban and rural towns can be spread out, which makes reliable help at home even more important. We serve families in Parsippany, Morristown, Randolph, Denville, Madison and surrounding communities.",
     towns: ["Parsippany-Troy Hills", "Morristown", "Randolph", "Denville", "Mount Olive", "Rockaway", "Madison", "Dover", "Morris Plains", "Florham Park", "Chatham", "Roxbury", "Montville"],
     neighbors: ["somerset-county", "union-county", "essex-county", "passaic-county", "sussex-county", "warren-county", "hunterdon-county"],
+    faq: { q: "Morris County towns are spread out. Can you still schedule regular visits?", a: "Yes. We build the schedule around your loved one, from a few hourly visits a week to daily visits or live-in care, in Parsippany, Morristown, Randolph, Roxbury or anywhere in the county." },
   },
   {
     slug: "ocean-county",
@@ -122,6 +141,7 @@ export const COUNTIES: CountyArea[] = [
     intro: "Ocean County has many active-adult and retirement communities. We help residents of Toms River, Brick, Lakewood, Manchester, Berkeley and the shore towns get the support they need to keep living independently.",
     towns: ["Toms River", "Lakewood", "Brick", "Jackson", "Manchester", "Berkeley", "Point Pleasant", "Barnegat", "Stafford", "Lacey", "Little Egg Harbor", "Seaside Heights"],
     neighbors: ["monmouth-county", "burlington-county", "atlantic-county"],
+    faq: { q: "Can you provide care in an active-adult or retirement community?", a: "Yes. Our caregivers come to your loved one's home, including homes in Ocean County's active-adult and retirement communities, and work around the community's routines and rules." },
   },
   {
     slug: "burlington-county",
@@ -131,6 +151,7 @@ export const COUNTIES: CountyArea[] = [
     intro: "New Jersey's largest county by area stretches from the Delaware River towns to the Pine Barrens. We provide in-home care for families in Mount Laurel, Marlton, Moorestown, Willingboro, Medford and nearby communities.",
     towns: ["Mount Laurel", "Evesham (Marlton)", "Moorestown", "Willingboro", "Burlington", "Cinnaminson", "Medford", "Mount Holly", "Lumberton", "Delran", "Pemberton", "Bordentown"],
     neighbors: ["mercer-county", "ocean-county", "monmouth-county", "camden-county", "atlantic-county"],
+    faq: { q: "Do you cover both the river towns and the Pine Barrens area?", a: "Yes. We serve all of Burlington County, from Burlington, Bordentown, Delran and Cinnaminson along the river to Medford, Pemberton and the towns further east." },
   },
   {
     slug: "hunterdon-county",
@@ -140,6 +161,7 @@ export const COUNTIES: CountyArea[] = [
     intro: "Hunterdon County's small towns and farmland can leave older adults far from family and services. We provide caregivers and nurses for families in Flemington, Clinton, Lambertville, Readington, Raritan Township and the surrounding countryside.",
     towns: ["Flemington", "Raritan Township", "Readington", "Clinton", "Lambertville", "Tewksbury", "Lebanon", "High Bridge", "Hampton", "Frenchtown", "Bethlehem", "Union Township"],
     neighbors: ["somerset-county", "mercer-county", "morris-county", "warren-county"],
+    faq: { q: "My parent lives in a rural part of Hunterdon County. Can you still help?", a: "Yes. We serve the whole county, including the farm towns and small boroughs around Flemington, Clinton, Lambertville and Frenchtown. Caregivers come to the home on the schedule you choose." },
   },
   {
     slug: "warren-county",
@@ -149,6 +171,7 @@ export const COUNTIES: CountyArea[] = [
     intro: "Along the Delaware River in northwest New Jersey, Warren County families rely on us for personal care, companionship and nursing at home in Phillipsburg, Hackettstown, Washington, Belvidere and nearby townships.",
     towns: ["Phillipsburg", "Hackettstown", "Washington", "Belvidere", "Lopatcong", "Independence", "Blairstown", "Mansfield", "Greenwich", "Pohatcong", "Allamuchy", "Oxford"],
     neighbors: ["sussex-county", "morris-county", "hunterdon-county"],
+    faq: { q: "Do you serve Phillipsburg and the smaller Warren County townships?", a: "Yes. Along with Phillipsburg, Hackettstown, Washington and Belvidere, we serve townships like Blairstown, Independence, Mansfield and Oxford." },
   },
   {
     slug: "sussex-county",
@@ -158,6 +181,7 @@ export const COUNTIES: CountyArea[] = [
     intro: "In Sussex County's lake communities and rural towns, help at home can make the difference between staying put and moving away. We support families in Newton, Vernon, Sparta, Hopatcong and across the county.",
     towns: ["Newton", "Vernon", "Sparta", "Hopatcong", "Byram", "Andover", "Franklin", "Hardyston", "Wantage", "Hamburg", "Stanhope", "Lafayette"],
     neighbors: ["passaic-county", "morris-county", "warren-county"],
+    faq: { q: "Can you help in Sussex County's lake communities and rural towns?", a: "Yes. We serve all of Sussex County, including Hopatcong, Sparta, Vernon, Byram and Stanhope, as well as Newton and the farm towns further north." },
   },
   {
     slug: "camden-county",
@@ -167,6 +191,7 @@ export const COUNTIES: CountyArea[] = [
     intro: "Just across the river from Philadelphia, Camden County families turn to us for in-home care in Cherry Hill, Camden, Voorhees, Haddonfield, Gloucester Township and nearby towns, including help after a hospital stay.",
     towns: ["Cherry Hill", "Camden", "Gloucester Township", "Voorhees", "Pennsauken", "Winslow", "Haddonfield", "Collingswood", "Haddon Township", "Lindenwold", "Berlin", "Bellmawr"],
     neighbors: ["burlington-county", "gloucester-county", "atlantic-county"],
+    faq: { q: "We live in Philadelphia. Can you care for our parent in Camden County?", a: "Yes. We care for your loved one at home in Cherry Hill, Haddonfield, Voorhees or anywhere in Camden County, and give the family regular updates so you always know how they're doing." },
   },
   {
     slug: "gloucester-county",
@@ -176,6 +201,7 @@ export const COUNTIES: CountyArea[] = [
     intro: "From Washington Township and Deptford to Glassboro and the farm towns to the south, we help Gloucester County families arrange personal care, companionship and skilled nursing at home.",
     towns: ["Washington Township", "Deptford", "Monroe Township", "Glassboro", "Woodbury", "West Deptford", "Mantua", "Harrison Township", "Pitman", "Logan", "Franklin Township", "Woolwich"],
     neighbors: ["camden-county", "salem-county", "cumberland-county", "atlantic-county"],
+    faq: { q: "Do you serve the farm towns in southern Gloucester County?", a: "Yes. Along with Washington Township, Deptford and Glassboro, we serve Woolwich, Harrison Township, Franklin Township, Logan and the rest of the county." },
   },
   {
     slug: "atlantic-county",
@@ -185,6 +211,7 @@ export const COUNTIES: CountyArea[] = [
     intro: "Atlantic County is home to many retirees, from the shore towns to the mainland suburbs. We provide in-home care for families in Egg Harbor Township, Galloway, Hammonton, Atlantic City, Ventnor and surrounding communities.",
     towns: ["Egg Harbor Township", "Galloway", "Hammonton", "Atlantic City", "Pleasantville", "Absecon", "Ventnor", "Margate", "Somers Point", "Mays Landing (Hamilton)", "Northfield", "Linwood"],
     neighbors: ["ocean-county", "burlington-county", "camden-county", "gloucester-county", "cumberland-county", "cape-may-county"],
+    faq: { q: "Can care be arranged for just a few weeks?", a: "Yes. Care can be short-term, such as a few weeks after a hospital stay or while family is away, or ongoing. You can change the hours at any time, in Atlantic City, Galloway, Egg Harbor Township or anywhere in the county." },
   },
   {
     slug: "salem-county",
@@ -194,6 +221,7 @@ export const COUNTIES: CountyArea[] = [
     intro: "New Jersey's least populous county is mostly farmland and small towns, where family members often live far away. We help older adults in Pennsville, Carneys Point, Penns Grove, Woodstown and Salem stay safe at home.",
     towns: ["Pennsville", "Carneys Point", "Penns Grove", "Pilesgrove", "Woodstown", "Salem", "Pittsgrove", "Upper Pittsgrove", "Mannington", "Lower Alloways Creek", "Alloway", "Elmer"],
     neighbors: ["gloucester-county", "cumberland-county"],
+    faq: { q: "Do you serve the small towns, not just Salem and Pennsville?", a: "Yes. We serve all of Salem County, including Woodstown, Elmer, Alloway, Mannington, Pittsgrove and the other farm towns." },
   },
   {
     slug: "cumberland-county",
@@ -203,6 +231,7 @@ export const COUNTIES: CountyArea[] = [
     intro: "Cumberland County families count on us for caregivers and nurses in Vineland, Millville, Bridgeton and the bayshore towns, whether they need a few hours of help a week or care around the clock.",
     towns: ["Vineland", "Millville", "Bridgeton", "Upper Deerfield", "Hopewell", "Commercial Township", "Fairfield", "Maurice River", "Lawrence", "Downe", "Deerfield", "Stow Creek"],
     neighbors: ["salem-county", "gloucester-county", "atlantic-county", "cape-may-county"],
+    faq: { q: "Do you offer round-the-clock care in Cumberland County?", a: "Yes. When someone shouldn't be alone, we offer live-in caregivers or 24-hour care with caregivers on awake shifts, in Vineland, Millville, Bridgeton and the rest of the county." },
   },
   {
     slug: "cape-may-county",
@@ -212,6 +241,7 @@ export const COUNTIES: CountyArea[] = [
     intro: "At New Jersey's southern tip, Cape May County has one of the oldest populations in the state. We provide home care for families in Lower Township, Middle Township, Ocean City, Wildwood, Cape May and the other shore towns.",
     towns: ["Lower Township", "Middle Township", "Ocean City", "Upper Township", "Wildwood", "North Wildwood", "Cape May", "Dennis Township", "Wildwood Crest", "Sea Isle City", "Cape May Court House", "Woodbine"],
     neighbors: ["atlantic-county", "cumberland-county"],
+    faq: { q: "Is care available year-round, not just in the summer season?", a: "Yes. We provide care all year in Cape May County, from Ocean City and Sea Isle City to the Wildwoods, Lower Township and Cape May." },
   },
 ];
 
@@ -235,6 +265,9 @@ export interface TownArea {
   /** One question specific to this town (added to the shared town FAQs). */
   faq: { q: string; a: string };
   nearby: string[];
+  /** Optional search title / description overriding the generated ones. */
+  metaTitle?: string;
+  metaDescription?: string;
 }
 
 export const TOWNS: TownArea[] = [
@@ -243,7 +276,9 @@ export const TOWNS: TownArea[] = [
     name: "Edison",
     countySlug: "middlesex-county",
     kind: "Township",
-    intro: "Edison is home: our office is on Oak Tree Road, so our care team works right here in town. Whether your loved one is in Menlo Park, Clara Barton, North Edison or Oak Tree, we can usually arrange an in-home assessment quickly and start care soon after.",
+    intro: "We're not \"serving the Edison area\" from three towns away. Our office is right here at 2163 Oak Tree Road. If your parent lives in Edison, in Menlo Park, Clara Barton, North Edison or Oak Tree, our care coordinator can often be at the door for a free assessment within days.",
+    metaTitle: "Home Care in Edison, NJ | Local Caregivers & Nurses | MintexCare",
+    metaDescription: "In-home care in Edison, NJ from a local agency on Oak Tree Road. Personal care, companion care, live-in care, dementia care and skilled nursing. Free consultation.",
     sections: ["Oak Tree", "Menlo Park", "Clara Barton", "North Edison", "Stelton", "Bonhamtown", "New Dover", "Haven Homes", "Lindenau", "Nixon", "Pumptown", "Silver Lake"],
     zips: ["08817", "08820", "08837"],
     notes: [

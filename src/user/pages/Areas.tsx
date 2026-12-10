@@ -13,12 +13,12 @@ import {
 import { SERVICE_INDEX, SERVICE_GROUP_LABEL, SERVICE_GROUPS } from "@/data/serviceIndex";
 import {
   ArrowRight, MessageCircle, MapPin, Search, ShieldCheck, Clock, Award, Building2, Landmark,
-  ChevronRight, ChevronDown, Navigation, HeartPulse, UserCheck, Home, X, Check,
+  ChevronRight, ChevronDown, Navigation, Hospital, HeartPulse, UserCheck, Home, X, Check,
 } from "lucide-react";
 import {
   Badge, TwoTone, SectionHead, PillLink, CallPill, Crumbs, CtaPanel,
   SplitSection, RowGrid, RowCard,
-  CARD, CARD_HOVER, ICON_CIRCLE, DIVIDE, LINE, TEXT_INK, TEXT_MUTED, HERO_BG, PHOTO_SHADOW,
+  CARD, ICON_CIRCLE, DIVIDE, LINE, TEXT_INK, TEXT_MUTED, HERO_BG, PHOTO_SHADOW,
 } from "@/components/site/ui";
 
 // /areas-we-serve (hub with town search), /areas-we-serve/{county}-county and the town pages
@@ -39,7 +39,6 @@ const PROMISES = [
 
 const HERO_SECTION = `pt-32 md:pt-40 pb-8 md:pb-10 ${HERO_BG}`;
 const HERO_GRID = "grid lg:grid-cols-[1.1fr_1fr] gap-10 xl:gap-14 items-center";
-const SECTION = "py-12 md:py-16";
 
 const HeroCtas = ({ tel, phone }: { tel: string; phone: string }) => (
   <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
@@ -132,26 +131,13 @@ const regionHeading = (label: string): [string, string] => {
   return [label.slice(0, sp), label.slice(sp + 1)];
 };
 
-const cardGrid = "grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5";
-
-/** "Why MintexCare" list used on county and town pages: one white card, icons in mist circles. */
-const PromiseList = () => (
-  <ul className={`rounded-3xl ${CARD} divide-y ${DIVIDE}`}>
-    {PROMISES.map(({ icon: I, title, text }) => (
-      <li key={title} className="flex gap-4 px-5 py-4 md:px-6">
-        <span className={`${ICON_CIRCLE} h-10 w-10`}><I className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" /></span>
-        <div>
-          <p className={`font-bold ${TEXT_INK}`}>{title}</p>
-          <p className={`text-sm ${TEXT_MUTED} leading-relaxed`}>{text}</p>
-        </div>
-      </li>
-    ))}
-  </ul>
-);
+/** The homepage card's soft shadow, for the larger white panels on these pages. */
+const PANEL = `${CARD} shadow-[0_16px_40px_-24px_rgba(15,42,79,0.18)]`;
 
 /** A list of place names (towns / neighbourhoods) in columns inside one white card. */
 const PlaceList = ({ children }: { children: ReactNode }) => (
-  <ul className={`grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-8 rounded-3xl ${CARD} px-5 md:px-7 py-2`}>
+  // overflow-hidden + li -mb-px hides the last row's divider so the card has no double bottom edge
+  <ul className={`grid grid-cols-2 sm:grid-cols-3 gap-x-8 rounded-2xl ${PANEL} overflow-hidden px-5 md:px-7 pt-1 [&>li]:-mb-px`}>
     {children}
   </ul>
 );
@@ -189,8 +175,9 @@ const Hub = ({ tel, phone }: { tel: string; phone: string }) => {
               <Badge>Areas we serve</Badge>
               <TwoTone as="h1" size="hero" breakLine light="Home care across" bold="all 21 New Jersey counties" className="mb-5" />
               <p className={`${TEXT_MUTED} text-base md:text-[17px] leading-relaxed mb-8 max-w-[560px]`}>
-                From our office in Edison, MintexCare provides in-home care, skilled nursing and facility staffing
-                across North, Central and South New Jersey and the Shore. Find your town below.
+                Our office is on Oak Tree Road in Edison. Our caregivers and nurses go a lot further: in-home care,
+                skilled nursing and facility staffing across North Jersey, Central Jersey, South Jersey and the Shore.
+                Pick your county below, or type your town into the finder.
               </p>
               <HeroCtas tel={tel} phone={phone} />
             </div>
@@ -279,7 +266,7 @@ const Hub = ({ tel, phone }: { tel: string; phone: string }) => {
       <CtaBlock tel={tel} phone={phone}
         light="Not sure if we cover"
         bold="your area?"
-        text="Call or message us. If your town isn't listed, we'll tell you honestly whether we can help or point you to someone who can." />
+        text={`Call ${phone}. If we can help, we'll say so. If we can't, we'll tell you honestly and point you somewhere that can.`} />
     </>
   );
 };
@@ -290,44 +277,28 @@ const Hub = ({ tel, phone }: { tel: string; phone: string }) => {
 
 /** All services, one white card per group, plus the facility staffing note. */
 const ServicesInArea = ({ place }: { place: string }) => (
-  <section className={SECTION}>
-    <div className="container mx-auto px-6 md:px-10">
-      <SectionHead badge="Care available" light="Our services in" bold={place} intro={<>Every MintexCare service is available to families in {place}</>} />
-      <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5 items-start">
-        {SERVICE_GROUPS.map(group => (
-          <div key={group} className={`rounded-3xl ${CARD} overflow-hidden`}>
-            <p className={`text-sm font-bold text-primary px-5 md:px-6 pt-5 pb-3`}>{SERVICE_GROUP_LABEL[group]}</p>
-            <ul className={`divide-y ${DIVIDE} border-t ${LINE}`}>
-              {SERVICE_INDEX.filter(s => s.group === group).map(s => {
-                const SIcon = s.icon;
-                return (
-                  <li key={s.slug}>
-                    <Link to={`/services/${s.slug}`} className="group flex items-center gap-4 px-5 md:px-6 py-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                      <span className={`${ICON_CIRCLE} h-10 w-10`}><SIcon className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" /></span>
-                      <div className="flex-1 min-w-0">
-                        <p className={`font-bold ${TEXT_INK} text-[15px] group-hover:text-primary transition-colors`}>{s.name}</p>
-                        <p className={`text-[13px] ${TEXT_MUTED} leading-snug`}>{s.short}</p>
-                      </div>
-                      <ChevronRight className="h-5 w-5 text-primary/50 group-hover:text-primary transition-colors shrink-0" />
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
-      </div>
-      {/* Facility staffing note */}
-      <Link to="/facility-staffing" className={`group mt-6 flex flex-col sm:flex-row sm:items-center gap-4 rounded-3xl ${CARD} ${CARD_HOVER} p-6 md:px-8`}>
-        <span className={`${ICON_CIRCLE} h-12 w-12`}><Building2 className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" /></span>
-        <div className="flex-1">
-          <p className={`font-bold ${TEXT_INK} group-hover:text-primary transition-colors`}>Run a care facility in {place}?</p>
-          <p className={`text-sm ${TEXT_MUTED}`}>We also provide HHAs, CNAs, LPNs and RNs to nursing homes, assisted living and rehab facilities.</p>
+  <SplitSection flip badge="Care available" light="Our services in" bold={place}
+    intro={<>Every MintexCare service is available to families in {place}</>}>
+    <div className="space-y-9">
+      {SERVICE_GROUPS.map(group => (
+        <div key={group}>
+          <h3 className="text-sm font-bold text-primary mb-3">{SERVICE_GROUP_LABEL[group]}</h3>
+          <RowGrid>
+            {SERVICE_INDEX.filter(s => s.group === group).map(s => (
+              <li key={s.slug}><RowCard to={`/services/${s.slug}`} icon={s.icon} as="h4" title={s.name} text={s.short} /></li>
+            ))}
+          </RowGrid>
         </div>
-        <span className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary">Facility staffing <ArrowRight className="h-4 w-4" /></span>
-      </Link>
+      ))}
+      {/* Facility staffing note */}
+      <div>
+        <h3 className="text-sm font-bold text-primary mb-3">Facility staffing</h3>
+        <RowCard to="/facility-staffing" icon={Building2} as="h4" linkLabel="Facility staffing"
+          title={<>Run a care facility in {place}?</>}
+          text="We also provide HHAs, CNAs, LPNs and RNs to nursing homes, assisted living and rehab facilities." />
+      </div>
     </div>
-  </section>
+  </SplitSection>
 );
 
 /** FAQ accordion (white cards, like the service pages); answers stay in the HTML when closed. */
@@ -338,17 +309,17 @@ const AreaFaqList = ({ faqs }: { faqs: { q: string; a: string }[] }) => {
       {faqs.map((f, i) => {
         const open = openFaq === i;
         return (
-          <div key={f.q} className={`rounded-2xl ${CARD} ${open ? "border-primary/40" : ""} transition-colors`}>
+          <div key={f.q} className={`rounded-2xl ${PANEL} ${open ? "!border-primary/40" : ""} transition-colors`}>
             <button type="button" onClick={() => setOpenFaq(open ? null : i)} aria-expanded={open} aria-controls={`afaq-${i}`}
               className="w-full flex items-center gap-4 text-left px-5 py-4 md:px-6 group">
-              <span className={`flex-1 font-semibold leading-snug transition-colors ${open ? "text-primary" : `${TEXT_INK} group-hover:text-primary`}`}>{f.q}</span>
+              <span className={`flex-1 font-bold text-base leading-snug transition-colors ${open ? "text-primary" : `${TEXT_INK} group-hover:text-primary`}`}>{f.q}</span>
               <span className={`${ICON_CIRCLE} h-8 w-8`}>
                 <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
               </span>
             </button>
             <div id={`afaq-${i}`} className="grid transition-all duration-300 ease-out" style={{ gridTemplateRows: open ? "1fr" : "0fr" }}>
               <div className="overflow-hidden">
-                <p className={`${TEXT_MUTED} leading-relaxed px-5 md:px-6 pb-5 pr-14`}>{f.a}</p>
+                <p className={`text-[15px] ${TEXT_MUTED} leading-relaxed px-5 md:px-6 pb-5 pr-16`}>{f.a}</p>
               </div>
             </div>
           </div>
@@ -358,22 +329,20 @@ const AreaFaqList = ({ faqs }: { faqs: { q: string; a: string }[] }) => {
   );
 };
 
-/** "Why MintexCare" + FAQ, side by side. */
+/** "Why MintexCare" (heading left, cards right) then the FAQ (accordion left, heading right). */
 const WhyAndFaq = ({ place, faqKey, faqs }: { place: string; faqKey: string; faqs: { q: string; a: string }[] }) => (
-  <section className={SECTION}>
-    <div className="container mx-auto px-6 md:px-10">
-      <div className="grid lg:grid-cols-[1fr_1.3fr] gap-10 xl:gap-14 items-start">
-        <div>
-          <SectionHead badge="Why MintexCare" light="Care" bold={<>{place} families trust</>} className="mb-7" />
-          <PromiseList />
-        </div>
-        <div>
-          <SectionHead badge="FAQ" light="Home care in" bold={place} className="mb-7" />
-          <AreaFaqList key={faqKey} faqs={faqs} />
-        </div>
-      </div>
-    </div>
-  </section>
+  <>
+    <SplitSection badge="Why MintexCare" light="Care" bold={<>{place} families trust</>}>
+      <RowGrid>
+        {PROMISES.map(({ icon, title, text }) => (
+          <li key={title}><RowCard icon={icon} as="p" title={title} text={text} /></li>
+        ))}
+      </RowGrid>
+    </SplitSection>
+    <SplitSection flip badge="FAQ" light="Home care in" bold={place}>
+      <AreaFaqList key={faqKey} faqs={faqs} />
+    </SplitSection>
+  </>
 );
 
 const County = ({ c, tel, phone }: { c: CountyArea; tel: string; phone: string }) => {
@@ -411,9 +380,7 @@ const County = ({ c, tel, phone }: { c: CountyArea; tel: string; phone: string }
       </section>
 
       {/* TOWNS */}
-      <section id="towns" className={`${SECTION} scroll-mt-24`}>
-        <div className="container mx-auto px-6 md:px-10">
-          <SectionHead badge="Towns we serve" light="Communities in" bold={<>{c.name} County</>} />
+      <SplitSection id="towns" badge="Towns we serve" light="Communities in" bold={<>{c.name} County</>}>
           <PlaceList>
             {c.towns.map(t => {
               // Towns with their own page are blue links with an arrow; the rest are plain text.
@@ -435,16 +402,20 @@ const County = ({ c, tel, phone }: { c: CountyArea; tel: string; phone: string }
             Don't see your town? We serve all of {c.name} County.{" "}
             <a href={`tel:+1${tel}`} className="text-primary font-semibold underline underline-offset-4">Call {phone}</a> to confirm.
           </p>
-        </div>
-      </section>
+          {/* Hospital-to-home note (no hospital names: none confirmed) */}
+          <div className="mt-6">
+            <RowCard to="/services/post-surgery-care" icon={Hospital} as="h3" linkLabel="Post-surgery and hospital-to-home care"
+              title="Coming home from the hospital?"
+              text={<>If your loved one is being discharged from a hospital or rehab center in {c.name} County, call us before the discharge date. We follow the discharge plan, can have help at home from the first day, and add nurse visits when the doctor orders them.</>} />
+          </div>
+      </SplitSection>
 
       <ServicesInArea place={`${c.name} County`} />
 
       <WhyAndFaq place={`${c.name} County`} faqKey={c.slug} faqs={countyFaqs(c)} />
 
-      {/* NEARBY COUNTIES — homepage layout flipped: cards left, heading right, "All 21 counties" under the cards */}
+      {/* NEARBY COUNTIES — heading left, cards right (sides alternate down the page), "All 21 counties" under the cards */}
       <SplitSection
-        flip
         badge="Nearby"
         light="Neighboring counties"
         bold="we serve"
@@ -525,9 +496,9 @@ const Town = ({ t, tel, phone }: { t: TownArea; tel: string; phone: string }) =>
       </section>
 
       {/* LOCAL NOTES — three points in one white panel */}
-      <section className="pb-12 md:pb-16">
+      <section className="pt-2 pb-2">
         <div className="container mx-auto px-6 md:px-10">
-          <ul className={`grid md:grid-cols-3 rounded-3xl ${CARD} divide-y md:divide-y-0 md:divide-x ${DIVIDE}`}>
+          <ul className={`grid md:grid-cols-3 rounded-2xl ${PANEL} divide-y md:divide-y-0 md:divide-x ${DIVIDE}`}>
             {t.notes.map(n => (
               <li key={n.title} className="flex items-start gap-4 p-6 md:p-7">
                 <Check className="w-4 h-4 text-primary shrink-0 mt-[5px]" strokeWidth={2.5} aria-hidden="true" />
@@ -542,9 +513,7 @@ const Town = ({ t, tel, phone }: { t: TownArea; tel: string; phone: string }) =>
       </section>
 
       {/* SECTIONS + ZIPS */}
-      <section id="local-area" className={`${SECTION} scroll-mt-24`}>
-        <div className="container mx-auto px-6 md:px-10">
-          <SectionHead badge="Where we help" light="Home care across" bold={t.name} />
+      <SplitSection id="local-area" badge="Where we help" light="Home care across" bold={t.name}>
           <PlaceList>
             {t.sections.map(s => (
               <li key={s} className={`${PLACE_ROW} ${TEXT_INK}`}>
@@ -556,39 +525,39 @@ const Town = ({ t, tel, phone }: { t: TownArea; tel: string; phone: string }) =>
             ZIP {t.zips.length > 1 ? "codes" : "code"}: <span className={`font-semibold ${TEXT_INK}`}>{t.zips.join(", ")}</span>
             {" · "}Part of <Link to={`/areas-we-serve/${county.slug}`} className="text-primary font-semibold underline underline-offset-4">{county.name} County</Link>
           </p>
-        </div>
-      </section>
+          {/* Map of the town (Edison shows our office); same Google embed as the Contact page */}
+          <div className={`mt-6 rounded-2xl p-1.5 ${CARD}`}>
+            <iframe
+              title={isOfficeTown ? "Map of the MintexCare office in Edison, NJ" : `Map of ${t.name}, NJ`}
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(isOfficeTown ? "2163 Oak Tree Road, Suite 204, Edison, NJ 08820" : `${t.name}, NJ ${t.zips[0]}`)}&t=&z=${isOfficeTown ? 14 : 13}&ie=UTF8&iwloc=&output=embed`}
+              className="block w-full h-[260px] rounded-xl border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+          <div className="mt-6">
+            <RowCard to="/services/post-surgery-care" icon={Hospital} as="h3" linkLabel="Post-surgery and hospital-to-home care"
+              title="Coming home from the hospital?"
+              text={<>If your loved one is coming home to {t.name} from a hospital or rehab center, call us before the discharge date. We follow the discharge plan, can have help at home from the first day, and add nurse visits when the doctor orders them.</>} />
+          </div>
+      </SplitSection>
 
       <ServicesInArea place={t.name} />
 
       <WhyAndFaq place={t.name} faqKey={t.slug} faqs={townFaqs(t)} />
 
       {/* NEARBY TOWNS */}
-      <section className={SECTION}>
-        <div className="container mx-auto px-6 md:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-            <SectionHead badge="Nearby" light="Nearby towns" bold="we serve" className="mb-0" />
-            <Link to={`/areas-we-serve/${county.slug}`} className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary self-start md:self-auto">
-              All of {county.name} County <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-          <ul className={cardGrid}>
-            {nearby.map(n => (
-              <li key={n.slug}>
-                <Link to={`/areas-we-serve/${n.slug}`}
-                  className={`group h-full flex flex-col rounded-2xl ${CARD} ${CARD_HOVER} p-5 md:p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`}>
-                  <span className={`${ICON_CIRCLE} h-10 w-10 mb-4`}><MapPin className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" /></span>
-                  <h3 className={`text-base md:text-[17px] font-bold ${TEXT_INK} mb-1 group-hover:text-primary transition-colors`}>{n.name}, NJ</h3>
-                  <p className={`text-sm ${TEXT_MUTED} flex-1`}>{n.kind} · ZIP {n.zips[0]}</p>
-                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary mt-4">
-                    Home care in {n.name} <ArrowRight className="h-4 w-4" />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <SplitSection badge="Nearby" light="Nearby towns" bold="we serve"
+        after={<PillLink to={`/areas-we-serve/${county.slug}`}>All of {county.name} County</PillLink>}>
+        <RowGrid>
+          {nearby.map(n => (
+            <li key={n.slug}>
+              <RowCard to={`/areas-we-serve/${n.slug}`} linkLabel={`Home care in ${n.name}`} icon={MapPin}
+                eyebrow={n.kind} title={<>{n.name}, NJ</>} text={<>ZIP {n.zips[0]}</>} />
+            </li>
+          ))}
+        </RowGrid>
+      </SplitSection>
 
       <CtaBlock tel={tel} phone={phone}
         light="Arrange home care in"
@@ -604,6 +573,7 @@ const countyFaqs = (c: CountyArea) => [
     q: `Which towns in ${c.name} County do you serve?`,
     a: `We serve all of ${c.name} County, including ${c.towns.slice(0, -1).join(", ")} and ${c.towns[c.towns.length - 1]}. If you don't see your town, call us and we'll confirm.`,
   },
+  c.faq,
   {
     q: `How quickly can home care start in ${c.name} County?`,
     a: "After a free phone consultation we arrange an in-home assessment. In many cases care can begin within a few days, and sooner when it's urgent, such as a hospital discharge.",

@@ -229,7 +229,7 @@ const Hub = ({ tel, phone }: { tel: string; phone: string }) => (
   <>
     <Hero trail={[{ label: "Home", to: "/" }, { label: "Costs & Payment" }]} pill="Costs & payment" pillIcon={Wallet}
       title="Paying for" highlight="home care in New Jersey"
-      intro="Clear answers about what home care costs and how families pay for it. Start with a free consultation; you'll get a written quote before care begins, with no obligation.">
+      intro="Money talk is awkward. We keep it simple. You'll know the rate and the schedule, in writing, before care begins. No surprises on the first invoice.">
       <HeroButtons tel={tel} phone={phone} />
     </Hero>
 
@@ -292,10 +292,10 @@ const EXAMPLE_PLANS = [
 ];
 
 const COST_FAQS = [
-  { q: "Do you charge for the consultation or assessment?", a: "No. The consultation and the in-home assessment are free, with no obligation." },
-  { q: "Will we know the price before care starts?", a: "Yes. After the assessment you get the rate and schedule in writing, before care begins." },
-  { q: "Can we change the number of hours later?", a: "Yes. You can increase or reduce hours as your loved one's needs change. Just let your care coordinator know." },
-  { q: "Is skilled nursing priced the same as other care?", a: "No. Nurse visits are priced separately from caregiver hours because they're provided by licensed RNs and LPNs." },
+  { q: "Is the consultation really free?", a: "Yes. The consultation and the in-home assessment are free, with no obligation." },
+  { q: "Will we see the price before care starts?", a: "Yes, in writing: the rate and the schedule." },
+  { q: "Can we change hours later?", a: "Yes, up or down, as needs change. Just let your care coordinator know." },
+  { q: "Why is nursing priced separately?", a: "Skilled nursing is done by licensed RNs and LPNs, so it's priced separately from caregiver hours." },
 ];
 
 const Cost = ({ tel, phone }: { tel: string; phone: string }) => {
@@ -308,7 +308,7 @@ const Cost = ({ tel, phone }: { tel: string; phone: string }) => {
     <>
       <Hero trail={[{ label: "Home", to: "/" }, { label: "Costs & Payment", to: "/paying-for-care" }, { label: "Cost of Home Care" }]} pill="Cost of care" pillIcon={Calculator}
         title="Cost of home care" highlight="in New Jersey"
-        intro="Every family's needs are different, so every care plan is too. Here's what affects the cost of home care, typical care plans, and how to get a clear price for your loved one.">
+        intro="The honest answer to &quot;how much will it cost?&quot; is &quot;it depends&quot;, which is also the most annoying answer in the world. So here is exactly what it depends on, how families usually use care, and how to get a clear number fast.">
         <HeroButtons tel={tel} phone={phone} />
       </Hero>
 
@@ -369,7 +369,7 @@ const Cost = ({ tel, phone }: { tel: string; phone: string }) => {
       </SplitSection>
 
       {/* EXAMPLE PLANS — homepage layout flipped: plan cards left, heading right */}
-      <SplitSection flip light="Examples of how" bold="families use care">
+      <SplitSection flip light="How families" bold="typically use care">
         <RowGrid>
           {EXAMPLE_PLANS.map((p, i) => (
             <li key={p.title} className={`flex flex-col rounded-2xl p-5 ${ROW_CARD}`}>
@@ -392,11 +392,11 @@ const Cost = ({ tel, phone }: { tel: string; phone: string }) => {
               <NumberedSteps steps={QUOTE_STEPS} />
             </div>
             <TickPanel icon={PiggyBank} title="Tips for planning your budget" items={[
-              "Start with the hours that matter most, such as mornings or bedtime",
-              "Combine professional care with help from family",
-              "Use respite care so family caregivers can keep going",
-              "Review the plan every few months as needs change",
-              "Ask what's included so you can compare fairly",
+              "Put the hours where they matter most, like mornings or bedtime",
+              "Mix professional care with family help",
+              "Use respite care so the family caregiver can keep going",
+              "Review the plan every few months",
+              "When comparing agencies, ask exactly what's included",
             ]} />
           </div>
         </div>
@@ -422,7 +422,8 @@ const PRIVATE_FAQS = [
   { q: "Which payment methods do you accept?", a: "Check, credit or debit card, bank transfer (ACH), Zelle and cash." },
   { q: "Do we need a doctor's referral to start?", a: "Not for non-medical care such as companionship and personal care. Skilled nursing tasks follow a physician's orders, and we can help coordinate with your doctor." },
   { q: "Will we have a written agreement?", a: "Yes. Before care starts you'll receive a written service agreement with the care plan, schedule and rate." },
-  { q: "Can we change or stop care later?", a: "Yes. You can adjust hours or services as needs change. Talk to your care coordinator about any changes." },
+  { q: "What's in the service agreement?", a: "The care plan, the schedule and the rate." },
+  { q: "Can we change hours or services?", a: "Yes. Just tell your care coordinator." },
 ];
 
 const PAY_STEPS = [
@@ -436,7 +437,7 @@ const PrivatePay = ({ tel, phone }: { tel: string; phone: string }) => (
   <>
     <Hero trail={[{ label: "Home", to: "/" }, { label: "Costs & Payment", to: "/paying-for-care" }, { label: "Private Pay" }]} pill="Private pay" pillIcon={Wallet}
       title="Paying privately" highlight="for home care"
-      intro="Many families pay for home care directly. Private pay is simple and flexible: you choose the care, the hours and the schedule, and you can change them as needs change.">
+      intro="Private pay means no approvals and no waiting periods. Care can start as soon as you agree on the plan. You choose the care, the hours and the schedule, and the plan is built around your loved one, not around what a program will cover.">
       <HeroButtons tel={tel} phone={phone} />
     </Hero>
 
