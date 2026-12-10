@@ -95,12 +95,12 @@ const AboutSection = () => {
               <Link
                 to="/about"
                 className="group inline-flex items-center justify-center gap-3 min-h-12 rounded-full bg-primary pl-5 sm:pl-6 pr-2 py-2
-                           whitespace-nowrap text-[14px] sm:text-[15px] font-semibold text-white shadow-lg transition-colors hover:bg-[#173F75]
+                           whitespace-nowrap text-[14px] sm:text-[15px] font-semibold text-white shadow-lg transition-colors 
                            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 Learn More About Us
                 <span className="grid place-items-center h-9 w-9 rounded-full bg-[#FFFFFF] text-primary">
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRight className="h-4 w-4 transition-transform " />
                 </span>
               </Link>
             </div>

@@ -44,7 +44,7 @@ const NotFound = () => {
                   <span className={`${ICON_CIRCLE} h-11 w-11 mb-4`}>
                     <I className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
                   </span>
-                  <span className={`flex items-center gap-1.5 font-bold ${TEXT_INK} mb-1 group-hover:text-primary transition-colors`}>
+                  <span className={`flex items-center gap-1.5 font-bold ${TEXT_INK} mb-1  transition-colors`}>
                     {label} <ArrowRight className="h-4 w-4 text-primary" />
                   </span>
                   <span className={`block text-sm ${TEXT_MUTED} leading-snug`}>{text}</span>

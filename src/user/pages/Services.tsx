@@ -59,7 +59,7 @@ const PillLink = ({ to, children }: { to: string; children: ReactNode }) => (
   <Link
     to={to}
     className="group inline-flex items-center justify-center gap-3 min-h-12 rounded-full bg-primary pl-5 sm:pl-6 pr-2 py-2
-               whitespace-nowrap text-[14px] sm:text-[15px] font-semibold text-white shadow-lg transition-colors hover:bg-[#173F75]
+               whitespace-nowrap text-[14px] sm:text-[15px] font-semibold text-white shadow-lg transition-colors 
                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
   >
     {children}
@@ -79,7 +79,7 @@ const ServiceItem = ({ s }: { s: ServiceIndexEntry }) => {
         aria-label={`${s.name}: learn more`}
         className="group flex h-full items-center gap-4 rounded-2xl bg-[#FFFFFF] dark:bg-[#1B1F25] border border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)]
                    p-4 shadow-[0_16px_40px_-24px_rgba(15,42,79,0.18)]
-                   transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_20px_44px_-22px_rgba(15,42,79,0.28)]
+                   transition-all duration-300   
                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         <span className={`${ICON_CIRCLE} h-14 w-14`}>
@@ -87,8 +87,8 @@ const ServiceItem = ({ s }: { s: ServiceIndexEntry }) => {
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-2 mb-1">
-            <h3 className="font-bold text-base text-[#22272E] dark:text-white leading-snug transition-colors group-hover:text-primary">{s.name}</h3>
-            <ArrowRight className="h-4 w-4 text-primary shrink-0 transition-transform group-hover:translate-x-0.5" />
+            <h3 className="font-bold text-base text-[#22272E] dark:text-white leading-snug transition-colors ">{s.name}</h3>
+            <ArrowRight className="h-4 w-4 text-primary shrink-0 transition-transform " />
           </div>
           <p className="text-[13px] text-[#5B6470] dark:text-[#B4BFCD] leading-relaxed">{s.short}</p>
         </div>
@@ -198,7 +198,7 @@ const Services = () => {
                   href="tel:+17322685112"
                   className="inline-flex items-center gap-3 min-h-12 rounded-full pl-2 pr-6 py-2 text-[15px] font-semibold
                              bg-[#FFFFFF] dark:bg-[#1B1F25] border border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)] text-[#0F2A4F] dark:text-white
-                             transition-colors hover:border-primary/40"
+                             transition-colors "
                 >
                   <span className="grid place-items-center h-9 w-9 rounded-full bg-[#0F2A4F] dark:bg-primary text-white">
                     <Phone className="h-4 w-4" />
@@ -318,7 +318,7 @@ const Services = () => {
                     {WHICH_SERVICE.map(({ need, label, slug }) => (
                       <li key={slug} className="grid grid-cols-[1.4fr_1fr] gap-4 items-center px-5 md:px-6 py-3.5">
                         <span className="text-[15px] text-[#22272E] dark:text-white leading-snug">{need}</span>
-                        <Link to={`/services/${slug}`} className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary leading-snug hover:underline underline-offset-4">
+                        <Link to={`/services/${slug}`} className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary leading-snug  underline-offset-4">
                           {label} <ArrowRight className="h-4 w-4 shrink-0" />
                         </Link>
                       </li>

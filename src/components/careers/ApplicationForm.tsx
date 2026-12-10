@@ -153,7 +153,7 @@ export const ApplicationForm = ({ initialPosition = "", idPrefix = "app" }: { in
           Resume <span className="normal-case tracking-normal font-normal text-muted-foreground">(optional, speeds up your application)</span>
         </label>
         <label htmlFor={id("resume")}
-          className="flex items-center gap-3 rounded-xl border border-dashed border-[#C9D3E0] dark:border-[rgba(255,255,255,0.16)] bg-[#F6F9FD] dark:bg-[rgba(255,255,255,0.04)] px-4 py-3.5 cursor-pointer transition-colors hover:border-primary">
+          className="flex items-center gap-3 rounded-xl border border-dashed border-[#C9D3E0] dark:border-[rgba(255,255,255,0.16)] bg-[#F6F9FD] dark:bg-[rgba(255,255,255,0.04)] px-4 py-3.5 cursor-pointer transition-colors ">
           <span className="w-9 h-9 rounded-full bg-[#EEF3FA] dark:bg-[rgba(255,255,255,0.08)] flex items-center justify-center shrink-0">
             <Paperclip className="h-4 w-4 text-primary" />
           </span>
@@ -177,7 +177,7 @@ export const ApplicationForm = ({ initialPosition = "", idPrefix = "app" }: { in
 
       <div className="pt-1">
         <button type="submit" disabled={submitting}
-          className="group inline-flex w-full items-center justify-center gap-3 min-h-14 rounded-full bg-primary pl-6 pr-2 py-2 text-base font-semibold text-white shadow-lg transition-colors hover:bg-[#173F75] disabled:opacity-70 disabled:cursor-not-allowed">
+          className="group inline-flex w-full items-center justify-center gap-3 min-h-14 rounded-full bg-primary pl-6 pr-2 py-2 text-base font-semibold text-white shadow-lg transition-colors  disabled:opacity-70 disabled:cursor-not-allowed">
           {submitting
             ? <><Loader2 className="h-4 w-4 animate-spin" /> Submitting…</>
             : <>Submit Application <span className="grid place-items-center h-10 w-10 rounded-full bg-[#FFFFFF] text-primary shrink-0"><ArrowRight className="h-4 w-4" /></span></>}

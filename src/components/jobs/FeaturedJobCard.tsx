@@ -77,7 +77,7 @@ export function FeaturedJobCard({ job, onDetailsClick, onApplyClick }: FeaturedJ
               <motion.div className="flex-1">
                 <Button
                   size="lg"
-                  className="w-full rounded-full font-semibold text-base bg-primary text-primary-foreground hover:bg-[#173F75]"
+                  className="w-full rounded-full font-semibold text-base bg-primary text-primary-foreground "
                   onClick={(e) => {
                     e.stopPropagation();
                     onApplyClick(job);

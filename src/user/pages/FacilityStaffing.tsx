@@ -52,7 +52,7 @@ const Breadcrumb = ({ trail }: { trail: { label: string; to?: string }[] }) => (
       <React.Fragment key={c.label}>
         {i > 0 && <span className="text-foreground/30">/</span>}
         {c.to
-          ? <Link to={c.to} className="transition-colors hover:text-primary">{c.label}</Link>
+          ? <Link to={c.to} className="transition-colors ">{c.label}</Link>
           : <span className={`${TEXT_INK} font-semibold`} aria-current="page">{c.label}</span>}
       </React.Fragment>
     ))}
@@ -75,7 +75,7 @@ const CtaBanner = ({ tel, phone, light, bold, text }: { tel: string; phone: stri
         phone={phone}
         note="Partner with MintexCare"
         extra={<a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 font-semibold text-primary underline-offset-4 hover:underline">
+          className="inline-flex items-center gap-1.5 font-semibold text-primary underline-offset-4 ">
           <MessageCircle className="h-4 w-4" /> WhatsApp</a>}
       />
     </div>
@@ -292,7 +292,7 @@ const Overview = ({ tel, phone }: { tel: string; phone: string }) => {
                   <div key={f.q} className={`rounded-2xl ${CARD} ${open ? "border-primary/40" : ""} transition-colors`}>
                     <button type="button" onClick={() => setOpenFaq(open ? null : i)} aria-expanded={open} aria-controls={`sfaq-${i}`}
                       className="w-full flex items-center gap-4 text-left px-5 py-4 md:px-6 md:py-5 group">
-                      <span className={`flex-1 text-base md:text-[17px] font-semibold leading-snug transition-colors ${open ? "text-primary" : `${TEXT_INK} group-hover:text-primary`}`}>{f.q}</span>
+                      <span className={`flex-1 text-base md:text-[17px] font-semibold leading-snug transition-colors ${open ? "text-primary" : `${TEXT_INK} `}`}>{f.q}</span>
                       <span className={`${ICON_CIRCLE} h-8 w-8`}>
                         <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
                       </span>
@@ -337,7 +337,7 @@ const Roles = ({ tel, phone }: { tel: string; phone: string }) => (
           <div className="flex flex-wrap gap-3">
             {STAFFING_ROLES.map(r => (
               <a key={r.code} href={`#${r.code.toLowerCase()}`}
-                className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold ${CARD} ${TEXT_INK} transition-colors hover:border-primary/50 hover:text-primary`}>
+                className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold ${CARD} ${TEXT_INK} transition-colors  `}>
                 <r.icon className="h-4 w-4 text-primary" /> {r.code}
               </a>
             ))}
@@ -428,7 +428,7 @@ const FieldLabel = ({ htmlFor, children, required = false }: { htmlFor?: string;
 
 const TogglePill = ({ checked, onChange, children }: { checked: boolean; onChange: () => void; children: ReactNode }) => (
   <label className={`cursor-pointer select-none inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold border transition-colors focus-within:ring-2 focus-within:ring-ring/40 ${
-    checked ? "bg-primary text-primary-foreground border-primary" : "text-foreground/75 bg-background border-border hover:border-primary"
+    checked ? "bg-primary text-primary-foreground border-primary" : "text-foreground/75 bg-background border-border "
   }`}>
     <input type="checkbox" className="sr-only" checked={checked} onChange={onChange} />
     {checked ? <CheckCircle2 className="h-4 w-4" /> : <span className="h-4 w-4 rounded-full border-2 border-current opacity-50" />}
@@ -625,7 +625,7 @@ const RequestStaff = ({ tel, phone }: { tel: string; phone: string }) => {
 
                     <div>
                       <button type="submit" disabled={submitting}
-                        className="group w-full inline-flex items-center justify-center gap-3 min-h-14 rounded-full bg-primary pl-6 pr-2 py-2 text-base font-semibold text-white shadow-lg transition-colors hover:bg-[#173F75] disabled:opacity-70 disabled:cursor-not-allowed">
+                        className="group w-full inline-flex items-center justify-center gap-3 min-h-14 rounded-full bg-primary pl-6 pr-2 py-2 text-base font-semibold text-white shadow-lg transition-colors  disabled:opacity-70 disabled:cursor-not-allowed">
                         <span className="flex-1 text-center">{submitting ? "Sending…" : "Send Staffing Request"}</span>
                         <span className="grid place-items-center h-10 w-10 rounded-full bg-[#FFFFFF] text-primary">
                           {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
@@ -649,7 +649,7 @@ const RequestStaff = ({ tel, phone }: { tel: string; phone: string }) => {
                 <p className={`text-xl font-bold ${TEXT_INK} mb-2 leading-snug`}>Call our staffing line</p>
                 <p className="text-muted-foreground text-sm mb-6">Monday to Friday, 9 AM – 5 PM, for same-day and next-day coverage requests.</p>
                 <a href={`tel:+1${tel}`}
-                  className="flex items-center justify-center gap-2 min-h-12 rounded-full bg-primary px-6 py-2 text-[15px] font-semibold text-white shadow-lg transition-colors hover:bg-[#173F75]">
+                  className="flex items-center justify-center gap-2 min-h-12 rounded-full bg-primary px-6 py-2 text-[15px] font-semibold text-white shadow-lg transition-colors ">
                   <Phone className="h-4 w-4" /> {phone}
                 </a>
               </div>
@@ -674,7 +674,7 @@ const RequestStaff = ({ tel, phone }: { tel: string; phone: string }) => {
                   })}
                 </ol>
               </div>
-              <Link to="/facility-staffing#faq" className={`group flex items-center justify-between gap-3 rounded-2xl ${CARD} ${CARD_HOVER} px-5 py-4 text-sm font-semibold ${TEXT_INK} hover:text-primary`}>
+              <Link to="/facility-staffing#faq" className={`group flex items-center justify-between gap-3 rounded-2xl ${CARD} ${CARD_HOVER} px-5 py-4 text-sm font-semibold ${TEXT_INK} `}>
                 Partner FAQ <ArrowRight className="h-4 w-4 text-primary" />
               </Link>
             </aside>

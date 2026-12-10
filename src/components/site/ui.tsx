@@ -15,7 +15,7 @@ export const SOFT_SHADOW = "";
 export const PANEL_SHADOW = "";
 /** Kept for the one framed photo per page. */
 export const PHOTO_SHADOW = "shadow-[0_24px_60px_-24px_rgba(15,42,79,0.22)]";
-export const CARD_HOVER = "transition-colors hover:border-primary/50";
+export const CARD_HOVER = "transition-colors ";
 export const ICON_CIRCLE = "grid place-items-center rounded-full bg-[#EEF3FA] dark:bg-[rgba(255,255,255,0.08)] text-primary shrink-0";
 export const DIVIDE = "divide-[#E3E8EF] dark:divide-[rgba(255,255,255,0.08)]";
 export const LINE = "border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)]";
@@ -62,7 +62,7 @@ export const SectionHead = ({
 );
 
 const PILL = `group inline-flex items-center justify-center gap-3 min-h-12 rounded-full bg-primary pl-5 sm:pl-6 pr-2 py-2
-              whitespace-nowrap text-[14px] sm:text-[15px] font-semibold text-white shadow-lg transition-colors hover:bg-[#173F75]
+              whitespace-nowrap text-[14px] sm:text-[15px] font-semibold text-white shadow-lg transition-colors 
               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2`;
 const ARROW_CHIP = (
   <span className="grid place-items-center h-9 w-9 rounded-full bg-[#FFFFFF] text-primary shrink-0">
@@ -78,7 +78,7 @@ export const PillLink = ({ to, children, className = "" }: { to: string; childre
 /** Secondary button: white pill with a thin border (pairs with PillLink). */
 export const SoftPill = ({ to, children, className = "" }: { to: string; children: ReactNode; className?: string }) => (
   <Link to={to} className={`inline-flex items-center justify-center min-h-12 rounded-full px-6 py-2 text-[15px] font-semibold whitespace-nowrap
-                            ${CARD} text-[#0F2A4F] dark:text-white transition-colors hover:border-primary/50 ${className}`}>
+                            ${CARD} text-[#0F2A4F] dark:text-white transition-colors  ${className}`}>
     {children}
   </Link>
 );
@@ -97,7 +97,7 @@ export const CallPill = ({ tel, children, className = "" }: { tel: string; child
   <a
     href={`tel:+1${tel}`}
     className={`inline-flex items-center gap-3 min-h-12 rounded-full pl-2 pr-6 py-2 text-[15px] font-semibold whitespace-nowrap
-                ${CARD} text-[#0F2A4F] dark:text-white transition-colors hover:border-primary/40 ${className}`}
+                ${CARD} text-[#0F2A4F] dark:text-white transition-colors  ${className}`}
   >
     <span className="grid place-items-center h-9 w-9 rounded-full bg-[#0F2A4F] dark:bg-primary text-white shrink-0">
       <Phone className="h-4 w-4" />
@@ -109,7 +109,7 @@ export const CallPill = ({ tel, children, className = "" }: { tel: string; child
 /** The homepage white card's frame + soft shadow + hover lift (Our home care services / Nursing care cards). */
 export const ROW_CARD = `bg-[#FFFFFF] dark:bg-[#1B1F25] border border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)]
   shadow-[0_16px_40px_-24px_rgba(15,42,79,0.18)] transition-all duration-300
-  hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_20px_44px_-22px_rgba(15,42,79,0.28)]`;
+    `;
 
 /**
  * The homepage card: picture (photo) or icon (mist circle) on the left, title + small blue arrow,
@@ -134,8 +134,8 @@ export const RowCard = ({
       <div className="min-w-0 flex-1">
         {eyebrow && <p className="text-xs font-semibold text-primary mb-0.5">{eyebrow}</p>}
         <div className="flex items-center justify-between gap-2 mb-1">
-          <Tag className={`font-bold text-base ${TEXT_INK} leading-snug transition-colors ${to ? "group-hover:text-primary" : ""}`}>{title}</Tag>
-          {to && <ArrowRight className="h-4 w-4 text-primary shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />}
+          <Tag className={`font-bold text-base ${TEXT_INK} leading-snug transition-colors ${to ? "" : ""}`}>{title}</Tag>
+          {to && <ArrowRight className="h-4 w-4 text-primary shrink-0 transition-transform " aria-hidden="true" />}
         </div>
         {text && <p className={`text-[13px] ${TEXT_MUTED} leading-relaxed`}>{text}</p>}
       </div>
@@ -197,7 +197,7 @@ export const Crumbs = ({ items }: { items: { label: ReactNode; to?: string }[] }
       <span key={i} className="flex items-center gap-2">
         {i > 0 && <span className="opacity-40">/</span>}
         {it.to
-          ? <Link to={it.to} className="transition-colors hover:text-primary">{it.label}</Link>
+          ? <Link to={it.to} className="transition-colors ">{it.label}</Link>
           : <span className={`${TEXT_INK} font-semibold`} aria-current="page">{it.label}</span>}
       </span>
     ))}
@@ -225,7 +225,7 @@ export const CtaPanel = ({
     <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-start sm:items-center lg:items-start xl:items-center gap-5 sm:gap-8">
       <PillLink to={ctaTo}>{ctaLabel}</PillLink>
       <div>
-        <a href={`tel:+1${tel}`} className="inline-flex items-center gap-2 text-xl font-bold text-primary whitespace-nowrap underline-offset-4 hover:underline">
+        <a href={`tel:+1${tel}`} className="inline-flex items-center gap-2 text-xl font-bold text-primary whitespace-nowrap underline-offset-4 ">
           <Phone className="h-5 w-5" /> {phone}
         </a>
         {note && <p className={`text-sm ${TEXT_MUTED} mt-1`}>{note}</p>}

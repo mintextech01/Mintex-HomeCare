@@ -50,7 +50,7 @@ export function JobFilters({
               <TabsTrigger
                 key={type.value}
                 value={type.value}
-                className="text-sm px-4 py-2 rounded-full border border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)] bg-[#FFFFFF] dark:bg-[#1B1F25] font-semibold text-[#0F2A4F] dark:text-white hover:border-primary/50 data-[state=active]:border-primary data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-none transition-colors duration-200"
+                className="text-sm px-4 py-2 rounded-full border border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)] bg-[#FFFFFF] dark:bg-[#1B1F25] font-semibold text-[#0F2A4F] dark:text-white  data-[state=active]:border-primary data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-none transition-colors duration-200"
               >
                 {type.label}
               </TabsTrigger>

@@ -40,7 +40,7 @@ const RESOURCE_LINKS = [
 const CONSULTATION_HREF = "/free-consultation";
 
 // Solid Mintex blue (style tile) — used for every "Free Consultation" button in the header.
-const INK_BTN = "bg-primary text-primary-foreground hover:bg-[#173F75] transition-colors !rounded-full shadow-lg";
+const INK_BTN = "bg-primary text-primary-foreground  transition-colors !rounded-full shadow-lg";
 // Promo card in the mega menus — mist-blue panel (design audit; was dark charcoal), same style as
 // the approved panels on the pages.
 const PROMO_CARD = "relative rounded-2xl p-6 overflow-hidden bg-accent text-foreground flex flex-col";
@@ -61,10 +61,10 @@ const ServicesPanel = ({ tel, phone }: { tel: string; phone: string }) => (
         <ul className="space-y-0.5">
           {SERVICE_INDEX.filter(s => s.group === group).map(s => (
             <li key={s.slug}>
-              <Link to={`/services/${s.slug}`} className="group flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-surface">
+              <Link to={`/services/${s.slug}`} className="group flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors ">
                 <s.icon className="h-[18px] w-[18px] text-primary shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
                 <span className="min-w-0">
-                  <span className="block text-sm font-semibold text-foreground group-hover:text-primary transition-colors">{s.name}</span>
+                  <span className="block text-sm font-semibold text-foreground  transition-colors">{s.name}</span>
                   <span className="text-xs text-muted-foreground leading-snug line-clamp-1">{s.short}</span>
                 </span>
               </Link>
@@ -80,16 +80,16 @@ const ServicesPanel = ({ tel, phone }: { tel: string; phone: string }) => (
         <Link to={CONSULTATION_HREF} className={PROMO_BTN}>
           Free Consultation <ArrowRight className="h-4 w-4" />
         </Link>
-        <a href={`tel:+1${tel}`} className="flex items-center justify-center gap-2 text-sm font-semibold rounded-full px-4 py-2.5 bg-background text-foreground hover:text-primary transition-colors">
+        <a href={`tel:+1${tel}`} className="flex items-center justify-center gap-2 text-sm font-semibold rounded-full px-4 py-2.5 bg-background text-foreground  transition-colors">
           <Phone className="h-4 w-4 text-primary" /> {phone}
         </a>
       </div>
     </div>
     <div className="col-span-4 flex items-center justify-between border-t border-border pt-4 -mb-1 text-sm">
       <Link to="/services" className="group inline-flex items-center gap-2 font-semibold text-primary transition-all">
-        View all care services <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+        View all care services <ArrowRight className="h-4 w-4 transition-transform " />
       </Link>
-      <Link to="/facility-staffing" className="inline-flex items-center gap-2 font-medium text-muted-foreground hover:text-primary transition-colors">
+      <Link to="/facility-staffing" className="inline-flex items-center gap-2 font-medium text-muted-foreground  transition-colors">
         <Building2 className="h-4 w-4" /> Staffing for care facilities
       </Link>
     </div>
@@ -104,7 +104,7 @@ const AreasPanel = () => (
         <ul className="space-y-0.5">
           {COUNTIES.filter(c => c.region === region).map(c => (
             <li key={c.slug}>
-              <Link to={`/areas-we-serve/${c.slug}`} className="group flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface hover:text-primary">
+              <Link to={`/areas-we-serve/${c.slug}`} className="group flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-foreground transition-colors  ">
                 <MapPin className="h-4 w-4 text-primary shrink-0" /> {c.name} County
               </Link>
             </li>
@@ -130,10 +130,10 @@ const COST_LINKS = [
 
 /** Dropdown link: open row (no border box) with a plain blue icon beside the text and a soft hover background. */
 const PanelLink = ({ to, icon: I, title, text }: { to: string; icon: LucideIcon; title: string; text: string }) => (
-  <Link to={to} className="group flex items-start gap-3 rounded-xl px-3 py-3 transition-colors hover:bg-surface">
+  <Link to={to} className="group flex items-start gap-3 rounded-xl px-3 py-3 transition-colors ">
     <I className="h-5 w-5 text-primary shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
     <span className="min-w-0">
-      <span className="block font-semibold text-foreground group-hover:text-primary transition-colors">{title}</span>
+      <span className="block font-semibold text-foreground  transition-colors">{title}</span>
       <span className="block text-sm text-muted-foreground mt-0.5 leading-snug">{text}</span>
     </span>
   </Link>
@@ -275,7 +275,7 @@ const Header = () => {
           style={{ maxHeight: scrolled ? 0 : 36 }}
         >
           <div className="container mx-auto px-4 h-9 flex items-center justify-between text-xs font-medium text-foreground/75">
-            <Link to="/areas-we-serve" className="flex items-center gap-1.5 transition-colors hover:text-primary">
+            <Link to="/areas-we-serve" className="flex items-center gap-1.5 transition-colors ">
               <MapPin className="h-3.5 w-3.5 text-primary" /> Serving all 21 NJ counties
             </Link>
             <div className="flex items-center gap-5">
@@ -283,19 +283,19 @@ const Header = () => {
                 <Clock className="h-3.5 w-3.5 text-primary" /> Office Hours: Mon–Fri, 9 AM – 5 PM
               </span>
               <span className="h-3.5 w-px bg-border" />
-              <a href={`tel:+1${phoneLink}`} className="flex items-center gap-1.5 font-semibold text-foreground transition-colors hover:text-primary">
+              <a href={`tel:+1${phoneLink}`} className="flex items-center gap-1.5 font-semibold text-foreground transition-colors ">
                 <Phone className="h-3.5 w-3.5 text-primary" /> {contactInfo.phone}
               </a>
               <span className="h-3.5 w-px bg-border" />
-              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 transition-colors hover:text-primary">
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 transition-colors ">
                 <MessageCircle className="h-3.5 w-3.5 text-primary" /> WhatsApp
               </a>
               <span className="h-3.5 w-px bg-border" />
-              <Link to="/careers/jobs" className="flex items-center gap-1.5 transition-colors hover:text-primary">
+              <Link to="/careers/jobs" className="flex items-center gap-1.5 transition-colors ">
                 <Briefcase className="h-3.5 w-3.5 text-primary" /> Caregiver Jobs
               </Link>
               <span className="h-3.5 w-px bg-border" />
-              <Link to="/contact" className="flex items-center gap-1.5 transition-colors hover:text-primary">
+              <Link to="/contact" className="flex items-center gap-1.5 transition-colors ">
                 <Mail className="h-3.5 w-3.5 text-primary" /> Contact
               </Link>
               <ThemeToggle compact />
@@ -314,7 +314,7 @@ const Header = () => {
             <nav aria-label="Main" className="hidden lg:flex items-center xl:gap-2">
               {navItems.map(item => {
                 const active = isActive(location.pathname, item.href);
-                const cls = `relative flex items-center gap-1 whitespace-nowrap text-[13px] min-[1400px]:text-sm font-medium px-1.5 min-[1400px]:px-3 py-2 rounded-full transition-colors duration-200 hover:text-primary ${
+                const cls = `relative flex items-center gap-1 whitespace-nowrap text-[13px] min-[1400px]:text-sm font-medium px-1.5 min-[1400px]:px-3 py-2 rounded-full transition-colors duration-200  ${
                   active ? "text-foreground font-semibold" : "text-foreground/70"
                 }`;
                 if (!item.menu) {
@@ -338,7 +338,7 @@ const Header = () => {
                       {active && <span className="absolute left-3 right-1 -bottom-0.5 h-0.5 rounded-full bg-primary" />}
                     </Link>
                     <button type="button"
-                      className={`h-7 w-6 flex items-center justify-center rounded-full transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/40 hover:text-primary ${
+                      className={`h-7 w-6 flex items-center justify-center rounded-full transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/40  ${
                         open ? "text-primary" : active ? "text-foreground" : "text-foreground/70"
                       }`}
                       aria-label={`${open ? "Hide" : "Show"} ${item.label} menu`}
@@ -356,7 +356,7 @@ const Header = () => {
               {/* The light/dark switch is in the utility bar on desktop, to keep this row on one line. */}
               {/* Compact call button (the full number is in the utility bar), so the row never overflows. */}
               <a href={`tel:+1${phoneLink}`} aria-label={`Call MintexCare at ${contactInfo.phone}`} title={contactInfo.phone}
-                className="hidden xl:flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-primary transition-colors hover:border-primary">
+                className="hidden xl:flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-primary transition-colors ">
                 <Phone className="h-4 w-4" />
               </a>
               <Link to={CONSULTATION_HREF} className={`inline-flex items-center rounded-xl px-4 xl:px-6 h-12 text-[13px] xl:text-sm font-bold whitespace-nowrap ${INK_BTN}`}>

@@ -79,7 +79,7 @@ const FaqList = ({ faqs }: { faqs: { q: string; a: string }[] }) => {
           <div key={f.q} className={`rounded-2xl ${CARD} ${isOpen ? "border-primary/40" : ""} transition-colors`}>
             <button type="button" onClick={() => setOpen(isOpen ? null : i)} aria-expanded={isOpen} aria-controls={`pfaq-${i}`}
               className="w-full flex items-center gap-4 text-left px-5 py-4 md:px-6 md:py-5 group">
-              <span className={`flex-1 text-base md:text-[17px] font-semibold leading-snug transition-colors ${isOpen ? "text-primary" : `${TEXT_INK} group-hover:text-primary`}`}>{f.q}</span>
+              <span className={`flex-1 text-base md:text-[17px] font-semibold leading-snug transition-colors ${isOpen ? "text-primary" : `${TEXT_INK} `}`}>{f.q}</span>
               <span className={`${ICON_CIRCLE} h-8 w-8`}>
                 <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
               </span>
@@ -125,7 +125,7 @@ const CtaBlock = ({ tel, phone, light, bold, text }: { tel: string; phone: strin
         phone={phone}
         note="Free, no-obligation quote"
         extra={<a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 font-semibold text-primary underline-offset-4 hover:underline">
+          className="inline-flex items-center gap-1.5 font-semibold text-primary underline-offset-4 ">
           <MessageCircle className="h-4 w-4" /> WhatsApp</a>}
       />
     </div>
@@ -341,7 +341,7 @@ const Cost = ({ tel, phone }: { tel: string; phone: string }) => {
                         {money(item.amount)} <span className={`text-sm font-semibold ${TEXT_MUTED}`}>{item.unit}</span>
                       </p>
                     ) : (
-                      <Link to="/free-consultation" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary whitespace-nowrap underline-offset-4 hover:underline">
+                      <Link to="/free-consultation" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary whitespace-nowrap underline-offset-4 ">
                         Call for a free quote <ArrowRight className="h-4 w-4" />
                       </Link>
                     )}

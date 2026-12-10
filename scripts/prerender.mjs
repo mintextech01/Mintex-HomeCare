@@ -22,10 +22,10 @@ const DIST = path.join(ROOT, "dist");
 // `title`: the page's <title> must start with this (set by src/hooks/usePageTitle.ts) before
 // the snapshot is taken, which confirms the route rendered. Keep in sync with usePageTitle.
 const ROUTES = [
-  { path: "/", file: "index.html", title: "Home Care in Edison, NJ" },
+  { path: "/", file: "index.html", title: "Home Care Agency in New Jersey" },
   { path: "/about", file: "about.html", title: "About MintexCare" },
   { path: "/services", file: "services.html", title: "Home Care Services in New Jersey" },
-  { path: "/careers", file: "careers.html", title: "Caregiver & Nursing Jobs" },
+  { path: "/careers", file: "careers.html", title: "Home Care Jobs in NJ" },
   { path: "/contact", file: "contact.html", title: "Contact MintexCare" },
   { path: "/privacy-policy", file: "privacy-policy.html", title: "Privacy Policy" },
   { path: "/terms", file: "terms.html", title: "Terms of Service" },
@@ -34,7 +34,7 @@ const ROUTES = [
   { path: "/non-discrimination", file: "non-discrimination.html", title: "Non-Discrimination" },
   // Individual service pages (keep in sync with src/data/serviceIndex.ts and firebase.json).
   ...[
-    ["personal-care", "In-Home Personal Care"],
+    ["personal-care", "Personal Care at Home"],
     ["companion-care", "Companion Care"],
     ["hourly-care", "Hourly Home Care"],
     ["live-in-24-hour-care", "Live-In & 24-Hour"],
@@ -55,7 +55,7 @@ const ROUTES = [
   { path: "/facility-staffing/roles", file: "facility-staffing/roles.html", title: "HHA, CNA, LPN & RN" },
   { path: "/facility-staffing/request-staff", file: "facility-staffing/request-staff.html", title: "Request Facility Staff" },
   // Areas We Serve hub + county pages (keep in sync with src/data/areas.ts and firebase.json).
-  { path: "/areas-we-serve", file: "areas-we-serve.html", title: "Areas We Serve" },
+  { path: "/areas-we-serve", file: "areas-we-serve.html", title: "Home Care in All 21 NJ Counties" },
   ...["Middlesex", "Monmouth", "Somerset", "Union", "Mercer", "Essex", "Bergen", "Hudson", "Passaic", "Morris", "Ocean", "Burlington",
     "Hunterdon", "Warren", "Sussex", "Camden", "Gloucester", "Atlantic", "Salem", "Cumberland", "Cape May"]
     .map(name => {
@@ -80,15 +80,15 @@ const ROUTES = [
   { path: "/resources", file: "resources.html", title: "Home Care Resources" },
   { path: "/how-it-works", file: "how-it-works.html", title: "How Home Care Works" },
   { path: "/faq", file: "faq.html", title: "Home Care FAQ" },
-  { path: "/resources/guides", file: "resources/guides.html", title: "Family Guides & Checklists" },
+  { path: "/resources/guides", file: "resources/guides.html", title: "Free Printable Home Care Checklists" },
   // Each checklist on its own page (keep in sync with CHECKLISTS in src/data/guides.ts and firebase.json).
   ...[
     ["home-safety-checklist", "Home Safety Checklist"], ["hospital-discharge-checklist", "Hospital Discharge Checklist"],
     ["questions-to-ask-a-home-care-agency", "Questions to Ask a Home Care Agency"], ["caregiver-burnout-signs", "Signs a Family Caregiver Needs a Break"],
   ].map(([slug, title]) => ({ path: `/resources/guides/${slug}`, file: `resources/guides/${slug}.html`, title })),
   // About: trust & reviews
-  { path: "/about/why-mintexcare", file: "about/why-mintexcare.html", title: "Why MintexCare" },
-  { path: "/reviews", file: "reviews.html", title: "Reviews & Testimonials" },
+  { path: "/about/why-mintexcare", file: "about/why-mintexcare.html", title: "Why Choose MintexCare" },
+  { path: "/reviews", file: "reviews.html", title: "MintexCare Reviews" },
   // Costs & Payment
   { path: "/paying-for-care", file: "paying-for-care.html", title: "Paying for Home Care" },
   { path: "/paying-for-care/cost", file: "paying-for-care/cost.html", title: "Cost of Home Care" },

@@ -68,7 +68,7 @@ const NursingSection = () => {
                     to={card.link}
                     className="group flex h-full items-center gap-4 rounded-2xl bg-[#FFFFFF] dark:bg-[#1B1F25] border border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)]
                                p-4 shadow-[0_16px_40px_-24px_rgba(15,42,79,0.18)]
-                               transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_20px_44px_-22px_rgba(15,42,79,0.28)]
+                               transition-all duration-300   
                                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
                     {/* Whole illustration visible (contain, not crop) */}
@@ -83,10 +83,10 @@ const NursingSection = () => {
                     )}
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2 mb-1">
-                        <span className="font-bold text-base text-[#22272E] dark:text-white leading-snug transition-colors group-hover:text-primary">
+                        <span className="font-bold text-base text-[#22272E] dark:text-white leading-snug transition-colors ">
                           {card.title}
                         </span>
-                        <ArrowRight className="h-4 w-4 text-primary shrink-0 transition-transform group-hover:translate-x-0.5" />
+                        <ArrowRight className="h-4 w-4 text-primary shrink-0 transition-transform " />
                       </div>
                       <p className="text-[13px] text-[#5B6470] dark:text-[#B4BFCD] leading-relaxed">
                         {card.description}
@@ -101,12 +101,12 @@ const NursingSection = () => {
             <Link
               to="/services"
               className="group inline-flex items-center justify-center gap-3 min-h-12 rounded-full bg-primary pl-5 sm:pl-6 pr-2 py-2
-                         whitespace-nowrap text-[14px] sm:text-[15px] font-semibold text-white shadow-lg transition-colors hover:bg-[#173F75]
+                         whitespace-nowrap text-[14px] sm:text-[15px] font-semibold text-white shadow-lg transition-colors 
                          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               View All Services
               <span className="grid place-items-center h-9 w-9 rounded-full bg-[#FFFFFF] text-primary">
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                <ArrowRight className="h-4 w-4 transition-transform " />
               </span>
             </Link>
           </div>

@@ -83,7 +83,7 @@ const PlaceCard = ({ name, facts, cta }: {
       ))}
     </dl>
     <a href={cta.href}
-      className="group flex items-center justify-between gap-3 min-h-12 rounded-full bg-primary pl-6 pr-2 py-2 text-[15px] font-semibold text-white shadow-lg transition-colors hover:bg-[#173F75]">
+      className="group flex items-center justify-between gap-3 min-h-12 rounded-full bg-primary pl-6 pr-2 py-2 text-[15px] font-semibold text-white shadow-lg transition-colors ">
       {cta.label}
       <span className="grid place-items-center h-9 w-9 rounded-full bg-[#FFFFFF] text-primary"><ArrowRight className="h-4 w-4" /></span>
     </a>
@@ -104,7 +104,7 @@ const CtaBlock = ({ tel, phone, light, bold, text }: { tel: string; phone: strin
         phone={phone}
         note="We're here Mon–Fri, 9 AM – 5 PM"
         extra={<a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 font-semibold text-primary underline-offset-4 hover:underline">
+          className="inline-flex items-center gap-1.5 font-semibold text-primary underline-offset-4 ">
           <MessageCircle className="h-4 w-4" /> WhatsApp Us</a>}
       />
     </div>
@@ -209,7 +209,7 @@ const Hub = ({ tel, phone }: { tel: string; phone: string }) => {
                     <ul className={`rounded-2xl overflow-hidden ${CARD} divide-y ${DIVIDE}`}>
                       {matches.map(({ town, county, to }) => (
                         <li key={`${county.slug}-${town}`}>
-                          <Link to={to} className={`flex items-center justify-between gap-3 px-4 py-3 text-sm ${TEXT_INK} transition-colors hover:text-primary`}>
+                          <Link to={to} className={`flex items-center justify-between gap-3 px-4 py-3 text-sm ${TEXT_INK} transition-colors `}>
                             <span className="flex items-center gap-2 font-semibold"><MapPin className="h-4 w-4 text-primary" /> {town}</span>
                             <span className={`text-xs ${TEXT_MUTED}`}>
                               {town === `${county.name} County` ? "County page" : `${county.name} County`} <ChevronRight className="inline h-3.5 w-3.5" />
@@ -312,7 +312,7 @@ const AreaFaqList = ({ faqs }: { faqs: { q: string; a: string }[] }) => {
           <div key={f.q} className={`rounded-2xl ${PANEL} ${open ? "!border-primary/40" : ""} transition-colors`}>
             <button type="button" onClick={() => setOpenFaq(open ? null : i)} aria-expanded={open} aria-controls={`afaq-${i}`}
               className="w-full flex items-center gap-4 text-left px-5 py-4 md:px-6 group">
-              <span className={`flex-1 font-bold text-base leading-snug transition-colors ${open ? "text-primary" : `${TEXT_INK} group-hover:text-primary`}`}>{f.q}</span>
+              <span className={`flex-1 font-bold text-base leading-snug transition-colors ${open ? "text-primary" : `${TEXT_INK} `}`}>{f.q}</span>
               <span className={`${ICON_CIRCLE} h-8 w-8`}>
                 <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
               </span>
@@ -387,7 +387,7 @@ const County = ({ c, tel, phone }: { c: CountyArea; tel: string; phone: string }
               const page = townPageFor(t);
               return page ? (
                 <li key={t} className={`border-b ${LINE}`}>
-                  <Link to={`/areas-we-serve/${page.slug}`} className="group flex items-center gap-2 py-3 text-[15px] font-bold text-primary hover:underline underline-offset-4">
+                  <Link to={`/areas-we-serve/${page.slug}`} className="group flex items-center gap-2 py-3 text-[15px] font-bold text-primary  underline-offset-4">
                     <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" /> {t} <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                   </Link>
                 </li>

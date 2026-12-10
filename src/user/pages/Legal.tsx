@@ -534,7 +534,7 @@ const Legal = () => {
                 return (
                   <Link key={path} to={path} aria-current={active ? "page" : undefined}
                     className={`shrink-0 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-                      active ? "bg-primary text-white" : `${TEXT_MUTED} hover:text-primary`
+                      active ? "bg-primary text-white" : `${TEXT_MUTED} `
                     }`}>
                     <Icon className="h-4 w-4" />
                     {label}
@@ -564,7 +564,7 @@ const Legal = () => {
                         <li key={s.heading}>
                           <a href={`#${ids[i]}`}
                             className={`flex items-start gap-3 py-2.5 pl-3 border-l-2 text-sm leading-snug transition-colors ${
-                              active ? "border-primary text-primary font-semibold" : `border-transparent ${TEXT_MUTED} hover:text-primary`
+                              active ? "border-primary text-primary font-semibold" : `border-transparent ${TEXT_MUTED} `
                             }`}>
                             <span className={`text-xs font-bold mt-0.5 tabular-nums ${active ? "text-primary" : TEXT_MUTED}`}>{String(i + 1).padStart(2, "0")}</span>
                             {s.heading}
@@ -579,10 +579,10 @@ const Legal = () => {
                 <div className={`rounded-2xl ${CARD} p-5`}>
                   <p className={`font-bold text-lg ${TEXT_INK} mb-1`}>Have a question?</p>
                   <p className={`${TEXT_MUTED} text-sm mb-4`}>Our team is available Monday to Friday, 9 AM – 5 PM.</p>
-                  <a href={`tel:+1${tel}`} className="flex items-center gap-2 text-sm font-semibold rounded-full px-4 py-2.5 mb-2 bg-primary text-white hover:bg-[#173F75] transition-colors">
+                  <a href={`tel:+1${tel}`} className="flex items-center gap-2 text-sm font-semibold rounded-full px-4 py-2.5 mb-2 bg-primary text-white  transition-colors">
                     <Phone className="h-4 w-4" /> {contactInfo.phone}
                   </a>
-                  <a href={`mailto:${contactInfo.email}`} className={`flex items-center gap-2 text-sm font-semibold rounded-full px-4 py-2.5 break-all ${CARD} ${TEXT_INK} hover:border-primary/50 hover:text-primary transition-colors`}>
+                  <a href={`mailto:${contactInfo.email}`} className={`flex items-center gap-2 text-sm font-semibold rounded-full px-4 py-2.5 break-all ${CARD} ${TEXT_INK}   transition-colors`}>
                     <Mail className="h-4 w-4 shrink-0 text-primary" /> {contactInfo.email}
                   </a>
                 </div>
@@ -627,7 +627,7 @@ const Legal = () => {
                           <Icon className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
                         </span>
                         <p className={`text-sm font-semibold ${TEXT_MUTED} mb-1`}>{label}</p>
-                        <p className={`text-sm font-semibold ${TEXT_INK} break-words group-hover:text-primary transition-colors`}>{value}</p>
+                        <p className={`text-sm font-semibold ${TEXT_INK} break-words  transition-colors`}>{value}</p>
                       </>
                     );
                     const cls = `group block rounded-2xl ${CARD} p-5 ${href ? CARD_HOVER : ""}`;

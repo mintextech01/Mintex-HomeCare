@@ -28,7 +28,7 @@ import {
 
 /** Blue pill button classes (same as the kit's PillLink), for <a>/<button>. */
 const PILL_BTN = `group inline-flex items-center justify-center gap-3 min-h-12 rounded-full bg-primary pl-6 pr-2 py-2
-                  text-[15px] font-semibold text-white shadow-lg transition-colors hover:bg-[#173F75]
+                  text-[15px] font-semibold text-white shadow-lg transition-colors 
                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2`;
 const CHIP = "grid place-items-center h-9 w-9 rounded-full bg-[#FFFFFF] text-primary shrink-0";
 
@@ -246,10 +246,10 @@ const FreeConsultation = ({ tel, phone }: { tel: string; phone: string }) => {
                 <div className={`border-t ${LINE} px-6 md:px-9 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm`}>
                   <span className={`font-semibold ${TEXT_INK}`}>Rather talk now? Monday to Friday, 9 AM to 5 PM.</span>
                   <div className="flex flex-wrap justify-center gap-2">
-                    <a href={`tel:+1${tel}`} className="inline-flex items-center gap-1.5 font-semibold rounded-full px-4 py-2 bg-primary text-white whitespace-nowrap transition-colors hover:bg-[#173F75]">
+                    <a href={`tel:+1${tel}`} className="inline-flex items-center gap-1.5 font-semibold rounded-full px-4 py-2 bg-primary text-white whitespace-nowrap transition-colors ">
                       <Phone className="h-4 w-4" /> {phone}
                     </a>
-                    <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1.5 font-semibold rounded-full px-4 py-2 ${CARD} ${TEXT_INK} transition-colors hover:border-primary/50 hover:text-primary`}>
+                    <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1.5 font-semibold rounded-full px-4 py-2 ${CARD} ${TEXT_INK} transition-colors  `}>
                       <MessageCircle className="h-4 w-4" /> WhatsApp
                     </a>
                   </div>
@@ -337,7 +337,7 @@ const ThankYou = ({ tel, phone }: { tel: string; phone: string }) => {
                     { to: "/about", icon: HeartPulse, label: "About MintexCare" },
                   ]
               ).map(({ to, icon: I, label }) => (
-                <Link key={label} to={to} className={`group flex items-center justify-center gap-2 rounded-full ${CARD} ${CARD_HOVER} px-4 py-3 text-sm font-semibold ${TEXT_INK} hover:text-primary`}>
+                <Link key={label} to={to} className={`group flex items-center justify-center gap-2 rounded-full ${CARD} ${CARD_HOVER} px-4 py-3 text-sm font-semibold ${TEXT_INK} `}>
                   <I className="h-4 w-4 text-primary" /> {label}
                   <ArrowRight className="h-3.5 w-3.5 text-primary" />
                 </Link>

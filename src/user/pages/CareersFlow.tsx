@@ -76,7 +76,7 @@ const HiringStepsCard = ({ tel, phone }: { tel: string; phone: string }) => (
     </ol>
     <div className="pt-5 border-t border-primary/15">
       <p className={`${TEXT_MUTED} text-xs mb-1.5 flex items-center gap-1.5`}><Phone className="h-3 w-3" aria-hidden="true" />Questions? Call our hiring team</p>
-      <a href={`tel:+1${tel}`} className="text-xl font-bold text-primary hover:underline underline-offset-4">{phone}</a>
+      <a href={`tel:+1${tel}`} className="text-xl font-bold text-primary  underline-offset-4">{phone}</a>
     </div>
   </div>
 );
@@ -332,7 +332,7 @@ const JobDetail = ({ tel, phone }: { tel: string; phone: string }) => {
                   className={`group h-full flex flex-col rounded-2xl ${CARD} ${CARD_HOVER} p-5 md:p-6
                               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`}>
                   <span className="self-start text-xs font-semibold bg-[#EEF3FA] dark:bg-[rgba(255,255,255,0.08)] text-primary rounded-full px-3 py-1 mb-4">{o.type}</span>
-                  <span className={`text-base md:text-[17px] font-bold ${TEXT_INK} mb-1.5 transition-colors group-hover:text-primary`}>{o.title}</span>
+                  <span className={`text-base md:text-[17px] font-bold ${TEXT_INK} mb-1.5 transition-colors `}>{o.title}</span>
                   <span className={`text-sm ${TEXT_MUTED} leading-relaxed line-clamp-3 flex-1`}>{o.description}</span>
                   <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary mt-4">
                     View job <ChevronRight className="h-4 w-4" />
@@ -443,7 +443,7 @@ const Thanks = ({ tel, phone }: { tel: string; phone: string }) => {
               <SoftPill to="/"><span className="inline-flex items-center gap-2"><Home className="h-4 w-4 text-primary" /> Back to home</span></SoftPill>
             </div>
             <p className={`text-sm ${TEXT_MUTED} mt-8`}>
-              Questions about your application? Call <a href={`tel:+1${tel}`} className="font-bold text-primary underline-offset-4 hover:underline">{phone}</a>.
+              Questions about your application? Call <a href={`tel:+1${tel}`} className="font-bold text-primary underline-offset-4 ">{phone}</a>.
             </p>
           </div>
         </div>

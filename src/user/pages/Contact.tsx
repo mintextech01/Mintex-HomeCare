@@ -153,7 +153,7 @@ const Contact = () => {
                           <p className="font-bold text-primary">{contactInfo.phone}</p>
                           <p className={`${TEXT_MUTED} text-xs mt-0.5`}>Fax: {contactInfo.fax}</p>
                         </div>
-                        <ArrowRight className="h-4 w-4 text-primary/40 ml-auto transition-colors group-hover:text-primary" />
+                        <ArrowRight className="h-4 w-4 text-primary/40 ml-auto transition-colors " />
                       </a>
                     </li>
 
@@ -162,9 +162,9 @@ const Contact = () => {
                         <span className={`${ICON_CIRCLE} h-11 w-11`}><Mail className="h-5 w-5" aria-hidden="true" /></span>
                         <div className="min-w-0">
                           <p className={`${TEXT_MUTED} text-sm`}>Email</p>
-                          <p className={`font-semibold ${TEXT_INK} break-all group-hover:text-primary transition-colors`}>{contactInfo.email}</p>
+                          <p className={`font-semibold ${TEXT_INK} break-all  transition-colors`}>{contactInfo.email}</p>
                         </div>
-                        <ArrowRight className="h-4 w-4 text-primary/40 ml-auto transition-colors group-hover:text-primary shrink-0" />
+                        <ArrowRight className="h-4 w-4 text-primary/40 ml-auto transition-colors  shrink-0" />
                       </a>
                     </li>
 
@@ -261,7 +261,7 @@ const Contact = () => {
 
                   <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-1">
                     <button type="submit"
-                      className="group inline-flex items-center justify-center gap-3 min-h-12 rounded-full bg-primary pl-6 pr-2 py-2 text-[15px] font-semibold text-white shadow-lg transition-colors hover:bg-[#173F75]">
+                      className="group inline-flex items-center justify-center gap-3 min-h-12 rounded-full bg-primary pl-6 pr-2 py-2 text-[15px] font-semibold text-white shadow-lg transition-colors ">
                       Send message
                       <span className="grid place-items-center h-9 w-9 rounded-full bg-[#FFFFFF] text-primary"><Send className="h-4 w-4" /></span>
                     </button>
@@ -327,7 +327,7 @@ const Contact = () => {
                   <div key={f.q} className={`rounded-2xl ${CARD} ${open ? "border-primary/40" : ""} transition-colors`}>
                     <button type="button" onClick={() => setOpenFaq(open ? null : i)} aria-expanded={open} aria-controls={`cfaq-${i}`}
                       className="w-full flex items-center gap-4 text-left px-5 py-4 md:px-6 md:py-5 group">
-                      <span className={`flex-1 text-base md:text-[17px] font-semibold leading-snug transition-colors ${open ? "text-primary" : `${TEXT_INK} group-hover:text-primary`}`}>{f.q}</span>
+                      <span className={`flex-1 text-base md:text-[17px] font-semibold leading-snug transition-colors ${open ? "text-primary" : `${TEXT_INK} `}`}>{f.q}</span>
                       <span className={`${ICON_CIRCLE} h-8 w-8`}>
                         <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
                       </span>
@@ -358,7 +358,7 @@ const Contact = () => {
               ctaLabel="Free Consultation"
               tel={phoneLink}
               phone={contactInfo.phone}
-              extra={<a href={`mailto:${contactInfo.email}`} className="inline-flex items-center gap-1.5 font-semibold text-primary underline-offset-4 hover:underline">
+              extra={<a href={`mailto:${contactInfo.email}`} className="inline-flex items-center gap-1.5 font-semibold text-primary underline-offset-4 ">
                 <Mail className="h-4 w-4" /> Email Us</a>}
             />
           </div>

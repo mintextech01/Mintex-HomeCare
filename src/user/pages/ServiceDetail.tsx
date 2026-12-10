@@ -18,8 +18,8 @@ import {
 } from "lucide-react";
 import {
   Badge, TwoTone, SectionHead, PillLink, CallPill, Crumbs, CtaPanel,
-  SplitSection, RowGrid, RowCard, HERO_PANEL,
-  CARD, SOFT_SHADOW, PANEL_SHADOW, ICON_CIRCLE, DIVIDE, TEXT_INK, TEXT_MUTED, HERO_BG,
+  SplitSection, RowGrid, RowCard, ROW_CARD, HERO_PANEL,
+  CARD, SOFT_SHADOW, PANEL_SHADOW, ICON_CIRCLE, DIVIDE, LINE, TEXT_INK, TEXT_MUTED, HERO_BG,
 } from "@/components/site/ui";
 
 // One template for every /services/{slug} page: content from servicePages.ts,
@@ -191,101 +191,87 @@ const ServiceDetail = () => {
         </section>
 
         {/* ══════════════════════════════════════
-            WHAT'S INCLUDED — list in a white card, promise card on the right
+            WHAT'S INCLUDED — homepage layout: heading left, tick cards right
         ══════════════════════════════════════ */}
-        <section className="py-12 md:py-16">
-          <div className="container mx-auto px-6 md:px-10">
-            <div className="grid lg:grid-cols-[1fr_360px] gap-10 xl:gap-14 items-start">
-              <div>
-                <SectionHead
-                  light="How we help with"
-                  bold={shortName.toLowerCase()}
-                  intro="Every plan is personalized. These are the most common ways we help, and we'll tailor the details to your loved one during the free in-home assessment."
-                />
-                <ul className={`grid sm:grid-cols-2 rounded-3xl ${CARD} ${SOFT_SHADOW} overflow-hidden`}>
-                  {page.included.map((item, i) => (
-                    <li key={item}
-                      className={`flex items-start gap-3 px-5 py-4 border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)]
-                                  ${i > 0 ? "border-t" : ""} ${i === 1 ? "sm:border-t-0" : ""} ${i % 2 === 1 ? "sm:border-l" : ""}`}>
-                      <Tick />
-                      <p className={`${TEXT_INK} text-[15px] leading-snug`}>{item}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Promise card — the one action panel on this page */}
-              <div className="lg:sticky lg:top-32">
-                {/* Same white rounded panel + hairline tick list as the homepage hero panel */}
-                <div className={`${HERO_PANEL} p-6 md:p-8`}>
-                  <span className={`${ICON_CIRCLE} h-12 w-12 mb-5`}>
-                    <Icon className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />
-                  </span>
-                  <h3 className={`text-xl font-bold ${TEXT_INK} leading-snug`}>Every MintexCare plan includes</h3>
-                  <ul className="mt-5 pt-5 mb-7 border-t border-[#E3E8EF] dark:border-[rgba(255,255,255,0.1)] flex flex-col gap-3">
-                    {PROMISES.map(({ icon: I, text }) => (
-                      <li key={text} className={`flex items-start gap-2.5 text-sm font-medium ${TEXT_INK} leading-snug`}>
-                        <I className="w-4 h-4 mt-px shrink-0 text-primary" aria-hidden="true" />
-                        {text}
-                      </li>
-                    ))}
-                  </ul>
-                  <PillLink to={`/free-consultation?service=${svc.slug}`} className="w-full">Book a Free Consultation</PillLink>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <SplitSection
+          light="How we help with"
+          bold={shortName.toLowerCase()}
+          intro="Every plan is personalized. These are the most common ways we help, and we'll tailor the details to your loved one during the free in-home assessment."
+        >
+          <RowGrid>
+            {page.included.map(item => (
+              <li key={item} className={`flex h-full items-start gap-3 rounded-2xl px-5 py-4 ${ROW_CARD}`}>
+                <Tick />
+                <p className={`${TEXT_INK} text-[15px] leading-snug`}>{item}</p>
+              </li>
+            ))}
+          </RowGrid>
+        </SplitSection>
 
         {/* ══════════════════════════════════════
-            RIGHT FOR YOU + HOW IT WORKS
+            RIGHT FOR YOU — flipped: cards left, heading right
         ══════════════════════════════════════ */}
-        <section className="py-12 md:py-16">
-          <div className="container mx-auto px-6 md:px-10">
-            <div className="grid lg:grid-cols-2 gap-12 xl:gap-16">
+        <SplitSection
+          flip
+          light="Signs it may be time"
+          bold="for help"
+          intro={<>{svc.name} may be a good fit if any of these sound familiar. Not sure? Call us and we'll talk it through, with no obligation.</>}
+        >
+          <RowGrid>
+            {page.rightFor.map(item => (
+              <li key={item} className={`flex h-full items-start gap-3 rounded-2xl px-5 py-4 ${ROW_CARD}`}>
+                <Tick />
+                <p className={`${TEXT_INK} text-[15px] leading-snug`}>{item}</p>
+              </li>
+            ))}
+          </RowGrid>
+        </SplitSection>
 
-              {/* Is it right for you */}
-              <div>
-                <SectionHead
-                  light="Signs it may be time"
-                  bold="for help"
-                  intro={<>{svc.name} may be a good fit if any of these sound familiar. Not sure? Call us and we'll talk it through, with no obligation.</>}
-                  className="mb-7"
-                />
-                <ul className={`rounded-3xl ${CARD} ${SOFT_SHADOW} divide-y ${DIVIDE}`}>
-                  {page.rightFor.map(item => (
-                    <li key={item} className="flex items-start gap-3 px-5 py-4">
-                      <Tick />
-                      <span className={`${TEXT_INK} text-[15px] leading-snug`}>{item}</span>
+        {/* ══════════════════════════════════════
+            HOW TO GET STARTED — heading left; numbered step cards, then the promise panel, right
+        ══════════════════════════════════════ */}
+        <SplitSection light="How to get" bold="started" className="pt-12 md:pt-16 pb-4 md:pb-5">
+          <ol className="grid sm:grid-cols-2 gap-3 md:gap-4">
+            {STEPS.map(({ icon: I, title, text }, i) => (
+              <li key={title} className={`flex h-full items-start gap-4 rounded-2xl p-4 md:p-5 ${ROW_CARD}`}>
+                <span className="grid place-items-center h-12 w-12 shrink-0 rounded-full bg-primary text-white font-bold text-lg">
+                  <span className="sr-only">Step </span>{i + 1}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <p className={`font-bold text-base ${TEXT_INK} leading-snug`}>{title}</p>
+                    <I className="w-4 h-4 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                  </div>
+                  <p className={`text-[13px] md:text-sm ${TEXT_MUTED} leading-relaxed`}>{text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+        </SplitSection>
+
+        {/* Promise panel across the full page width, under the steps */}
+        <section className="pb-12 md:pb-16">
+          <div className="container mx-auto px-6 md:px-10">
+              {/* Promise panel — the one action panel on this page. Wide layout: title + button left,
+                  the four promises in a 2×2 grid right, split by a hairline (stacks on small screens). */}
+              <div className={`${HERO_PANEL} p-6 md:p-8 grid md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-6 md:gap-8 items-center`}>
+                <div>
+                  <span className={`${ICON_CIRCLE} h-12 w-12 mb-4`}>
+                    <Icon className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />
+                  </span>
+                  <h3 className={`text-xl font-bold ${TEXT_INK} leading-snug mb-5`}>Every MintexCare plan includes</h3>
+                  <PillLink to={`/free-consultation?service=${svc.slug}`}>Book a Free Consultation</PillLink>
+                </div>
+                <ul className={`grid sm:grid-cols-2 gap-3 border-t md:border-t-0 md:border-l ${LINE} pt-6 md:pt-0 md:pl-8`}>
+                  {PROMISES.map(({ icon: I, text }) => (
+                    <li key={text} className="flex items-center gap-3 rounded-2xl bg-[#F6F9FD] dark:bg-[rgba(255,255,255,0.05)] px-4 py-3.5">
+                      <I className="w-5 h-5 shrink-0 text-primary" strokeWidth={1.75} aria-hidden="true" />
+                      <span className={`text-sm font-semibold ${TEXT_INK} leading-snug`}>{text}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-
-              {/* How it works — numbered blue circles on a line */}
-              <div>
-                <SectionHead light="How to get" bold="started" className="mb-8" />
-                <ol>
-                  {STEPS.map(({ title, text }, i) => {
-                    const last = i === STEPS.length - 1;
-                    return (
-                      <li key={title} className={`flex gap-5 ${last ? "" : "pb-7"}`}>
-                        <div className="flex flex-col items-center shrink-0">
-                          <span className="grid place-items-center h-11 w-11 rounded-full bg-primary text-white font-bold text-base shadow-[0_10px_24px_-12px_rgba(42,102,176,0.6)]">
-                            <span className="sr-only">Step </span>{i + 1}
-                          </span>
-                          {!last && <span aria-hidden="true" className="flex-1 w-px mt-2 bg-primary/25" />}
-                        </div>
-                        <div className="pt-2">
-                          <p className={`font-bold ${TEXT_INK} text-lg mb-1`}>{title}</p>
-                          <p className={`text-sm ${TEXT_MUTED} leading-relaxed`}>{text}</p>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ol>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -311,7 +297,7 @@ const ServiceDetail = () => {
                         aria-controls={`faq-${i}`}
                         className="w-full flex items-center gap-4 text-left px-5 py-4 md:px-6 md:py-5 group"
                       >
-                        <span className={`flex-1 text-base md:text-[17px] font-semibold leading-snug transition-colors ${open ? "text-primary" : `${TEXT_INK} group-hover:text-primary`}`}>{f.q}</span>
+                        <span className={`flex-1 text-base md:text-[17px] font-semibold leading-snug transition-colors ${open ? "text-primary" : `${TEXT_INK} `}`}>{f.q}</span>
                         <span className={`${ICON_CIRCLE} h-8 w-8`}>
                           <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
                         </span>
@@ -370,7 +356,7 @@ const ServiceDetail = () => {
               phone={contactInfo.phone}
               note="We're here Mon–Fri, 9 AM – 5 PM"
               extra={<a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-semibold text-primary underline-offset-4 hover:underline">
+                className="inline-flex items-center gap-1.5 font-semibold text-primary underline-offset-4 ">
                 <MessageCircle className="h-4 w-4" /> WhatsApp Us</a>}
             />
           </div>

@@ -57,7 +57,7 @@ const Careers = () => {
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
                   <PillLink to="/careers/jobs">View Openings</PillLink>
                   <a href="#apply-section"
-                    className={`inline-flex items-center justify-center min-h-12 rounded-full px-6 py-2 text-[15px] font-semibold whitespace-nowrap ${CARD} text-[#0F2A4F] dark:text-white transition-colors hover:border-primary/50`}>
+                    className={`inline-flex items-center justify-center min-h-12 rounded-full px-6 py-2 text-[15px] font-semibold whitespace-nowrap ${CARD} text-[#0F2A4F] dark:text-white transition-colors `}>
                     Apply Now
                   </a>
                 </div>
@@ -161,7 +161,7 @@ const Careers = () => {
                 </ul>
 
                 <a href="#apply-section"
-                  className="group inline-flex items-center gap-3 min-h-12 rounded-full bg-primary pl-6 pr-2 py-2 text-[15px] font-semibold text-white shadow-lg transition-colors hover:bg-[#173F75]">
+                  className="group inline-flex items-center gap-3 min-h-12 rounded-full bg-primary pl-6 pr-2 py-2 text-[15px] font-semibold text-white shadow-lg transition-colors ">
                   Learn More
                   <span className="grid place-items-center h-9 w-9 rounded-full bg-[#FFFFFF] text-primary"><ArrowRight className="h-4 w-4" /></span>
                 </a>
@@ -239,7 +239,7 @@ const Careers = () => {
                     <p className="text-muted-foreground text-xs font-sans mb-1.5 flex items-center gap-1.5">
                       <Phone className="h-3 w-3" /> Questions? Call us:
                     </p>
-                    <a href={`tel:+1${contactInfo.phone.replace(/[^\d]/g, "")}`} className="text-xl font-bold text-primary hover:underline underline-offset-4">
+                    <a href={`tel:+1${contactInfo.phone.replace(/[^\d]/g, "")}`} className="text-xl font-bold text-primary  underline-offset-4">
                       {contactInfo.phone}
                     </a>
                   </div>

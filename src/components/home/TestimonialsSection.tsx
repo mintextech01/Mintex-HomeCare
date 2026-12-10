@@ -77,7 +77,7 @@ const TestimonialsSection = () => {
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => go(safePage - 1)}
-                  className={`h-12 w-12 rounded-full ${CARD} flex items-center justify-center ${TEXT_INK} transition-colors duration-200 hover:border-primary/50 hover:text-primary`}
+                  className={`h-12 w-12 rounded-full ${CARD} flex items-center justify-center ${TEXT_INK} transition-colors duration-200  `}
                   aria-label="Previous reviews"
                 >
                   <ChevronLeft className="h-5 w-5" />
@@ -87,7 +87,7 @@ const TestimonialsSection = () => {
                 </span>
                 <button
                   onClick={() => go(safePage + 1)}
-                  className={`h-12 w-12 rounded-full ${CARD} flex items-center justify-center ${TEXT_INK} transition-colors duration-200 hover:border-primary/50 hover:text-primary`}
+                  className={`h-12 w-12 rounded-full ${CARD} flex items-center justify-center ${TEXT_INK} transition-colors duration-200  `}
                   aria-label="Next reviews"
                 >
                   <ChevronRight className="h-5 w-5" />

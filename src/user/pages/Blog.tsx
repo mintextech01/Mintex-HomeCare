@@ -64,25 +64,25 @@ const FeatureCard = ({ post }: { post: BlogPost }) => (
   <Link to={`/blog/${post.slug}`}
     className="group h-full flex flex-col rounded-[28px] p-2 bg-[#FFFFFF] dark:bg-[#1B1F25] border border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)]
                shadow-[0_16px_40px_-24px_rgba(15,42,79,0.18)] transition-all duration-300
-               hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(15,42,79,0.3)]
+                
                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
     <div className="relative rounded-[22px] overflow-hidden ring-1 ring-[#E3E8EF] dark:ring-[rgba(255,255,255,0.08)]">
-      <Cover post={post} className="transition-transform duration-500 group-hover:scale-[1.03]" />
+      <Cover post={post} className="transition-transform duration-500 " />
       <span className="absolute top-3 left-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-[#0F2A4F] shadow-sm">
         {post.category}
       </span>
     </div>
     <div className="flex flex-col flex-1 px-3 pt-5 pb-3">
-      <h2 className={`text-lg font-bold ${TEXT_INK} leading-snug mb-2 group-hover:text-primary transition-colors`}>{post.title}</h2>
+      <h2 className={`text-lg font-bold ${TEXT_INK} leading-snug mb-2  transition-colors`}>{post.title}</h2>
       <p className={`text-sm ${TEXT_MUTED} leading-relaxed mb-5 line-clamp-2`}>{post.description}</p>
       <div className="mt-auto flex items-center justify-between gap-3">
         <span className={`inline-flex items-center gap-2 rounded-lg bg-[#F6F9FD] dark:bg-[rgba(255,255,255,0.05)] px-3 py-1.5 text-[13px] font-medium ${TEXT_MUTED}`}>
           <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" /> {formatDate(post.date)}
         </span>
         <span className="grid place-items-center h-10 w-10 shrink-0 rounded-full bg-white dark:bg-[#232831] text-primary shadow-[0_6px_16px_-6px_rgba(15,42,79,0.35)]
-                         transition-colors duration-300 group-hover:bg-primary group-hover:text-white" aria-hidden="true">
-          <ArrowUpRight className="h-4 w-4 group-hover:hidden" />
-          <ArrowRight className="h-4 w-4 hidden group-hover:block" />
+                         transition-colors duration-300  " aria-hidden="true">
+          <ArrowUpRight className="h-4 w-4 " />
+          <ArrowRight className="h-4 w-4 hidden " />
         </span>
       </div>
     </div>
@@ -102,7 +102,7 @@ const CtaBlock = ({ tel, phone, light, bold, text }: { tel: string; phone: strin
         tel={tel}
         phone={phone}
         extra={<a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 font-semibold text-primary underline-offset-4 hover:underline">
+          className="inline-flex items-center gap-1.5 font-semibold text-primary underline-offset-4 ">
           <MessageCircle className="h-4 w-4" /> WhatsApp</a>}
       />
     </div>
@@ -127,7 +127,7 @@ const BlogIndex = ({ posts, tel, phone }: { posts: BlogPost[]; tel: string; phon
     return (
       <button key={label} type="button" onClick={() => setCategory(value)} aria-pressed={active}
         className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors
-                    ${active ? "bg-primary text-white border-primary" : `${CARD} ${TEXT_INK} hover:border-primary/50`}`}>
+                    ${active ? "bg-primary text-white border-primary" : `${CARD} ${TEXT_INK} `}`}>
         <span>{label}</span>
         <span className={`text-xs tabular-nums ${active ? "text-white/80" : TEXT_MUTED}`}>{count}</span>
       </button>
@@ -162,7 +162,7 @@ const BlogIndex = ({ posts, tel, phone }: { posts: BlogPost[]; tel: string; phon
                 <div className="flex items-center gap-4 mb-3">
                   <p className={`text-sm font-bold ${TEXT_INK}`}>Filter by category</p>
                   {category && (
-                    <button type="button" onClick={() => setCategory(null)} className="text-xs font-semibold text-primary hover:underline underline-offset-4">Reset all</button>
+                    <button type="button" onClick={() => setCategory(null)} className="text-xs font-semibold text-primary  underline-offset-4">Reset all</button>
                   )}
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -199,7 +199,7 @@ const ARTICLE_SCHEMA_ID = "article-schema";
 const ShareByEmail = ({ post, url }: { post: BlogPost; url: string }) => (
   <a
     href={`mailto:?subject=${encodeURIComponent(post.title)}&body=${encodeURIComponent(`${post.description}\n\n${url}`)}`}
-    className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold ${CARD} ${TEXT_INK} ${CARD_HOVER} hover:text-primary`}
+    className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold ${CARD} ${TEXT_INK} ${CARD_HOVER} `}
   >
     <Mail className="h-4 w-4 text-primary" /> Share by email
   </a>
@@ -248,12 +248,12 @@ const Article = ({ post, posts, tel, phone }: { post: BlogPost; posts: BlogPost[
       <section className={`pt-32 md:pt-40 pb-8 md:pb-10 ${HERO_BG}`}>
         <div className="container mx-auto px-6 md:px-10">
           <div className="max-w-4xl mx-auto">
-            <Link to="/blog" className={`inline-flex items-center gap-2 text-sm font-semibold ${TEXT_MUTED} hover:text-primary transition-colors mb-6`}>
+            <Link to="/blog" className={`inline-flex items-center gap-2 text-sm font-semibold ${TEXT_MUTED}  transition-colors mb-6`}>
               <ArrowLeft className="h-4 w-4" /> Back to Insights
             </Link>
             <div>
               <Link to="/blog" className="inline-block rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                <Badge className="mb-5 transition-colors hover:border-primary/60">{post.category}</Badge>
+                <Badge className="mb-5 transition-colors ">{post.category}</Badge>
               </Link>
             </div>
             <h1 className={`font-bold ${TEXT_INK} leading-[1.12] tracking-[-0.01em] mb-5`} style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>{post.title}</h1>
@@ -312,7 +312,7 @@ const Article = ({ post, posts, tel, phone }: { post: BlogPost; posts: BlogPost[
               <p className={`text-sm font-semibold ${TEXT_MUTED} mb-4`}>Related</p>
               <div className="flex flex-wrap gap-3">
                 {post.related.map(r => (
-                  <Link key={r.to} to={r.to} className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold ${CARD} ${TEXT_INK} ${CARD_HOVER} hover:text-primary`}>
+                  <Link key={r.to} to={r.to} className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold ${CARD} ${TEXT_INK} ${CARD_HOVER} `}>
                     {r.label} <ArrowRight className="h-3.5 w-3.5 text-primary" />
                   </Link>
                 ))}

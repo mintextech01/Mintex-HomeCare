@@ -80,12 +80,12 @@ const ContactSection = () => {
             <ul className={`rounded-3xl ${CARD} px-5 divide-y ${DIVIDE} ${TEXT_INK}`}>
               <li className="flex flex-wrap items-center gap-x-3 gap-y-1 py-3.5">
                 <span className={`${ICON_CIRCLE} h-9 w-9`}><Phone className="h-4 w-4" aria-hidden="true" /></span>
-                <a href={`tel:+1${phoneLink}`} className="font-bold text-primary underline-offset-4 hover:underline">{contactInfo.phone}</a>
+                <a href={`tel:+1${phoneLink}`} className="font-bold text-primary underline-offset-4 ">{contactInfo.phone}</a>
                 <span className={`text-sm ${TEXT_MUTED} sm:ml-auto`}>Fax: {contactInfo.fax}</span>
               </li>
               <li className="flex items-center gap-3 py-3.5">
                 <span className={`${ICON_CIRCLE} h-9 w-9`}><Mail className="h-4 w-4" aria-hidden="true" /></span>
-                <a href={`mailto:${contactInfo.email}`} className="break-all underline-offset-4 hover:underline hover:text-primary transition-colors">{contactInfo.email}</a>
+                <a href={`mailto:${contactInfo.email}`} className="break-all underline-offset-4   transition-colors">{contactInfo.email}</a>
               </li>
               <li className="flex items-center gap-3 py-3.5">
                 <span className={`${ICON_CIRCLE} h-9 w-9`}><MapPin className="h-4 w-4" aria-hidden="true" /></span>
@@ -103,8 +103,8 @@ const ContactSection = () => {
               </Link>
               <div className="flex items-center gap-3">
                 <h3 className={`text-sm font-semibold ${TEXT_MUTED}`}>Follow Us</h3>
-                <a href={contactInfo.facebookUrl || "https://www.facebook.com/profile.php?id=61566851474928"} target="_blank" rel="noopener noreferrer" className="h-11 w-11 rounded-full border border-border flex items-center justify-center text-foreground hover:text-primary hover:border-primary transition-colors" aria-label="Facebook"><Facebook className="h-5 w-5" /></a>
-                <a href={contactInfo.instagramUrl || "https://www.instagram.com/mintexhomecare/"} target="_blank" rel="noopener noreferrer" className="h-11 w-11 rounded-full border border-border flex items-center justify-center text-foreground hover:text-primary hover:border-primary transition-colors" aria-label="Instagram"><Instagram className="h-5 w-5" /></a>
+                <a href={contactInfo.facebookUrl || "https://www.facebook.com/profile.php?id=61566851474928"} target="_blank" rel="noopener noreferrer" className="h-11 w-11 rounded-full border border-border flex items-center justify-center text-foreground   transition-colors" aria-label="Facebook"><Facebook className="h-5 w-5" /></a>
+                <a href={contactInfo.instagramUrl || "https://www.instagram.com/mintexhomecare/"} target="_blank" rel="noopener noreferrer" className="h-11 w-11 rounded-full border border-border flex items-center justify-center text-foreground   transition-colors" aria-label="Instagram"><Instagram className="h-5 w-5" /></a>
               </div>
             </div>
           </div>
@@ -140,7 +140,7 @@ const ContactSection = () => {
                 className="resize-none rounded-xl font-sans border-[#E3E8EF] dark:border-[rgba(255,255,255,0.08)] bg-[#F6F9FD] dark:bg-[rgba(255,255,255,0.04)]" />
               <div className="pt-1">
                 <button type="submit"
-                  className="group inline-flex items-center justify-center gap-3 min-h-12 rounded-full bg-primary pl-6 pr-2 py-2 text-[15px] font-semibold text-white shadow-lg transition-colors hover:bg-[#173F75]">
+                  className="group inline-flex items-center justify-center gap-3 min-h-12 rounded-full bg-primary pl-6 pr-2 py-2 text-[15px] font-semibold text-white shadow-lg transition-colors ">
                   Send Message
                   <span className="grid place-items-center h-9 w-9 rounded-full bg-[#FFFFFF] text-primary"><ArrowRight className="h-4 w-4" /></span>
                 </button>

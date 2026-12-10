@@ -61,7 +61,7 @@ const CtaBlock = ({ tel, phone, light, bold, text }: { tel: string; phone: strin
         phone={phone}
         note="We're here Mon–Fri, 9 AM – 5 PM"
         extra={<a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 font-semibold text-primary underline-offset-4 hover:underline">
+          className="inline-flex items-center gap-1.5 font-semibold text-primary underline-offset-4 ">
           <MessageCircle className="h-4 w-4" /> WhatsApp Us</a>}
       />
     </div>
@@ -82,7 +82,7 @@ const FaqRow = ({ item, index, open, onToggle, idPrefix }: { item: FaqItem; inde
     <h3 className="m-0">
       <button type="button" onClick={onToggle} aria-expanded={open} aria-controls={`${idPrefix}-${index}`}
         className="w-full flex items-center gap-4 text-left px-5 py-4 md:px-6 md:py-5 group">
-        <span className={`flex-1 text-base md:text-[17px] font-semibold leading-snug transition-colors ${open ? "text-primary" : `${TEXT_INK} group-hover:text-primary`}`}>{item.q}</span>
+        <span className={`flex-1 text-base md:text-[17px] font-semibold leading-snug transition-colors ${open ? "text-primary" : `${TEXT_INK} `}`}>{item.q}</span>
         <span className={`${ICON_CIRCLE} h-8 w-8`}>
           <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
         </span>
@@ -214,7 +214,7 @@ const Hub = ({ tel, phone }: { tel: string; phone: string }) => {
                             <Link to={r.to} className="group flex items-center gap-3 px-4 py-3 transition-colors">
                               <r.icon className="h-4 w-4 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
                               <span className="flex-1 min-w-0">
-                                <span className={`block text-sm font-semibold ${TEXT_INK} group-hover:text-primary transition-colors truncate`}>{r.title}</span>
+                                <span className={`block text-sm font-semibold ${TEXT_INK}  transition-colors truncate`}>{r.title}</span>
                                 <span className={`block text-xs ${TEXT_MUTED} truncate`}>{r.text}</span>
                               </span>
                               <span className={`text-xs font-semibold ${TEXT_MUTED} shrink-0`}>{r.kind}</span>
@@ -234,7 +234,7 @@ const Hub = ({ tel, phone }: { tel: string; phone: string }) => {
                   <div className={`flex flex-wrap gap-2 mt-5 pt-5 border-t ${LINE}`}>
                     {["live-in care", "skilled nursing", "Edison", "cost", "caregivers"].map(s => (
                       <button key={s} type="button" onClick={() => setQuery(s)}
-                        className={`text-xs font-semibold rounded-full px-3.5 py-1.5 ${CARD} ${TEXT_INK} ${CARD_HOVER} hover:text-primary`}>
+                        className={`text-xs font-semibold rounded-full px-3.5 py-1.5 ${CARD} ${TEXT_INK} ${CARD_HOVER} `}>
                         {s}
                       </button>
                     ))}
@@ -246,22 +246,43 @@ const Hub = ({ tel, phone }: { tel: string; phone: string }) => {
         </div>
       </section>
 
-      <section className="py-12 md:py-16">
-        <div className="container mx-auto px-6 md:px-10">
-          {/* Guide directory: homepage-style row cards */}
-          <RowGrid className="lg:grid-cols-3">
-            {HUB_CARDS.map(({ to, icon, title, text }) => (
-              <li key={to}>
-                <RowCard to={to} icon={icon} title={title} text={text} as="h2" linkLabel={`${title}: read more`} />
-              </li>
-            ))}
-          </RowGrid>
-        </div>
-      </section>
+      {/* Guide directory: homepage layout, heading left (stays in view), cards right */}
+      <SplitSection
+        badge="Guides"
+        light="Start with"
+        bold="our guides"
+        intro="Everything a family needs to plan care at home, in one place."
+      >
+        <RowGrid>
+          {HUB_CARDS.map(({ to, icon, title, text }) => (
+            <li key={to}>
+              <RowCard to={to} icon={icon} title={title} text={text} as="h3" linkLabel={`${title}: read more`} />
+            </li>
+          ))}
+        </RowGrid>
+      </SplitSection>
 
-      {/* Popular questions: heading on the right, question cards on the left */}
+      {/* Checklists: flipped, cards left, heading right; each opens its own page */}
       <SplitSection
         flip
+        badge="Checklists"
+        light="Free printable"
+        bold="checklists"
+        intro="Tick them off on screen or print them for the fridge."
+        after={<PillLink to="/resources/guides">All checklists</PillLink>}
+      >
+        <RowGrid>
+          {CHECKLISTS.map(c => (
+            <li key={c.id}>
+              <RowCard to={guidePath(c)} icon={c.icon} title={c.title} text={c.intro} as="h3" linkLabel={`${c.title}: open checklist`} />
+            </li>
+          ))}
+        </RowGrid>
+      </SplitSection>
+
+      {/* Popular questions: heading left, question cards right */}
+      <SplitSection
+        badge="FAQ"
         light="Popular"
         bold="questions"
         after={<PillLink to="/faq">All FAQs</PillLink>}
@@ -419,7 +440,7 @@ const Faq = ({ tel, phone }: { tel: string; phone: string }) => {
               <ul className={`flex lg:flex-col gap-x-5 overflow-x-auto lg:overflow-visible lg:divide-y ${DIVIDE}`} style={{ scrollbarWidth: "none" }}>
                 {FAQ_GROUPS.map(g => (
                   <li key={g.id} className="shrink-0">
-                    <a href={`#${g.id}`} className={`flex items-center justify-between gap-3 py-2.5 text-sm font-medium ${TEXT_INK} transition-colors whitespace-nowrap hover:text-primary`}>
+                    <a href={`#${g.id}`} className={`flex items-center justify-between gap-3 py-2.5 text-sm font-medium ${TEXT_INK} transition-colors whitespace-nowrap `}>
                       {g.title} <span className={`text-xs ${TEXT_MUTED} tabular-nums`}>{g.items.length}</span>
                     </a>
                   </li>
@@ -495,7 +516,7 @@ const ChecklistCard = ({ c, linkTitle = false }: { c: Checklist; linkTitle?: boo
           <span className={`${ICON_CIRCLE} h-12 w-12`}><Icon className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" /></span>
           <div className="flex-1">
             <h2 className={`text-xl md:text-2xl font-bold ${TEXT_INK}`}>
-              {linkTitle ? <Link to={guidePath(c)} className="transition-colors hover:text-primary">{c.title}</Link> : c.title}
+              {linkTitle ? <Link to={guidePath(c)} className="transition-colors ">{c.title}</Link> : c.title}
             </h2>
             <p className={`${TEXT_MUTED} text-sm mt-1 leading-relaxed`}>{c.intro}</p>
           </div>
@@ -533,12 +554,12 @@ const ChecklistCard = ({ c, linkTitle = false }: { c: Checklist; linkTitle?: boo
 
       <div className="px-5 md:px-8 pb-6 flex flex-wrap items-center gap-3" data-print-hide>
         <button type="button" onClick={() => printChecklist(c.id)}
-          className="inline-flex items-center justify-center gap-2 min-h-11 rounded-full bg-primary px-5 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-[#173F75] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          className="inline-flex items-center justify-center gap-2 min-h-11 rounded-full bg-primary px-5 text-sm font-semibold text-white shadow-lg transition-colors  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
           <Printer className="h-4 w-4" /> Print checklist
         </button>
         {ticks.length > 0 && (
           <button type="button" onClick={() => { setTicks([]); saveTicks(c.id, []); }}
-            className={`inline-flex items-center justify-center gap-2 min-h-11 rounded-full px-5 text-sm font-semibold ${CARD} text-[#0F2A4F] dark:text-white transition-colors hover:border-primary/50`}>
+            className={`inline-flex items-center justify-center gap-2 min-h-11 rounded-full px-5 text-sm font-semibold ${CARD} text-[#0F2A4F] dark:text-white transition-colors `}>
             <RotateCcw className="h-4 w-4" /> Reset
           </button>
         )}
@@ -562,7 +583,7 @@ const Guides = ({ tel, phone }: { tel: string; phone: string }) => (
       </p>
       <div className="flex flex-wrap gap-2">
         {CHECKLISTS.map(c => (
-          <Link key={c.id} to={guidePath(c)} className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold ${CARD} ${TEXT_INK} ${CARD_HOVER} hover:text-primary`}>
+          <Link key={c.id} to={guidePath(c)} className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold ${CARD} ${TEXT_INK} ${CARD_HOVER} `}>
             <c.icon className="h-4 w-4 text-primary" /> {c.title}
           </Link>
         ))}

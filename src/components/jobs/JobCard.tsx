@@ -35,7 +35,7 @@ export function JobCard({ job, onDetailsClick, onApplyClick }: JobCardProps) {
           </div>
         </div>
 
-        <h3 className={`text-lg font-bold leading-snug line-clamp-2 mb-2 ${TEXT_INK} group-hover:text-primary transition-colors`}>
+        <h3 className={`text-lg font-bold leading-snug line-clamp-2 mb-2 ${TEXT_INK}  transition-colors`}>
           {/* A real link so the job page is crawlable; the whole card is clickable too. */}
           {job.slug
             ? <Link to={jobUrl(job.slug)} onClick={e => e.stopPropagation()}>{job.title}</Link>
@@ -60,17 +60,17 @@ export function JobCard({ job, onDetailsClick, onApplyClick }: JobCardProps) {
         <div className={`mt-5 pt-4 border-t ${LINE} flex items-center justify-between gap-3`}>
           <button
             type="button"
-            className="group/apply inline-flex items-center gap-2 rounded-full bg-primary pl-5 pr-1.5 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-[#173F75]"
+            className="group/apply inline-flex items-center gap-2 rounded-full bg-primary pl-5 pr-1.5 py-1.5 text-sm font-semibold text-white transition-colors "
             onClick={(e) => { e.stopPropagation(); onApplyClick(job); }}
           >
             Apply Now
             <span className="grid place-items-center h-7 w-7 rounded-full bg-white text-primary">
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/apply:translate-x-0.5" />
+              <ArrowRight className="h-3.5 w-3.5 transition-transform" />
             </span>
           </button>
           <button
             type="button"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline underline-offset-4"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary  underline-offset-4"
             onClick={(e) => { e.stopPropagation(); onDetailsClick(job); }}
           >
             View details <ArrowRight className="h-4 w-4" />

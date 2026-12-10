@@ -78,7 +78,7 @@ const CtaBlock = ({ tel, phone, light, bold, text }: { tel: string; phone: strin
         phone={phone}
         note="Licensed by the state of New Jersey"
         extra={<a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 font-semibold text-primary underline-offset-4 hover:underline">
+          className="inline-flex items-center gap-1.5 font-semibold text-primary underline-offset-4 ">
           <MessageCircle className="h-4 w-4" /> WhatsApp</a>}
       />
     </div>
@@ -277,7 +277,7 @@ const WhyMintexCare = ({ tel, phone }: { tel: string; phone: string }) => {
                 ))}
               </ul>
               <div className={`px-6 md:px-7 py-4 border-t ${LINE}`}>
-                <Link to="/resources/guides/questions-to-ask-a-home-care-agency" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline">
+                <Link to="/resources/guides/questions-to-ask-a-home-care-agency" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 ">
                   Download our printable "Questions to Ask a Home Care Agency" and ask every agency the same questions. Including us. <ArrowRight className="h-4 w-4 shrink-0" />
                 </Link>
               </div>
@@ -300,7 +300,7 @@ const WhyMintexCare = ({ tel, phone }: { tel: string; phone: string }) => {
                   <div key={f.q} className={`rounded-2xl ${CARD} ${open ? "border-primary/40" : ""} transition-colors`}>
                     <button type="button" onClick={() => setOpenFaq(open ? null : i)} aria-expanded={open} aria-controls={`wfaq-${i}`}
                       className="w-full flex items-center gap-4 text-left px-5 py-4 md:px-6 md:py-5 group">
-                      <span className={`flex-1 text-base md:text-[17px] font-semibold leading-snug transition-colors ${open ? "text-primary" : `${TEXT_INK} group-hover:text-primary`}`}>{f.q}</span>
+                      <span className={`flex-1 text-base md:text-[17px] font-semibold leading-snug transition-colors ${open ? "text-primary" : `${TEXT_INK} `}`}>{f.q}</span>
                       <span className={`${ICON_CIRCLE} h-8 w-8`}>
                         <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
                       </span>
@@ -328,7 +328,7 @@ const WhyMintexCare = ({ tel, phone }: { tel: string; phone: string }) => {
    /reviews — testimonials, paged
    ════════════════════════════════════════════ */
 
-const PAGER_BTN = `grid place-items-center h-12 w-12 rounded-full ${CARD} ${TEXT_INK} transition-colors hover:border-primary/50 hover:text-primary`;
+const PAGER_BTN = `grid place-items-center h-12 w-12 rounded-full ${CARD} ${TEXT_INK} transition-colors  `;
 
 const Reviews = ({ tel, phone }: { tel: string; phone: string }) => {
   const { testimonials } = useAdmin();

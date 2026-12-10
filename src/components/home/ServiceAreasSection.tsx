@@ -45,10 +45,10 @@ const ServiceAreasSection = () => (
                 to={`/areas-we-serve/${c.slug}`}
                 className="group flex items-center justify-between gap-2 min-h-12 py-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
               >
-                <span className={`text-[15px] font-semibold ${TEXT_INK} group-hover:text-primary transition-colors`}>
+                <span className={`text-[15px] font-semibold ${TEXT_INK}  transition-colors`}>
                   {c.name} County
                 </span>
-                <ArrowRight className="h-4 w-4 text-primary shrink-0 opacity-40 group-hover:opacity-100 transition-opacity" />
+                <ArrowRight className="h-4 w-4 text-primary shrink-0 opacity-40  transition-opacity" />
               </Link>
             </li>
           ))}

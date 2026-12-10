@@ -425,9 +425,9 @@
            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
   }
   /* primary = solid Mintex blue, outline = blue border + blue text, soft = mist blue + blue text */
-  .el-btn-primary { @apply el-btn bg-primary text-primary-foreground shadow-lg hover:bg-[#173F75]; }
-  .el-btn-soft    { @apply el-btn bg-accent text-primary hover:bg-[#E2EAF6]; }
-  .el-btn-outline { @apply el-btn border-2 border-primary bg-background text-primary hover:bg-accent; }
+  .el-btn-primary { @apply el-btn bg-primary text-primary-foreground shadow-lg; }
+  .el-btn-soft    { @apply el-btn bg-accent text-primary; }
+  .el-btn-outline { @apply el-btn border-2 border-primary bg-background text-primary; }
 
   /* Trailing arrow → round chip (white on blue buttons, blue on light buttons). The button's
      right padding shrinks so the chip sits snug inside the pill, like the hero CTA. */
@@ -448,16 +448,13 @@
   .el-btn-primary > svg:last-child { background: #FFFFFF; color: hsl(var(--primary)); }
   .el-btn-soft > svg:last-child,
   .el-btn-outline > svg:last-child { background: hsl(var(--primary)); color: #FFFFFF; }
-  .el-btn-primary:hover > svg:last-child,
-  .el-btn-soft:hover > svg:last-child,
-  .el-btn-outline:hover > svg:last-child { transform: translateX(2px); }
-  /* Style tile card: white, hairline border, soft rounded corners */
+    /* Style tile card: white, hairline border, soft rounded corners */
   .el-card        { @apply rounded-[20px] bg-card border border-border; }
   /* Audit Phase 1: plain text link (blue, underline on hover) used instead of a soft pill button
      where a section only needs a quiet "read more". Still 48px tall for touch. */
   .el-link {
     @apply inline-flex items-center gap-2 min-h-12 text-base font-bold font-sans text-primary
-           underline-offset-4 decoration-2 hover:underline
+           underline-offset-4 decoration-2
            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm;
   }
 }
